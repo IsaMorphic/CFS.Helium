@@ -1,0 +1,8 @@
+module MyProgram;
+
+" function definition
+PrintMax a b := print (| (>) a b);
+
+" main loop
+x := 2;
+_ := PrintMax x (.. 1 3);
