@@ -1,9 +1,14 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public abstract class ValueExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<ValueExpressionSyntaxNode>
+public abstract class ValueExpressionSyntaxNode : ExpressionSyntaxNode, IAttributed<AttributedValueExpressionSyntaxNode>, IParsable<ValueExpressionSyntaxNode>
 {
+    public new AttributedValueExpressionSyntaxNode CreateAttributed(Context context) => 
+        (AttributedValueExpressionSyntaxNode)CreateAttributedCore(context);
+
     static ValueExpressionSyntaxNode? IParsable<ValueExpressionSyntaxNode>.Parse(Parser parser)
     {
         Token? token = parser.Lexer.GetCurrentToken();

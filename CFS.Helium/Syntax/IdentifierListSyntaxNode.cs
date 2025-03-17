@@ -1,9 +1,12 @@
 using System.Collections.Generic;
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class IdentifierListSyntaxNode : IParsable<IdentifierListSyntaxNode>
+public class IdentifierListSyntaxNode : 
+    IAttributed<AttributedIdentifierListSyntaxNode>, IParsable<IdentifierListSyntaxNode>
 {
     public IdentifierSyntaxNode[] Identifiers { get; }
 
@@ -11,6 +14,9 @@ public class IdentifierListSyntaxNode : IParsable<IdentifierListSyntaxNode>
     {
         Identifiers = identifiers;
     }
+
+    public AttributedIdentifierListSyntaxNode CreateAttributed(Context context) =>
+        new AttributedIdentifierListSyntaxNode(context, this);
 
     static IdentifierListSyntaxNode? IParsable<IdentifierListSyntaxNode>.Parse(Parser parser)
     {

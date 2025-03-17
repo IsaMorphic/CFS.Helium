@@ -1,12 +1,13 @@
+using CFS.Helium.Analysis;
+
 namespace CFS.Helium.Syntax.Attributed;
 
-internal abstract class AttributedValueExpressionSyntaxNode : AttributedExpressionSyntaxNode
+public abstract class AttributedValueExpressionSyntaxNode : AttributedExpressionSyntaxNode
 {
-    public new ValueExpressionSyntaxNode Inner { get; }
+    public new ValueExpressionSyntaxNode Inner => (ValueExpressionSyntaxNode)base.Inner;
 
     public AttributedValueExpressionSyntaxNode
-        (ValueExpressionSyntaxNode inner) : base(inner)
+        (Context context, ValueExpressionSyntaxNode inner) : base(context, inner)
     {
-        Inner = inner;
     }
 }

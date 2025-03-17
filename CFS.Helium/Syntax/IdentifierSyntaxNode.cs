@@ -1,8 +1,11 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class IdentifierSyntaxNode : ValueExpressionSyntaxNode, IParsable<IdentifierSyntaxNode>
+public class IdentifierSyntaxNode : ValueExpressionSyntaxNode, 
+    IAttributed<AttributedIdentifierSyntaxNode>, IParsable<IdentifierSyntaxNode>
 {
     public string Name { get; }
 
@@ -13,6 +16,12 @@ public class IdentifierSyntaxNode : ValueExpressionSyntaxNode, IParsable<Identif
         Name = name;
         NameToken = token;
     }
+
+    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) => 
+        CreateAttributed(context);
+
+    public new AttributedIdentifierSyntaxNode CreateAttributed(Context context) =>
+        new AttributedIdentifierSyntaxNode(context, this);
 
     static IdentifierSyntaxNode? IParsable<IdentifierSyntaxNode>.Parse(Parser parser)
     {

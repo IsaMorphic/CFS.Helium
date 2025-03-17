@@ -1,8 +1,11 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class DefinitionStatementSyntaxNode : StatementSyntaxNode, IParsable<DefinitionStatementSyntaxNode>
+public class DefinitionStatementSyntaxNode : StatementSyntaxNode, 
+    IAttributed<AttributedDefinitionStatementSyntaxNode>, IParsable<DefinitionStatementSyntaxNode>
 {
     public IdentifierListSyntaxNode IdentifierList { get; }
 
@@ -13,6 +16,12 @@ public class DefinitionStatementSyntaxNode : StatementSyntaxNode, IParsable<Defi
         IdentifierList = identifierList;
         Expression = expression;
     }
+
+    protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
+        CreateAttributed(context);
+
+    public new AttributedDefinitionStatementSyntaxNode CreateAttributed(Context context) =>
+        new AttributedDefinitionStatementSyntaxNode(context, this);
 
     static DefinitionStatementSyntaxNode? IParsable<DefinitionStatementSyntaxNode>.Parse(Parser parser)
     {

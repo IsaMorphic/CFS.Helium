@@ -1,8 +1,11 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode, IParsable<LiteralConstantSyntaxNode>
+public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode,
+    IAttributed<AttributedLiteralConstantSyntaxNode>, IParsable<LiteralConstantSyntaxNode>
 {
     public int Value { get; }
 
@@ -13,6 +16,12 @@ public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode, IParsable<Li
         Value = value;
         ValueToken = token;
     }
+
+    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) => 
+        CreateAttributed(context);
+
+    public new AttributedLiteralConstantSyntaxNode CreateAttributed(Context context) =>
+        new AttributedLiteralConstantSyntaxNode(context, this);
 
     static LiteralConstantSyntaxNode? IParsable<LiteralConstantSyntaxNode>.Parse(Parser parser)
     {

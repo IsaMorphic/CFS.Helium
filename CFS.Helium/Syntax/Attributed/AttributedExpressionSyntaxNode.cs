@@ -2,14 +2,17 @@ using CFS.Helium.Analysis;
 
 namespace CFS.Helium.Syntax.Attributed;
 
-internal abstract class AttributedExpressionSyntaxNode
+public abstract class AttributedExpressionSyntaxNode
 {
+    public Context Context { get; }
+
     public ExpressionSyntaxNode Inner { get; }
 
-    public AttributedExpressionSyntaxNode(ExpressionSyntaxNode inner)
+    public AttributedExpressionSyntaxNode(Context context, ExpressionSyntaxNode inner)
     {
+        Context = context;
         Inner = inner;
     }
 
-    public abstract ValueType GetValueType(Context context);
+    public abstract ValueType GetValueType();
 }

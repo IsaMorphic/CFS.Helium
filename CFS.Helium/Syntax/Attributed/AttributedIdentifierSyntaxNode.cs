@@ -3,25 +3,21 @@ using CFS.Helium.Parsing;
 
 namespace CFS.Helium.Syntax.Attributed;
 
-internal class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNode
+public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNode
 {
-    public string Name { get; }
+    public string Name => Inner.Name;
 
-    public Token NameToken { get; }
+    public Token NameToken => Inner.NameToken;
 
-    public new IdentifierSyntaxNode Inner { get; }
+    public new IdentifierSyntaxNode Inner => (IdentifierSyntaxNode)base.Inner;
 
-    public AttributedIdentifierSyntaxNode(IdentifierSyntaxNode inner) : base(inner)
+    public AttributedIdentifierSyntaxNode(Context context, IdentifierSyntaxNode inner) : base(context, inner)
     {
-        Inner = inner;
-
-        Name = inner.Name;
-        NameToken = inner.NameToken;
     }
 
-    public override ValueType GetValueType(Context context)
+    public override ValueType GetValueType()
     {
-        if(context.TryGetMapping(Name, out ValueType? valueType))
+        if(Context.TryGetMapping(Name, out ValueType? valueType))
         {
             return valueType;
         }

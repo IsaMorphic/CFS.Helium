@@ -1,4 +1,6 @@
-﻿using CFS.Helium.Parsing;
+﻿using CFS.Helium.Analysis;
+using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
@@ -10,6 +12,9 @@ public class WrappedExpressionSyntaxNode : ValueExpressionSyntaxNode, IParsable<
     {
         Expression = expression;
     }
+
+    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+        Expression.CreateAttributed(context);
 
     public static WrappedExpressionSyntaxNode? Parse(Parser parser)
     {

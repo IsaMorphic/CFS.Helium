@@ -1,8 +1,11 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class CompoundExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<CompoundExpressionSyntaxNode>
+public class CompoundExpressionSyntaxNode : ExpressionSyntaxNode, 
+    IAttributed<AttributedCompoundExpressionSyntaxNode>, IParsable<CompoundExpressionSyntaxNode>
 {
     public ValueExpressionSyntaxNode Value { get; }
 
@@ -13,6 +16,12 @@ public class CompoundExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<Comp
         Value = value;
         Expression = expression;
     }
+
+    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+        CreateAttributed(context);
+
+    public new AttributedCompoundExpressionSyntaxNode CreateAttributed(Context context) =>
+        new AttributedCompoundExpressionSyntaxNode(context, this);
 
     static CompoundExpressionSyntaxNode? IParsable<CompoundExpressionSyntaxNode>.Parse(Parser parser)
     {

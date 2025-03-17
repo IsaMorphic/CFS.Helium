@@ -1,10 +1,17 @@
 
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public abstract class StatementSyntaxNode : IParsable<StatementSyntaxNode>
+public abstract class StatementSyntaxNode : IAttributed<AttributedStatementSyntaxNode>, IParsable<StatementSyntaxNode>
 {
+    protected abstract AttributedStatementSyntaxNode CreateAttributedCore(Context context);
+
+    public AttributedStatementSyntaxNode CreateAttributed(Context context) => 
+        CreateAttributedCore(context);
+
     static StatementSyntaxNode? IParsable<StatementSyntaxNode>.Parse(Parser parser)
     {
         Token? token = parser.Lexer.GetCurrentToken();

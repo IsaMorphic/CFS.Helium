@@ -1,6 +1,6 @@
 namespace CFS.Helium.Parsing;
 
-internal interface IParsable<T> where T : IParsable<T>
+internal interface IParsable<out T> where T : IParsable<T>
 {
     abstract static T? Parse(Parser parser);
 }

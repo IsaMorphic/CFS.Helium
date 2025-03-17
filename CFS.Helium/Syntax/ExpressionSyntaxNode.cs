@@ -1,9 +1,15 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public abstract class ExpressionSyntaxNode : IParsable<ExpressionSyntaxNode>
+public abstract class ExpressionSyntaxNode : IAttributed<AttributedExpressionSyntaxNode>, IParsable<ExpressionSyntaxNode>
 {
+    public AttributedExpressionSyntaxNode CreateAttributed(Context context) => CreateAttributedCore(context);
+
+    protected abstract AttributedExpressionSyntaxNode CreateAttributedCore(Context context);
+
     static ExpressionSyntaxNode? IParsable<ExpressionSyntaxNode>.Parse(Parser parser)
     {
         Token? token = parser.Lexer.GetNextToken();

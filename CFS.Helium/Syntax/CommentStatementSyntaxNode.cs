@@ -1,8 +1,11 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class CommentStatementSyntaxNode : StatementSyntaxNode, IParsable<CommentStatementSyntaxNode>
+public class CommentStatementSyntaxNode : StatementSyntaxNode,
+    IAttributed<AttributedCommentStatementSyntaxNode>, IParsable<CommentStatementSyntaxNode>
 {
     public string Comment { get; }
 
@@ -10,6 +13,12 @@ public class CommentStatementSyntaxNode : StatementSyntaxNode, IParsable<Comment
     {
         Comment = comment.TrimStart('"').Trim();
     }
+
+    protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
+        CreateAttributed(context);
+
+    public new AttributedCommentStatementSyntaxNode CreateAttributed(Context context) =>
+        new AttributedCommentStatementSyntaxNode(context, this);
 
     static CommentStatementSyntaxNode? IParsable<CommentStatementSyntaxNode>.Parse(Parser parser)
     {
