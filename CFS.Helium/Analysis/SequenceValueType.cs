@@ -1,4 +1,4 @@
-﻿namespace CFS.Helium.Analyzer
+﻿namespace CFS.Helium.Analysis
 {
     public class SequenceValueType : ValueType
     {

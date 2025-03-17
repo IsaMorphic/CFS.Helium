@@ -1,12 +1,17 @@
+using CFS.Helium.Parsing;
+
 namespace CFS.Helium.Syntax;
 
 public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode, IParsable<LiteralConstantSyntaxNode>
 {
     public int Value { get; }
 
-    private LiteralConstantSyntaxNode(int value)
+    public Token ValueToken { get; }
+
+    private LiteralConstantSyntaxNode(int value, Token token)
     {
         Value = value;
+        ValueToken = token;
     }
 
     static LiteralConstantSyntaxNode? IParsable<LiteralConstantSyntaxNode>.Parse(Parser parser)
@@ -17,7 +22,7 @@ public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode, IParsable<Li
             case TokenKind.Literal:
                 if(int.TryParse(token.Value, out int N))
                 {
-                    return new(N);
+                    return new(N, token);
                 }
                 else
                 {

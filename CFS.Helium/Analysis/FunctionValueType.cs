@@ -1,14 +1,14 @@
-﻿namespace CFS.Helium.Analyzer
+﻿namespace CFS.Helium.Analysis
 {
     public class FunctionValueType : ValueType
     {
-        public int Multiplicity { get; }
-
         public ValueType ReturnValueType { get; }
+
+        public int Multiplicity { get; }
 
         public override ValueTypeKind Kind => ValueTypeKind.FunctionValue;
 
-        public FunctionValueType(int multiplicity, ValueType returnValueType) 
+        public FunctionValueType(ValueType returnValueType, int multiplicity) 
         {
             Multiplicity = multiplicity;
             ReturnValueType = returnValueType;

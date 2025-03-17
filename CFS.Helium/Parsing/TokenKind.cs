@@ -1,4 +1,4 @@
-﻿namespace CFS.Helium
+﻿namespace CFS.Helium.Parsing
 {
     public enum TokenKind
     {

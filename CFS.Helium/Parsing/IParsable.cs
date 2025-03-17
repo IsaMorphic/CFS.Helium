@@ -1,4 +1,4 @@
-namespace CFS.Helium;
+namespace CFS.Helium.Parsing;
 
 internal interface IParsable<T> where T : IParsable<T>
 {

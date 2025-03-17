@@ -1,6 +1,8 @@
+using System;
+using System.IO;
 using CFS.Helium.Syntax;
 
-namespace CFS.Helium;
+namespace CFS.Helium.Parsing;
 
 public class Parser : IDisposable
 {

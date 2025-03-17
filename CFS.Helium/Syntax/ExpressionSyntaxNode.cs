@@ -1,3 +1,5 @@
+using CFS.Helium.Parsing;
+
 namespace CFS.Helium.Syntax;
 
 public abstract class ExpressionSyntaxNode : IParsable<ExpressionSyntaxNode>

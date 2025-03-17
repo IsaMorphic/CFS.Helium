@@ -1,3 +1,5 @@
+using CFS.Helium.Parsing;
+
 namespace CFS.Helium.Syntax;
 
 public class ImportStatementSyntaxNode : StatementSyntaxNode, IParsable<ImportStatementSyntaxNode>

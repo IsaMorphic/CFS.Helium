@@ -1,6 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.RegularExpressions;
 
-namespace CFS.Helium;
+namespace CFS.Helium.Parsing;
 
 internal class Lexer : IDisposable
 {

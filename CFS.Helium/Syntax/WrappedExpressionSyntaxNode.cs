@@ -1,4 +1,6 @@
-﻿namespace CFS.Helium.Syntax;
+﻿using CFS.Helium.Parsing;
+
+namespace CFS.Helium.Syntax;
 
 public class WrappedExpressionSyntaxNode : ValueExpressionSyntaxNode, IParsable<WrappedExpressionSyntaxNode>
 {

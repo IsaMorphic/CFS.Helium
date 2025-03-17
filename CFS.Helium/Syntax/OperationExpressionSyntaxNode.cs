@@ -1,14 +1,19 @@
+using CFS.Helium.Parsing;
+
 namespace CFS.Helium.Syntax;
 
 public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<OperationExpressionSyntaxNode>
 {
+    public Token OperationToken { get; }
+
     public OperationKind OperationKind { get; }
 
     public ExpressionSyntaxNode? Expression { get; }
 
-    private OperationExpressionSyntaxNode(OperationKind operation, ExpressionSyntaxNode? expression)
+    private OperationExpressionSyntaxNode(Token token, OperationKind kind, ExpressionSyntaxNode? expression)
     {
-        OperationKind = operation;
+        OperationToken = token;
+        OperationKind = kind;
         Expression = expression;
     }
 
@@ -17,7 +22,7 @@ public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<Ope
         Token? token = parser.Lexer.GetCurrentToken();
         if(token?.Kind == TokenKind.Operator)
         {
-            OperationKind operation = token.Value switch 
+            OperationKind kind = token.Value switch 
             {
                 "+" => OperationKind.Add,
                 "-" => OperationKind.Subtract,
@@ -34,7 +39,7 @@ public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<Ope
                 _ => throw new ParserException($"Expected operator and got \"{token}\" instead."),
             };
             ExpressionSyntaxNode? expr = parser.Parse<ExpressionSyntaxNode>();
-            return new(operation, expr);
+            return new(token, kind, expr);
         }
         else
         {

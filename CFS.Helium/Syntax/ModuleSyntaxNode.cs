@@ -1,4 +1,7 @@
-﻿namespace CFS.Helium.Syntax
+﻿using System.Collections.Generic;
+using CFS.Helium.Parsing;
+
+namespace CFS.Helium.Syntax
 {
     public class ModuleSyntaxNode : IParsable<ModuleSyntaxNode>
     {

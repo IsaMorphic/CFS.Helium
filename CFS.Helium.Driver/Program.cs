@@ -1,4 +1,4 @@
-﻿using CFS.Helium;
+﻿using CFS.Helium.Parsing;
 using CFS.Helium.Syntax;
 
 try

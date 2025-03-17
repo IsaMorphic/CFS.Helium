@@ -1,4 +1,6 @@
-namespace CFS.Helium;
+using System;
+
+namespace CFS.Helium.Parsing;
 
 [Serializable]
 public class ParserException : Exception
