@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace CFS.Helium.Analysis;
 
-internal class Context
+public class Context
 {
     private readonly Context? parent;
 
@@ -17,6 +17,11 @@ internal class Context
 
     public ValueType GetFunctionValueType(ValueType returnValueType, int multiplicity)
     {
+        if(parent is not null)
+        {
+            return parent.GetFunctionValueType(returnValueType, multiplicity);
+        }
+
         if(!funcValueTypes.TryGetValue((returnValueType, multiplicity), out ValueType? valueType))
         {
             valueType = new FunctionValueType(returnValueType, multiplicity);
