@@ -44,9 +44,9 @@ public class Context
         UndefinedValueType = parent?.UndefinedValueType ?? new UndefinedValueType();
     }
 
-    public void DefineMapping(string name, ValueType valueType)
+    public bool TryDefineMapping(string name, ValueType valueType)
     {
-        definedMappings.Add(name, valueType);
+        return definedMappings.TryAdd(name, valueType);
     }
 
     public bool TryGetMapping(string name, [NotNullWhen(true)] out ValueType? valueType)

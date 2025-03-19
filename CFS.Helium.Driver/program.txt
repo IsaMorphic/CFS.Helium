@@ -1,11 +1,12 @@
+" simple program demonstrating the G-flat language
 module MyProgram;
 
 " TODO: define 'print' in std lib
-print n := 0;
+print n := n;
 
 " function definition
-PrintMax a b := print (| (> a b) a b);
+max a b := | a b (>) a b;
 
 " main loop
 x := 2;
-_ := PrintMax x (.. 1 3);
+_ := print max x .. 1 3;

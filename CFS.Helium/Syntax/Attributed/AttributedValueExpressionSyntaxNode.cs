@@ -26,26 +26,31 @@ public abstract class AttributedValueExpressionSyntaxNode : AttributedExpression
                 case 0:
                     throw new ParserException($"Invalid function value type around {valueToken}. This is a bug!!");
                 case 1:
-                    if (funcValueType.ReturnValueType is IntegerValueType &&
-                        valueType is SequenceValueType)
+                    if (funcValueType.ReturnValueType is IntegerValueType && 
+                        valueType is SequenceValueType || (valueType as FunctionValueType)
+                        ?.ReturnValueType is IntegerValueType)
                     {
-                        return Context.SequenceValueType;
+                        return valueType;
                     }
                     else if (valueType is IntegerValueType or UndefinedValueType)
                     {
                         return funcValueType.ReturnValueType;
                     }
-                    else if (funcValueType.ReturnValueType is SequenceValueType)
+                    else if (funcValueType.ReturnValueType is not IntegerValueType)
                     {
                         throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer.");
                     }
                     else
                     {
-                        throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer or a sequence.");
+                        throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer, sequence, or integer valued function.");
                     }
                 default:
                     return Context.GetFunctionValueType(funcValueType.ReturnValueType, funcValueType.Multiplicity - 1);
             }
+        }
+        else if (leftExprType is UndefinedValueType) 
+        {
+            return Context.UndefinedValueType;
         }
         else
         {

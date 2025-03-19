@@ -1,5 +1,5 @@
-using System.Linq;
 using CFS.Helium.Analysis;
+using CFS.Helium.Parsing;
 
 namespace CFS.Helium.Syntax.Attributed;
 
@@ -19,13 +19,22 @@ public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntax
         Context = new Context(context);
 
         IdentifierList = inner.IdentifierList.CreateAttributed(context);
-        foreach (string name in IdentifierList.Identifiers[1..].Select(x => x.Name))
+        foreach (AttributedIdentifierSyntaxNode parameterId in IdentifierList.Identifiers[1..])
         {
-            Context.DefineMapping(name, Context.IntegerValueType);
+            if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType)) 
+            {
+                throw new ParserException($"Redefinition of function parameter: {parameterId.NameToken}.");
+            }
         }
 
         Expression = inner.Expression.CreateAttributed(Context);
-        context.DefineMapping(IdentifierList.Identifiers[0].Name, GetValueType());
+        ValueType returnType = GetValueType();
+
+        AttributedIdentifierSyntaxNode functionId = IdentifierList.Identifiers[0];
+        if (functionId.Name != "_" && !context.TryDefineMapping(functionId.Name, returnType)) 
+        {
+            throw new ParserException($"Redefinition of module export: {functionId.NameToken}.");
+        }
     }
 
     public ValueType GetValueType()

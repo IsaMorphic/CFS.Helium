@@ -4,14 +4,14 @@ using CFS.Helium.Syntax.Attributed;
 
 try
 {
-    ModuleSyntaxNode module;
+    AttributedModuleSyntaxNode attrModule;
     using (TextReader reader = File.OpenText(args.Length > 0 ? args[0] : "program.txt"))
     {
-        module = Parser.ParseModule(reader);
+        attrModule = Parser.ParseModule(reader).CreateAttributed(new());
     }
-    Console.WriteLine("Parse completed successfully! Module contains " +
-        $"{module.Statements.Length} statements.");
-    AttributedModuleSyntaxNode aast = module.CreateAttributed(new());
+    Console.WriteLine("Parse completed successfully! Module contains " + 
+        $"{attrModule.Statements.Length} statements.");
+
 }
 catch (ParserException ex) 
 {
