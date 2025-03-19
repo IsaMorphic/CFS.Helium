@@ -8,6 +8,8 @@ namespace CFS.Helium.Syntax;
 public class IdentifierListSyntaxNode : 
     IAttributed<AttributedIdentifierListSyntaxNode>, IParsable<IdentifierListSyntaxNode>
 {
+    public int IdentifierCount => Identifiers.Length;
+
     public IdentifierSyntaxNode[] Identifiers { get; }
 
     private IdentifierListSyntaxNode(IdentifierSyntaxNode[] identifiers)

@@ -19,6 +19,12 @@ public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntax
         Context = new Context(context);
 
         IdentifierList = inner.IdentifierList.CreateAttributed(context);
+
+        if (IdentifierList.IdentifierCount > 1 && !Context.TryDefineMapping(IdentifierList.Identifiers[0].Name, Context.UndefinedValueType))
+        {
+            throw new ParserException($"Redefinition of function value: {IdentifierList.Identifiers[0].NameToken}.");
+        }
+
         foreach (AttributedIdentifierSyntaxNode parameterId in IdentifierList.Identifiers[1..])
         {
             if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType)) 
@@ -29,11 +35,15 @@ public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntax
 
         Expression = inner.Expression.CreateAttributed(Context);
         ValueType returnType = GetValueType();
+        if(returnType is UndefinedValueType)
+        {
+            throw new ParserException($"Recursively defined function has undefined return value: {IdentifierList.Identifiers[0].NameToken}.");
+        }
 
         AttributedIdentifierSyntaxNode functionId = IdentifierList.Identifiers[0];
         if (functionId.Name != "_" && !context.TryDefineMapping(functionId.Name, returnType)) 
         {
-            throw new ParserException($"Redefinition of module export: {functionId.NameToken}.");
+            throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
         }
     }
 

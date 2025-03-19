@@ -9,6 +9,8 @@ public class AttributedIdentifierListSyntaxNode
 
     public IdentifierListSyntaxNode Inner { get; }
 
+    public int IdentifierCount => Identifiers.Length;
+
     public AttributedIdentifierSyntaxNode[] Identifiers { get; }
 
     public AttributedIdentifierListSyntaxNode(Context context, IdentifierListSyntaxNode inner)

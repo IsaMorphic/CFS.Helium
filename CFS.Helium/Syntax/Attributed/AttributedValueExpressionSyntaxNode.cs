@@ -45,7 +45,14 @@ public abstract class AttributedValueExpressionSyntaxNode : AttributedExpression
                         throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer, sequence, or integer valued function.");
                     }
                 default:
-                    return Context.GetFunctionValueType(funcValueType.ReturnValueType, funcValueType.Multiplicity - 1);
+                    if (valueType is IntegerValueType)
+                    {
+                        return Context.GetFunctionValueType(funcValueType.ReturnValueType, funcValueType.Multiplicity - 1);
+                    }
+                    else 
+                    {
+                        throw new ParserException($"Attempt to pass a non-integer argument to a higher order function is invalid: {valueToken}");
+                    }
             }
         }
         else if (leftExprType is UndefinedValueType) 

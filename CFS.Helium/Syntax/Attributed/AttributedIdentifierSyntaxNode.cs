@@ -23,7 +23,7 @@ public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNod
         }
         else
         {
-            return (Context.UndefinedValueType, NameToken);
+            throw new ParserException($"Found use of undefined identifier: {NameToken}");
         }
     }
 }
