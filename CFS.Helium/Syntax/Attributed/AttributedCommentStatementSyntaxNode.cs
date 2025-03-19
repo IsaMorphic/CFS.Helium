@@ -10,7 +10,7 @@ public class AttributedCommentStatementSyntaxNode : AttributedStatementSyntaxNod
     public new CommentStatementSyntaxNode Inner => 
         (CommentStatementSyntaxNode)base.Inner;
 
-    public AttributedCommentStatementSyntaxNode(Context context, StatementSyntaxNode inner) : base(context, inner)
+    internal AttributedCommentStatementSyntaxNode(Context context, StatementSyntaxNode inner) : base(context, inner)
     {
     }
 }

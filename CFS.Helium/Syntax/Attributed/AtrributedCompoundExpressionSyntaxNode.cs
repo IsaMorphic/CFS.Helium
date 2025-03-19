@@ -12,7 +12,7 @@ public class AttributedCompoundExpressionSyntaxNode : AttributedExpressionSyntax
     public new CompoundExpressionSyntaxNode Inner => 
         (CompoundExpressionSyntaxNode)base.Inner;
 
-    public AttributedCompoundExpressionSyntaxNode(Context context, CompoundExpressionSyntaxNode inner) : base(context, inner)
+    internal AttributedCompoundExpressionSyntaxNode(Context context, CompoundExpressionSyntaxNode inner) : base(context, inner)
     {
         Value = inner.Value.CreateAttributed(context);
         Expression = inner.Expression?.CreateAttributed(context);

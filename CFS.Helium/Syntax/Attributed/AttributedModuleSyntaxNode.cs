@@ -12,21 +12,17 @@ public class AttributedModuleSyntaxNode
 
     public AttributedStatementSyntaxNode[] Statements { get; }
 
-    public AttributedModuleSyntaxNode(Context context, ModuleSyntaxNode inner) 
+    internal AttributedModuleSyntaxNode(Context context, ModuleSyntaxNode inner) 
     {
         Context = context;
         Inner = inner;
         Statements = inner.Statements
             .Select(x => x.CreateAttributed(context))
             .ToArray();
-
-        AttributedModuleStatementSyntaxNode? moduleDeclaration = Statements
-            .Select(x => x as AttributedModuleStatementSyntaxNode)
-            .SkipWhile(x => x is null)
-            .FirstOrDefault();
-        if (moduleDeclaration is null || moduleDeclaration.Identifier.Name == "_")
+        if(Statements.SkipWhile(x => x is AttributedImportStatementSyntaxNode)
+            .Any(x => x is AttributedImportStatementSyntaxNode))
         {
-            throw new ParserException("Module declaration statement is invalid or missing.");
+            throw new ParserException($"Import statements can only appear directly before the module declaration.");
         }
     }
 }

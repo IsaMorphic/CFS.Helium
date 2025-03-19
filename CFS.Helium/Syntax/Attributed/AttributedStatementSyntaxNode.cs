@@ -8,7 +8,7 @@ public abstract class AttributedStatementSyntaxNode
 
     public StatementSyntaxNode Inner { get; }
 
-    public AttributedStatementSyntaxNode(Context context, StatementSyntaxNode inner)
+    internal AttributedStatementSyntaxNode(Context context, StatementSyntaxNode inner)
     {
         Context = context;
         Inner = inner;

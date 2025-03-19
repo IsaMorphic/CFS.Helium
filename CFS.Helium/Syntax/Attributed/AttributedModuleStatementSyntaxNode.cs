@@ -9,7 +9,7 @@ public class AttributedModuleStatementSyntaxNode : AttributedStatementSyntaxNode
     public new ModuleStatementSyntaxNode Inner =>
         (ModuleStatementSyntaxNode)base.Inner;
 
-    public AttributedModuleStatementSyntaxNode(Context context, ModuleStatementSyntaxNode inner) : base(context, inner)
+    internal AttributedModuleStatementSyntaxNode(Context context, ModuleStatementSyntaxNode inner) : base(context, inner)
     {
         Identifier = Inner.Identifier.CreateAttributed(context);
     }

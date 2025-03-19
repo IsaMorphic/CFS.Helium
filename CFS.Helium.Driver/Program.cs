@@ -1,20 +1,17 @@
-﻿using CFS.Helium.Parsing;
-using CFS.Helium.Syntax;
+﻿using CFS.Helium.Driver;
 using CFS.Helium.Syntax.Attributed;
 
-try
+Compiler compiler = new();
+foreach (string filePath in args.Select(Path.GetFullPath))
 {
-    AttributedModuleSyntaxNode attrModule;
-    using (TextReader reader = File.OpenText(args.Length > 0 ? args[0] : "program.txt"))
+    using TextReader reader = File.OpenText(filePath);
+    if (!compiler.TryParseAndAddModule(reader))
     {
-        attrModule = Parser.ParseModule(reader).CreateAttributed(new());
+        throw new CompilerException($"Duplicate input module found in file: \"{filePath}\"");
     }
-    Console.WriteLine("Parse completed successfully! Module contains " + 
-        $"{attrModule.Statements.Length} statements.");
-
 }
-catch (ParserException ex) 
+
+foreach((string moduleName, AttributedModuleSyntaxNode module) in compiler.VerifyAll())
 {
-    Console.WriteLine("Parse completed unsuccessfully with error:");
-    Console.WriteLine(ex.Message);
+    Console.WriteLine($"Verified module \"{moduleName}\" containing {module.Statements.Length} statements as correct.");    
 }

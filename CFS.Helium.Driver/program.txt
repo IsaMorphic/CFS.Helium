@@ -1,8 +1,7 @@
+import stdlib;
+
 " simple program demonstrating the G-flat language
 module MyProgram;
-
-" TODO: define 'print' in std lib
-print n := n;
 
 " function definition
 max a b := | a b (>) a b;

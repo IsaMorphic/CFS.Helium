@@ -12,7 +12,7 @@ public class AttributedWrappedExpressionSyntaxNode : AttributedValueExpressionSy
     public new WrappedExpressionSyntaxNode Inner =>
         (WrappedExpressionSyntaxNode)base.Inner;
 
-    public AttributedWrappedExpressionSyntaxNode(Context context, WrappedExpressionSyntaxNode inner) : base(context, inner)
+    internal AttributedWrappedExpressionSyntaxNode(Context context, WrappedExpressionSyntaxNode inner) : base(context, inner)
     {
         Expression = Inner.Expression.CreateAttributed(context);
     }

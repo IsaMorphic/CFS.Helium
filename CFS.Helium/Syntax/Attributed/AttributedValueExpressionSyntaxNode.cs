@@ -7,7 +7,7 @@ public abstract class AttributedValueExpressionSyntaxNode : AttributedExpression
 {
     public new ValueExpressionSyntaxNode Inner => (ValueExpressionSyntaxNode)base.Inner;
 
-    public AttributedValueExpressionSyntaxNode
+    internal AttributedValueExpressionSyntaxNode
         (Context context, ValueExpressionSyntaxNode inner) : base(context, inner)
     {
     }

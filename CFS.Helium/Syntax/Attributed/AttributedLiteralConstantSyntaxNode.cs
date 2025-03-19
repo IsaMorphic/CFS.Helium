@@ -11,7 +11,7 @@ public class AttributedLiteralConstantSyntaxNode : AttributedValueExpressionSynt
 
     public new LiteralConstantSyntaxNode Inner => (LiteralConstantSyntaxNode)base.Inner;
 
-    public AttributedLiteralConstantSyntaxNode(Context context, LiteralConstantSyntaxNode inner) : base(context, inner)
+    internal AttributedLiteralConstantSyntaxNode(Context context, LiteralConstantSyntaxNode inner) : base(context, inner)
     {
     }
 

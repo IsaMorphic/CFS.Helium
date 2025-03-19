@@ -14,7 +14,7 @@ public class AttributedOperationExpressionSyntaxNode : AttributedExpressionSynta
     public new OperationExpressionSyntaxNode Inner =>
         (OperationExpressionSyntaxNode)base.Inner;
 
-    public AttributedOperationExpressionSyntaxNode(Context context, OperationExpressionSyntaxNode inner) : base(context, inner)
+    internal AttributedOperationExpressionSyntaxNode(Context context, OperationExpressionSyntaxNode inner) : base(context, inner)
     {
         Expression = Inner.Expression?.CreateAttributed(context);
     }

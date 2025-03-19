@@ -11,7 +11,7 @@ public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNod
 
     public new IdentifierSyntaxNode Inner => (IdentifierSyntaxNode)base.Inner;
 
-    public AttributedIdentifierSyntaxNode(Context context, IdentifierSyntaxNode inner) : base(context, inner)
+    internal AttributedIdentifierSyntaxNode(Context context, IdentifierSyntaxNode inner) : base(context, inner)
     {
     }
 

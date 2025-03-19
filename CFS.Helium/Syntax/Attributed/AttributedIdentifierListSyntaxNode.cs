@@ -13,7 +13,7 @@ public class AttributedIdentifierListSyntaxNode
 
     public AttributedIdentifierSyntaxNode[] Identifiers { get; }
 
-    public AttributedIdentifierListSyntaxNode(Context context, IdentifierListSyntaxNode inner)
+    internal AttributedIdentifierListSyntaxNode(Context context, IdentifierListSyntaxNode inner)
     {
         Context = context;
         Inner = inner;

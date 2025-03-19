@@ -8,7 +8,7 @@ public abstract class AttributedExpressionSyntaxNode
 
     public ExpressionSyntaxNode Inner { get; }
 
-    public AttributedExpressionSyntaxNode(Context context, ExpressionSyntaxNode inner)
+    internal AttributedExpressionSyntaxNode(Context context, ExpressionSyntaxNode inner)
     {
         Context = context;
         Inner = inner;

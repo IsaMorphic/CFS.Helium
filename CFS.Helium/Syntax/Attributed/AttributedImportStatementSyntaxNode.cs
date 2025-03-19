@@ -9,7 +9,7 @@ public class AttributedImportStatementSyntaxNode : AttributedStatementSyntaxNode
     public new ImportStatementSyntaxNode Inner =>
         (ImportStatementSyntaxNode)base.Inner;
 
-    public AttributedImportStatementSyntaxNode(Context context, ImportStatementSyntaxNode inner) : base(context, inner)
+    internal AttributedImportStatementSyntaxNode(Context context, ImportStatementSyntaxNode inner) : base(context, inner)
     {
         Identifier = Inner.Identifier.CreateAttributed(context);
     }

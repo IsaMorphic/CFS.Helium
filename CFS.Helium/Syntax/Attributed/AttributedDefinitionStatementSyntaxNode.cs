@@ -14,7 +14,7 @@ public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntax
     public new DefinitionStatementSyntaxNode Inner =>
         (DefinitionStatementSyntaxNode)base.Inner;
 
-    public AttributedDefinitionStatementSyntaxNode(Context context, DefinitionStatementSyntaxNode inner) : base(context, inner)
+    internal AttributedDefinitionStatementSyntaxNode(Context context, DefinitionStatementSyntaxNode inner) : base(context, inner)
     {
         Context = new Context(context);
 
