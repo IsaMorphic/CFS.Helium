@@ -1,5 +1,6 @@
 ﻿using CFS.Helium.Parsing;
 using CFS.Helium.Syntax;
+using CFS.Helium.Syntax.Attributed;
 
 try
 {
@@ -10,6 +11,7 @@ try
     }
     Console.WriteLine("Parse completed successfully! Module contains " +
         $"{module.Statements.Length} statements.");
+    AttributedModuleSyntaxNode aast = module.CreateAttributed(new());
 }
 catch (ParserException ex) 
 {

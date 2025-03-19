@@ -4,7 +4,8 @@ using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public abstract class ValueExpressionSyntaxNode : ExpressionSyntaxNode, IAttributed<AttributedValueExpressionSyntaxNode>, IParsable<ValueExpressionSyntaxNode>
+public abstract class ValueExpressionSyntaxNode : ExpressionSyntaxNode, 
+    IAttributed<AttributedValueExpressionSyntaxNode>, IParsable<ValueExpressionSyntaxNode>
 {
     public new AttributedValueExpressionSyntaxNode CreateAttributed(Context context) => 
         (AttributedValueExpressionSyntaxNode)CreateAttributedCore(context);

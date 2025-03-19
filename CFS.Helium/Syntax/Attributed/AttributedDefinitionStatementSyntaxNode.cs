@@ -19,12 +19,13 @@ public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntax
         Context = new Context(context);
 
         IdentifierList = inner.IdentifierList.CreateAttributed(context);
-        Expression = inner.Expression.CreateAttributed(context);
-
-        foreach(string name in IdentifierList.Identifiers[1..].Select(x => x.Name))
+        foreach (string name in IdentifierList.Identifiers[1..].Select(x => x.Name))
         {
             Context.DefineMapping(name, Context.IntegerValueType);
         }
+
+        Expression = inner.Expression.CreateAttributed(Context);
+        context.DefineMapping(IdentifierList.Identifiers[0].Name, GetValueType());
     }
 
     public ValueType GetValueType()
@@ -32,13 +33,13 @@ public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntax
         if(IdentifierList.Identifiers.Length > 1)
         {
             return Context.GetFunctionValueType(
-                Expression.GetValueType(), 
+                Expression.GetValueType(null), 
                 IdentifierList.Identifiers.Length - 1
                 );
         }
         else
         {
-            return Expression.GetValueType();
+            return Expression.GetValueType(null);
         }
     }
 }

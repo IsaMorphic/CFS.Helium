@@ -15,15 +15,15 @@ public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNod
     {
     }
 
-    public override ValueType GetValueType()
+    protected override (ValueType, Token) GetValueTypeCore()
     {
         if(Context.TryGetMapping(Name, out ValueType? valueType))
         {
-            return valueType;
+            return (valueType, NameToken);
         }
         else
         {
-            throw new ParserException($"Encountered use of undefined value {NameToken}.");
+            return (Context.UndefinedValueType, NameToken);
         }
     }
 }

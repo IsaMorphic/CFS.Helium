@@ -15,8 +15,8 @@ public class AttributedLiteralConstantSyntaxNode : AttributedValueExpressionSynt
     {
     }
 
-    public override ValueType GetValueType()
+    protected override (ValueType, Token) GetValueTypeCore()
     {
-        return Context.IntegerValueType;
+        return (Context.IntegerValueType, ValueToken);
     }
 }

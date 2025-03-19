@@ -45,7 +45,7 @@ internal class Lexer : IDisposable
                             _ => TokenKind.Unknown,
                         };
 
-                        yield return new (lineNum, group.Index, kind, group.Value);
+                        yield return new (lineNum, group.Index + 1, kind, group.Value);
                     }
                 }
             }

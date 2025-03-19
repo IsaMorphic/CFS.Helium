@@ -1,7 +1,10 @@
 module MyProgram;
 
+" TODO: define 'print' in std lib
+print n := 0;
+
 " function definition
-PrintMax a b := print (| (>) a b);
+PrintMax a b := print (| (> a b) a b);
 
 " main loop
 x := 2;

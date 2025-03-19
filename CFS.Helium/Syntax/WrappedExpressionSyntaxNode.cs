@@ -4,24 +4,32 @@ using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class WrappedExpressionSyntaxNode : ValueExpressionSyntaxNode, IParsable<WrappedExpressionSyntaxNode>
+public class WrappedExpressionSyntaxNode : ValueExpressionSyntaxNode, 
+    IAttributed<AttributedWrappedExpressionSyntaxNode>, IParsable<WrappedExpressionSyntaxNode>
 {
     public ExpressionSyntaxNode Expression { get; }
 
-    private WrappedExpressionSyntaxNode(ExpressionSyntaxNode expression)
+    public Token ExpressionToken { get; }
+
+    private WrappedExpressionSyntaxNode(ExpressionSyntaxNode expression, Token expressionToken)
     {
         Expression = expression;
+        ExpressionToken = expressionToken;
     }
 
     protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
-        Expression.CreateAttributed(context);
+        CreateAttributed(context);
+
+    public new AttributedWrappedExpressionSyntaxNode CreateAttributed(Context context) =>
+        new AttributedWrappedExpressionSyntaxNode(context, this);
 
     public static WrappedExpressionSyntaxNode? Parse(Parser parser)
     {
+        Token token = parser.Lexer.GetCurrentToken()!;
         ExpressionSyntaxNode? expr = parser.Parse<ExpressionSyntaxNode>();
         if (expr is not null)
         {
-            return new(expr);
+            return new(expr, token);
         }
         else 
         {

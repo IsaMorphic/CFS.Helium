@@ -14,5 +14,5 @@ public abstract class AttributedExpressionSyntaxNode
         Inner = inner;
     }
 
-    public abstract ValueType GetValueType();
+    public abstract ValueType GetValueType(ValueType? leftExprType);
 }

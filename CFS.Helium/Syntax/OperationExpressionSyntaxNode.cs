@@ -1,8 +1,11 @@
+using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax;
 
-public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<OperationExpressionSyntaxNode>
+public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, 
+    IAttributed<AttributedOperationExpressionSyntaxNode>, IParsable<OperationExpressionSyntaxNode>
 {
     public Token OperationToken { get; }
 
@@ -16,6 +19,12 @@ public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, IParsable<Ope
         OperationKind = kind;
         Expression = expression;
     }
+
+    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+        CreateAttributed(context);
+
+    public new AttributedOperationExpressionSyntaxNode CreateAttributed(Context context) =>
+        new AttributedOperationExpressionSyntaxNode(context, this);
 
     static OperationExpressionSyntaxNode? IParsable<OperationExpressionSyntaxNode>.Parse(Parser parser)
     {

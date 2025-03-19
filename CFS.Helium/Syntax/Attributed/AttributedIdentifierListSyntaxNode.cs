@@ -7,9 +7,9 @@ public class AttributedIdentifierListSyntaxNode
 {
     public Context Context { get; }
 
-    public AttributedIdentifierSyntaxNode[] Identifiers { get; }
-
     public IdentifierListSyntaxNode Inner { get; }
+
+    public AttributedIdentifierSyntaxNode[] Identifiers { get; }
 
     public AttributedIdentifierListSyntaxNode(Context context, IdentifierListSyntaxNode inner)
     {

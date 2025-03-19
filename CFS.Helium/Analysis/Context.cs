@@ -15,6 +15,8 @@ public class Context
 
     public ValueType SequenceValueType { get; }
 
+    public ValueType UndefinedValueType { get; }
+
     public ValueType GetFunctionValueType(ValueType returnValueType, int multiplicity)
     {
         if(parent is not null)
@@ -39,6 +41,7 @@ public class Context
 
         IntegerValueType = parent?.IntegerValueType ?? new IntegerValueType();
         SequenceValueType = parent?.SequenceValueType ?? new SequenceValueType();
+        UndefinedValueType = parent?.UndefinedValueType ?? new UndefinedValueType();
     }
 
     public void DefineMapping(string name, ValueType valueType)
