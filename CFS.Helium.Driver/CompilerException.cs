@@ -1,3 +1,5 @@
+namespace CFS.Helium.Driver;
+
 [Serializable]
 public class CompilerException : Exception
 {
