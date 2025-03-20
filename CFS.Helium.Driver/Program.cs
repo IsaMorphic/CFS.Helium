@@ -1,8 +1,15 @@
 ﻿using CFS.Helium.Driver;
 using CFS.Helium.Syntax.Attributed;
+using Microsoft.Extensions.FileSystemGlobbing;
+
+Matcher matcher = new();
+foreach (string pattern in args) 
+{
+    matcher.AddInclude(pattern);
+}
 
 Compiler compiler = new();
-foreach (string filePath in args.Select(Path.GetFullPath))
+foreach (string filePath in matcher.GetResultsInFullPath(Environment.CurrentDirectory))
 {
     using TextReader reader = File.OpenText(filePath);
     if (!compiler.TryParseAndAddModule(reader))

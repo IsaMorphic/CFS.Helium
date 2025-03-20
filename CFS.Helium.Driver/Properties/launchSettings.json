@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "CFS.Helium.Driver": {
+      "commandName": "Project",
+      "commandLineArgs": "*.Gb"
+    }
+  }
+}

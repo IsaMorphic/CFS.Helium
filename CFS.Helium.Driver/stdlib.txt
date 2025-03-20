@@ -1,5 +1,0 @@
-module stdlib;
-
-neg := (*) -1;
-
-print n := n;

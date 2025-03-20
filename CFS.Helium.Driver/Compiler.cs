@@ -37,9 +37,10 @@ public class Compiler
         foreach((string moduleName, ModuleSyntaxNode module) in moduleMapping)
         {
             Context context = new();
-            foreach(IdentifierSyntaxNode importModuleId in module.Statements
+            foreach (IdentifierSyntaxNode importModuleId in module.Statements
+                .TakeWhile(x => x is not ModuleStatementSyntaxNode)
                 .Select(x => x as ImportStatementSyntaxNode)
-                .TakeWhile(x => x is not null)
+                .Where(x => x is not null)
                 .Select(x => x!.Identifier))
             {
                 if(importModuleId.Name != moduleName && moduleMapping.TryGetValue(importModuleId.Name, out ModuleSyntaxNode? importModule))
@@ -52,7 +53,7 @@ public class Compiler
                 }
                 else
                 {
-                    throw new ParserException($"Undefined module name {importModuleId.NameToken}");
+                    throw new ParserException($"Undefined module name: {importModuleId.NameToken}");
                 }
             }
 

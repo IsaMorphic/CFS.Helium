@@ -19,10 +19,17 @@ public class AttributedModuleSyntaxNode
         Statements = inner.Statements
             .Select(x => x.CreateAttributed(context))
             .ToArray();
-        if(Statements.SkipWhile(x => x is AttributedImportStatementSyntaxNode)
-            .Any(x => x is AttributedImportStatementSyntaxNode))
+
+        if (Statements.TakeWhile(x => x is not AttributedModuleStatementSyntaxNode)
+            .Any(x => x is AttributedDefinitionStatementSyntaxNode)) 
         {
-            throw new ParserException($"Import statements can only appear directly before the module declaration.");
+            throw new ParserException($"Definition statements can only appear after the module declaration.");
+        }
+
+        if(Statements.SkipWhile(x => x is not AttributedModuleStatementSyntaxNode)
+            .Skip(1).Any(x => x is AttributedImportStatementSyntaxNode))
+        {
+            throw new ParserException($"Import statements can only appear before the module declaration.");
         }
     }
 }

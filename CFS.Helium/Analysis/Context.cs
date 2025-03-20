@@ -46,7 +46,7 @@ public class Context
 
     public bool TryDefineMapping(string name, ValueType valueType)
     {
-        return definedMappings.TryAdd(name, valueType);
+        return name == "_" || definedMappings.TryAdd(name, valueType);
     }
 
     public bool TryGetMapping(string name, [NotNullWhen(true)] out ValueType? valueType)

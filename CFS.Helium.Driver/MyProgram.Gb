@@ -1,0 +1,11 @@
+﻿" simple program demonstrating G♭
+import Core;
+
+module MyProgram;
+
+" function definition
+PrintMax := print max;
+
+" main loop
+x := read unit;
+_ := PrintMax x .. 1 3;

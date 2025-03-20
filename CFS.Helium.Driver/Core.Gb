@@ -1,0 +1,21 @@
+﻿" Core function definitions for G♭
+
+module Core;
+
+" Void types
+epsilon := .. 0 0;
+unit := -2147483648;
+
+" Unary negation
+neg := (*) -1;
+
+" Standard min/max
+max a b := | a b (>) a b;
+min a b := | a b (<) a b;
+
+" Standard absolute value
+abs x := | (neg x) x (<) x 0;
+
+" Standard terminal I/O
+read _ := unit;
+print x := epsilon;
