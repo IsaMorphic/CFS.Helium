@@ -1,4 +1,4 @@
-﻿using CFS.Helium.Attributes;
+﻿using CFS.Helium.Generation;
 
 namespace CFS.Helium.Demo
 {

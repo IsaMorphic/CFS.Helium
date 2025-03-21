@@ -17,9 +17,9 @@ namespace CFS.Helium.Syntax.Attributed
 
         protected override (ValueType, Token) GetValueTypeCore()
         {
-            if (Context.TryGetMapping(Name, out ValueType valueType))
+            if (Context.TryGetMapping(Name, out ValueDefinition valueDefinition))
             {
-                return (valueType, NameToken);
+                return (valueDefinition.Type, NameToken);
             }
             else
             {

@@ -10,6 +10,8 @@ namespace CFS.Helium.Syntax.Attributed
 
         public ModuleSyntaxNode Inner { get; }
 
+        public string Name => Inner.Name;
+
         public AttributedStatementSyntaxNode[] Statements { get; }
 
         internal AttributedModuleSyntaxNode(Context context, ModuleSyntaxNode inner)
@@ -17,7 +19,12 @@ namespace CFS.Helium.Syntax.Attributed
             Context = context;
             Inner = inner;
             Statements = inner.Statements
-                .Select(x => x.CreateAttributed(context))
+                .Select(x =>
+                {
+                    AttributedStatementSyntaxNode statement = x.CreateAttributed(context);
+                    statement.Module = this;
+                    return statement;
+                })
                 .ToArray();
 
             if (Statements.TakeWhile(x => !(x is AttributedModuleStatementSyntaxNode))

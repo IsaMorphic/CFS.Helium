@@ -51,6 +51,11 @@ namespace CFS.Helium.Parsing
             return hashCode;
         }
 
+        public override string ToString()
+        {
+            return $"{{ Line = {Line}, Column = {Column}, Kind = {Kind}, Value = {Value} }}";
+        }
+
         public static bool operator ==(Token left, Token right)
         {
             return EqualityComparer<Token>.Default.Equals(left, right);

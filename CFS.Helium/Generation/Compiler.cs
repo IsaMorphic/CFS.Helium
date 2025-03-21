@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace CFS.Helium.Compiling
+namespace CFS.Helium.Generation
 {
     public class Compiler
     {
@@ -18,27 +18,17 @@ namespace CFS.Helium.Compiling
             moduleMapping = new Dictionary<string, ModuleSyntaxNode>();
         }
 
-        public bool TryParseAndAddModule(TextReader reader)
+        public bool TryAddModule(TextReader reader)
         {
-            ModuleSyntaxNode module = Parser.ParseModule(reader);
             try
             {
-                ModuleStatementSyntaxNode decl = module.Statements
-                .Select(x => x as ModuleStatementSyntaxNode)
-                .Single(x => x != null);
-                if (decl.Identifier.Name != "_")
-                {
-                    moduleMapping.Add(decl.Identifier.Name, module);
-                }
+                ModuleSyntaxNode module = Parser.ParseModule(reader);
+                moduleMapping.Add(module.Name, module);
                 return true;
             }
-            catch (ArgumentException)
+            catch (ArgumentException) 
             {
                 return false;
-            }
-            catch (InvalidOperationException)
-            {
-                throw new ParserException("Module declaration statement is invalid or missing.");
             }
         }
 

@@ -1,3 +1,4 @@
+using CFS.Helium.Syntax.Attributed;
 using System;
 using System.Collections.Generic;
 
@@ -7,7 +8,7 @@ namespace CFS.Helium.Analysis
     {
         private readonly Context parent;
 
-        private readonly Dictionary<string, ValueType> definedMappings;
+        private readonly Dictionary<string, ValueDefinition> definedMappings;
 
         private readonly Dictionary<(ValueType, int), ValueType> funcValueTypes;
 
@@ -36,7 +37,7 @@ namespace CFS.Helium.Analysis
         {
             this.parent = parent;
 
-            definedMappings = new Dictionary<string, ValueType>();
+            definedMappings = new Dictionary<string, ValueDefinition>();
             funcValueTypes = new Dictionary<(ValueType, int), ValueType>();
 
             IntegerValueType = parent?.IntegerValueType ?? new IntegerValueType();
@@ -44,39 +45,40 @@ namespace CFS.Helium.Analysis
             UndefinedValueType = parent?.UndefinedValueType ?? new UndefinedValueType();
         }
 
-        public bool TryDefineMapping(string name, ValueType valueType)
+        public bool TryDefineMapping(string name, ValueType valueType, AttributedModuleSyntaxNode module)
         {
-            if (name == "_") {
+            if (name == "_")
+            {
                 return true;
             }
-            else 
+            else
             {
                 try
                 {
-                    definedMappings.Add(name, valueType);
+                    definedMappings.Add(name, new ValueDefinition(name, valueType, module));
                     return true;
                 }
-                catch (ArgumentException) 
+                catch (ArgumentException)
                 {
                     return false;
                 }
             }
         }
 
-        public bool TryGetMapping(string name, out ValueType valueType)
+        public bool TryGetMapping(string name, out ValueDefinition valueDefinition)
         {
-            if (definedMappings.TryGetValue(name, out ValueType thisValueType))
+            if (definedMappings.TryGetValue(name, out ValueDefinition _valueDefinition))
             {
-                valueType = thisValueType;
+                valueDefinition = _valueDefinition;
                 return true;
             }
             else if (parent != null)
             {
-                return parent.TryGetMapping(name, out valueType);
+                return parent.TryGetMapping(name, out valueDefinition);
             }
             else
             {
-                valueType = null;
+                valueDefinition = null;
                 return false;
             }
         }

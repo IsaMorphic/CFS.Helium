@@ -1,6 +1,6 @@
 using System;
 
-namespace CFS.Helium.Compiling
+namespace CFS.Helium.Generation
 {
     [Serializable]
     public class CompilerException : Exception

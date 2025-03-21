@@ -21,14 +21,14 @@ namespace CFS.Helium.Syntax.Attributed
 
             IdentifierList = inner.IdentifierList.CreateAttributed(context);
 
-            if (IdentifierList.IdentifierCount > 1 && !Context.TryDefineMapping(IdentifierList.Identifiers[0].Name, Context.UndefinedValueType))
+            if (IdentifierList.IdentifierCount > 1 && !Context.TryDefineMapping(IdentifierList.Identifiers[0].Name, Context.UndefinedValueType, Module))
             {
                 throw new ParserException($"Redefinition of function value: {IdentifierList.Identifiers[0].NameToken}.");
             }
 
             foreach (AttributedIdentifierSyntaxNode parameterId in IdentifierList.Identifiers.Skip(1))
             {
-                if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType))
+                if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType, Module))
                 {
                     throw new ParserException($"Redefinition of function parameter: {parameterId.NameToken}.");
                 }
@@ -42,7 +42,7 @@ namespace CFS.Helium.Syntax.Attributed
             }
 
             AttributedIdentifierSyntaxNode functionId = IdentifierList.Identifiers[0];
-            if (functionId.Name != "_" && !context.TryDefineMapping(functionId.Name, returnType))
+            if (functionId.Name != "_" && !context.TryDefineMapping(functionId.Name, returnType, Module))
             {
                 throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
             }

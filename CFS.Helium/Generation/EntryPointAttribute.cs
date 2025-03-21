@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CFS.Helium.Attributes
+namespace CFS.Helium.Generation
 {
     [AttributeUsage(AttributeTargets.Method)]
     public class EntryPointAttribute : Attribute

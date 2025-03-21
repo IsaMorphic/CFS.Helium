@@ -10,8 +10,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\CFS.Helium.SourceGenerator\CFS.Helium.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-		<ProjectReference Include="..\CFS.Helium\CFS.Helium.csproj" />
+		<ProjectReference Include="..\CFS.Helium\CFS.Helium.csproj" OutputItemType="Analyzer" />
 	</ItemGroup>
 
 	<ItemGroup>
