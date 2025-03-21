@@ -1,16 +1,17 @@
 using CFS.Helium.Analysis;
 
-namespace CFS.Helium.Syntax.Attributed;
-
-public abstract class AttributedStatementSyntaxNode
+namespace CFS.Helium.Syntax.Attributed
 {
-    public Context Context { get; }
-
-    public StatementSyntaxNode Inner { get; }
-
-    internal AttributedStatementSyntaxNode(Context context, StatementSyntaxNode inner)
+    public abstract class AttributedStatementSyntaxNode
     {
-        Context = context;
-        Inner = inner;
+        public Context Context { get; }
+
+        public StatementSyntaxNode Inner { get; }
+
+        internal AttributedStatementSyntaxNode(Context context, StatementSyntaxNode inner)
+        {
+            Context = context;
+            Inner = inner;
+        }
     }
 }

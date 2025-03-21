@@ -2,34 +2,35 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 
-namespace CFS.Helium.Syntax.Attributed;
-
-public class AttributedModuleSyntaxNode
+namespace CFS.Helium.Syntax.Attributed
 {
-    public Context Context { get; }
-
-    public ModuleSyntaxNode Inner { get; }
-
-    public AttributedStatementSyntaxNode[] Statements { get; }
-
-    internal AttributedModuleSyntaxNode(Context context, ModuleSyntaxNode inner) 
+    public class AttributedModuleSyntaxNode
     {
-        Context = context;
-        Inner = inner;
-        Statements = inner.Statements
-            .Select(x => x.CreateAttributed(context))
-            .ToArray();
+        public Context Context { get; }
 
-        if (Statements.TakeWhile(x => x is not AttributedModuleStatementSyntaxNode)
-            .Any(x => x is AttributedDefinitionStatementSyntaxNode)) 
-        {
-            throw new ParserException($"Definition statements can only appear after the module declaration.");
-        }
+        public ModuleSyntaxNode Inner { get; }
 
-        if(Statements.SkipWhile(x => x is not AttributedModuleStatementSyntaxNode)
-            .Skip(1).Any(x => x is AttributedImportStatementSyntaxNode))
+        public AttributedStatementSyntaxNode[] Statements { get; }
+
+        internal AttributedModuleSyntaxNode(Context context, ModuleSyntaxNode inner)
         {
-            throw new ParserException($"Import statements can only appear before the module declaration.");
+            Context = context;
+            Inner = inner;
+            Statements = inner.Statements
+                .Select(x => x.CreateAttributed(context))
+                .ToArray();
+
+            if (Statements.TakeWhile(x => !(x is AttributedModuleStatementSyntaxNode))
+                .Any(x => x is AttributedDefinitionStatementSyntaxNode))
+            {
+                throw new ParserException($"Definition statements can only appear after the module declaration.");
+            }
+
+            if (Statements.SkipWhile(x => !(x is AttributedModuleStatementSyntaxNode))
+                .Skip(1).Any(x => x is AttributedImportStatementSyntaxNode))
+            {
+                throw new ParserException($"Import statements can only appear before the module declaration.");
+            }
         }
     }
 }

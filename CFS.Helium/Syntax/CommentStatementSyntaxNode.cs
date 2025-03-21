@@ -2,33 +2,34 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class CommentStatementSyntaxNode : StatementSyntaxNode,
-    IAttributed<AttributedCommentStatementSyntaxNode>, IParsable<CommentStatementSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public string Comment { get; }
-
-    private CommentStatementSyntaxNode(string comment)
+    public class CommentStatementSyntaxNode : StatementSyntaxNode,
+        IAttributed<AttributedCommentStatementSyntaxNode>
     {
-        Comment = comment.TrimStart('"').Trim();
-    }
+        public string Comment { get; }
 
-    protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
-        CreateAttributed(context);
-
-    public new AttributedCommentStatementSyntaxNode CreateAttributed(Context context) =>
-        new AttributedCommentStatementSyntaxNode(context, this);
-
-    static CommentStatementSyntaxNode? IParsable<CommentStatementSyntaxNode>.Parse(Parser parser)
-    {
-        Token? token = parser.Lexer.GetCurrentToken();
-        switch (token?.Kind)
+        private CommentStatementSyntaxNode(string comment)
         {
-            case TokenKind.CommentLine:
-                return new(token.Value);
-            default:
-                throw new ParserException($"Expected comment but got \"{token}\" instead.");
+            Comment = comment.TrimStart('"').Trim();
+        }
+
+        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
+            CreateAttributed(context);
+
+        public new AttributedCommentStatementSyntaxNode CreateAttributed(Context context) =>
+            new AttributedCommentStatementSyntaxNode(context, this);
+
+        internal new static CommentStatementSyntaxNode Parse(Parser parser)
+        {
+            Token token = parser.Lexer.GetCurrentToken();
+            switch (token?.Kind)
+            {
+                case TokenKind.CommentLine:
+                    return new CommentStatementSyntaxNode(token.Value);
+                default:
+                    throw new ParserException($"Expected comment but got \"{token}\" instead.");
+            }
         }
     }
 }

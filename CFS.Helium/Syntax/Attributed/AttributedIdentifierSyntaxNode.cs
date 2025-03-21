@@ -1,29 +1,30 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 
-namespace CFS.Helium.Syntax.Attributed;
-
-public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNode
+namespace CFS.Helium.Syntax.Attributed
 {
-    public string Name => Inner.Name;
-
-    public Token NameToken => Inner.NameToken;
-
-    public new IdentifierSyntaxNode Inner => (IdentifierSyntaxNode)base.Inner;
-
-    internal AttributedIdentifierSyntaxNode(Context context, IdentifierSyntaxNode inner) : base(context, inner)
+    public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNode
     {
-    }
+        public string Name => Inner.Name;
 
-    protected override (ValueType, Token) GetValueTypeCore()
-    {
-        if(Context.TryGetMapping(Name, out ValueType? valueType))
+        public Token NameToken => Inner.NameToken;
+
+        public new IdentifierSyntaxNode Inner => (IdentifierSyntaxNode)base.Inner;
+
+        internal AttributedIdentifierSyntaxNode(Context context, IdentifierSyntaxNode inner) : base(context, inner)
         {
-            return (valueType, NameToken);
         }
-        else
+
+        protected override (ValueType, Token) GetValueTypeCore()
         {
-            throw new ParserException($"Found use of undefined identifier: {NameToken}");
+            if (Context.TryGetMapping(Name, out ValueType valueType))
+            {
+                return (valueType, NameToken);
+            }
+            else
+            {
+                throw new ParserException($"Found use of undefined identifier: {NameToken}");
+            }
         }
     }
 }

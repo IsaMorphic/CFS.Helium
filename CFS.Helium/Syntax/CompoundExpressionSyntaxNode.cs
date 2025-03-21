@@ -2,29 +2,30 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class CompoundExpressionSyntaxNode : ExpressionSyntaxNode, 
-    IAttributed<AttributedCompoundExpressionSyntaxNode>, IParsable<CompoundExpressionSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public ValueExpressionSyntaxNode Value { get; }
-
-    public ExpressionSyntaxNode? Expression { get; }
-
-    private CompoundExpressionSyntaxNode(ValueExpressionSyntaxNode value, ExpressionSyntaxNode? expression)
+    public class CompoundExpressionSyntaxNode : ExpressionSyntaxNode,
+        IAttributed<AttributedCompoundExpressionSyntaxNode>
     {
-        Value = value;
-        Expression = expression;
-    }
+        public ValueExpressionSyntaxNode Value { get; }
 
-    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
-        CreateAttributed(context);
+        public ExpressionSyntaxNode Expression { get; }
 
-    public new AttributedCompoundExpressionSyntaxNode CreateAttributed(Context context) =>
-        new AttributedCompoundExpressionSyntaxNode(context, this);
+        private CompoundExpressionSyntaxNode(ValueExpressionSyntaxNode value, ExpressionSyntaxNode expression)
+        {
+            Value = value;
+            Expression = expression;
+        }
 
-    static CompoundExpressionSyntaxNode? IParsable<CompoundExpressionSyntaxNode>.Parse(Parser parser)
-    {
-        return new(parser.Parse<ValueExpressionSyntaxNode>()!, parser.Parse<ExpressionSyntaxNode>());
+        protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+            CreateAttributed(context);
+
+        public new AttributedCompoundExpressionSyntaxNode CreateAttributed(Context context) =>
+            new AttributedCompoundExpressionSyntaxNode(context, this);
+
+        internal new static CompoundExpressionSyntaxNode Parse(Parser parser)
+        {
+            return new CompoundExpressionSyntaxNode(ValueExpressionSyntaxNode.Parse(parser), ExpressionSyntaxNode.Parse(parser));
+        }
     }
 }

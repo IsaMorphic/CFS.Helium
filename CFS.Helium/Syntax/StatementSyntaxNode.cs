@@ -1,43 +1,43 @@
-
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public abstract class StatementSyntaxNode : IAttributed<AttributedStatementSyntaxNode>, IParsable<StatementSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    protected abstract AttributedStatementSyntaxNode CreateAttributedCore(Context context);
-
-    public AttributedStatementSyntaxNode CreateAttributed(Context context) => 
-        CreateAttributedCore(context);
-
-    static StatementSyntaxNode? IParsable<StatementSyntaxNode>.Parse(Parser parser)
+    public abstract class StatementSyntaxNode : IAttributed<AttributedStatementSyntaxNode>
     {
-        Token? token = parser.Lexer.GetCurrentToken();
-        switch (token?.Kind)
+        protected abstract AttributedStatementSyntaxNode CreateAttributedCore(Context context);
+
+        public AttributedStatementSyntaxNode CreateAttributed(Context context) =>
+            CreateAttributedCore(context);
+
+        internal static StatementSyntaxNode Parse(Parser parser)
         {
-            case TokenKind.Keyword:
-                if (token.Value.ToLowerInvariant() == "module")
-                {
-                    parser.Lexer.GetNextToken();
-                    return parser.Parse<ModuleStatementSyntaxNode>();
-                }
-                else if (token.Value.ToLowerInvariant() == "import")
-                {
-                    parser.Lexer.GetNextToken();
-                    return parser.Parse<ImportStatementSyntaxNode>();
-                }
-                else
-                {
-                    throw new ParserException($"Expected \"module\" or \"import\" but got \"{token}\" instead.");
-                }
-            case TokenKind.Identifier:
-                return parser.Parse<DefinitionStatementSyntaxNode>();
-            case TokenKind.CommentLine:
-                return parser.Parse<CommentStatementSyntaxNode>();
-            default:
-                throw new ParserException($"Malformed input; expected statement but got \"{token}\" instead.");
+            Token token = parser.Lexer.GetCurrentToken();
+            switch (token?.Kind)
+            {
+                case TokenKind.Keyword:
+                    if (token.Value.ToLowerInvariant() == "module")
+                    {
+                        parser.Lexer.GetNextToken();
+                        return ModuleStatementSyntaxNode.Parse(parser);
+                    }
+                    else if (token.Value.ToLowerInvariant() == "import")
+                    {
+                        parser.Lexer.GetNextToken();
+                        return ImportStatementSyntaxNode.Parse(parser);
+                    }
+                    else
+                    {
+                        throw new ParserException($"Expected \"module\" or \"import\" but got \"{token}\" instead.");
+                    }
+                case TokenKind.Identifier:
+                    return DefinitionStatementSyntaxNode.Parse(parser);
+                case TokenKind.CommentLine:
+                    return CommentStatementSyntaxNode.Parse(parser);
+                default:
+                    throw new ParserException($"Malformed input; expected statement but got \"{token}\" instead.");
+            }
         }
     }
 }

@@ -5,7 +5,7 @@ using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax
 {
-    public class ModuleSyntaxNode : IAttributed<AttributedModuleSyntaxNode>, IParsable<ModuleSyntaxNode>
+    public class ModuleSyntaxNode : IAttributed<AttributedModuleSyntaxNode>
     {
         public StatementSyntaxNode[] Statements { get; }
 
@@ -17,18 +17,18 @@ namespace CFS.Helium.Syntax
         public AttributedModuleSyntaxNode CreateAttributed(Context context) =>
             new AttributedModuleSyntaxNode(context, this);
 
-        static ModuleSyntaxNode? IParsable<ModuleSyntaxNode>.Parse(Parser parser)
+        internal static ModuleSyntaxNode Parse(Parser parser)
         {
-            List<StatementSyntaxNode> statements = new();
+            List<StatementSyntaxNode> statements = new List<StatementSyntaxNode>();
 
-            Token? token = parser.Lexer.GetNextToken();
-            while (token is not null)
+            Token token = parser.Lexer.GetNextToken();
+            while (token != null)
             {
-                statements.Add(parser.Parse<StatementSyntaxNode>()!);
+                statements.Add(StatementSyntaxNode.Parse(parser));
                 token = parser.Lexer.GetNextToken();
             }
 
-            return new(statements.ToArray());
+            return new ModuleSyntaxNode(statements.ToArray());
         }
     }
 }

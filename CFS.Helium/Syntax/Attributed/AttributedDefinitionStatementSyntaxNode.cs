@@ -1,64 +1,66 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using System.Linq;
 
-namespace CFS.Helium.Syntax.Attributed;
-
-public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntaxNode
+namespace CFS.Helium.Syntax.Attributed
 {
-    public new Context Context { get; }
-
-    public AttributedIdentifierListSyntaxNode IdentifierList { get; }
-
-    public AttributedExpressionSyntaxNode Expression { get; }
-
-    public new DefinitionStatementSyntaxNode Inner =>
-        (DefinitionStatementSyntaxNode)base.Inner;
-
-    internal AttributedDefinitionStatementSyntaxNode(Context context, DefinitionStatementSyntaxNode inner) : base(context, inner)
+    public class AttributedDefinitionStatementSyntaxNode : AttributedStatementSyntaxNode
     {
-        Context = new Context(context);
+        public new Context Context { get; }
 
-        IdentifierList = inner.IdentifierList.CreateAttributed(context);
+        public AttributedIdentifierListSyntaxNode IdentifierList { get; }
 
-        if (IdentifierList.IdentifierCount > 1 && !Context.TryDefineMapping(IdentifierList.Identifiers[0].Name, Context.UndefinedValueType))
+        public AttributedExpressionSyntaxNode Expression { get; }
+
+        public new DefinitionStatementSyntaxNode Inner =>
+            (DefinitionStatementSyntaxNode)base.Inner;
+
+        internal AttributedDefinitionStatementSyntaxNode(Context context, DefinitionStatementSyntaxNode inner) : base(context, inner)
         {
-            throw new ParserException($"Redefinition of function value: {IdentifierList.Identifiers[0].NameToken}.");
-        }
+            Context = new Context(context);
 
-        foreach (AttributedIdentifierSyntaxNode parameterId in IdentifierList.Identifiers[1..])
-        {
-            if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType)) 
+            IdentifierList = inner.IdentifierList.CreateAttributed(context);
+
+            if (IdentifierList.IdentifierCount > 1 && !Context.TryDefineMapping(IdentifierList.Identifiers[0].Name, Context.UndefinedValueType))
             {
-                throw new ParserException($"Redefinition of function parameter: {parameterId.NameToken}.");
+                throw new ParserException($"Redefinition of function value: {IdentifierList.Identifiers[0].NameToken}.");
+            }
+
+            foreach (AttributedIdentifierSyntaxNode parameterId in IdentifierList.Identifiers.Skip(1))
+            {
+                if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType))
+                {
+                    throw new ParserException($"Redefinition of function parameter: {parameterId.NameToken}.");
+                }
+            }
+
+            Expression = inner.Expression.CreateAttributed(Context);
+            ValueType returnType = GetValueType();
+            if (returnType is UndefinedValueType)
+            {
+                throw new ParserException($"Recursively defined function has undefined return value: {IdentifierList.Identifiers[0].NameToken}.");
+            }
+
+            AttributedIdentifierSyntaxNode functionId = IdentifierList.Identifiers[0];
+            if (functionId.Name != "_" && !context.TryDefineMapping(functionId.Name, returnType))
+            {
+                throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
             }
         }
 
-        Expression = inner.Expression.CreateAttributed(Context);
-        ValueType returnType = GetValueType();
-        if(returnType is UndefinedValueType)
+        public ValueType GetValueType()
         {
-            throw new ParserException($"Recursively defined function has undefined return value: {IdentifierList.Identifiers[0].NameToken}.");
-        }
-
-        AttributedIdentifierSyntaxNode functionId = IdentifierList.Identifiers[0];
-        if (functionId.Name != "_" && !context.TryDefineMapping(functionId.Name, returnType)) 
-        {
-            throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
-        }
-    }
-
-    public ValueType GetValueType()
-    {
-        if(IdentifierList.Identifiers.Length > 1)
-        {
-            return Context.GetFunctionValueType(
-                Expression.GetValueType(null), 
-                IdentifierList.Identifiers.Length - 1
-                );
-        }
-        else
-        {
-            return Expression.GetValueType(null);
+            if (IdentifierList.Identifiers.Length > 1)
+            {
+                return Context.GetFunctionValueType(
+                    Expression.GetValueType(null),
+                    IdentifierList.Identifiers.Length - 1
+                    );
+            }
+            else
+            {
+                return Expression.GetValueType(null);
+            }
         }
     }
 }

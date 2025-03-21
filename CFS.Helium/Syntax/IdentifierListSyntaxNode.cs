@@ -3,42 +3,43 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class IdentifierListSyntaxNode : 
-    IAttributed<AttributedIdentifierListSyntaxNode>, IParsable<IdentifierListSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public int IdentifierCount => Identifiers.Length;
-
-    public IdentifierSyntaxNode[] Identifiers { get; }
-
-    private IdentifierListSyntaxNode(IdentifierSyntaxNode[] identifiers)
+    public class IdentifierListSyntaxNode :
+        IAttributed<AttributedIdentifierListSyntaxNode>
     {
-        Identifiers = identifiers;
-    }
+        public int IdentifierCount => Identifiers.Length;
 
-    public AttributedIdentifierListSyntaxNode CreateAttributed(Context context) =>
-        new AttributedIdentifierListSyntaxNode(context, this);
+        public IdentifierSyntaxNode[] Identifiers { get; }
 
-    static IdentifierListSyntaxNode? IParsable<IdentifierListSyntaxNode>.Parse(Parser parser)
-    {
-        List<IdentifierSyntaxNode> identifiers = new()
-        { parser.Parse<IdentifierSyntaxNode>()! };
-
-        Token? token = parser.Lexer.GetNextToken();
-        while (token?.Kind == TokenKind.Identifier)
+        private IdentifierListSyntaxNode(IdentifierSyntaxNode[] identifiers)
         {
-            identifiers.Add(parser.Parse<IdentifierSyntaxNode>()!);
-            token = parser.Lexer.GetNextToken();
+            Identifiers = identifiers;
         }
 
-        if(token?.Value == ":=" && token?.Kind == TokenKind.Operator)
+        public AttributedIdentifierListSyntaxNode CreateAttributed(Context context) =>
+            new AttributedIdentifierListSyntaxNode(context, this);
+
+        internal static IdentifierListSyntaxNode Parse(Parser parser)
         {
-            return new(identifiers.ToArray());
-        }
-        else
-        {
-            throw new ParserException($"Expected \":=\" but got \"{token}\" instead.");
+            List<IdentifierSyntaxNode> identifiers = new List<IdentifierSyntaxNode>()
+            { IdentifierSyntaxNode.Parse(parser) };
+
+            Token token = parser.Lexer.GetNextToken();
+            while (token?.Kind == TokenKind.Identifier)
+            {
+                identifiers.Add(IdentifierSyntaxNode.Parse(parser));
+                token = parser.Lexer.GetNextToken();
+            }
+
+            if (token?.Value == ":=" && token?.Kind == TokenKind.Operator)
+            {
+                return new IdentifierListSyntaxNode(identifiers.ToArray());
+            }
+            else
+            {
+                throw new ParserException($"Expected \":=\" but got \"{token}\" instead.");
+            }
         }
     }
 }

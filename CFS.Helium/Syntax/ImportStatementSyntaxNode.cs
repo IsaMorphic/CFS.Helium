@@ -2,35 +2,36 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class ImportStatementSyntaxNode : StatementSyntaxNode, 
-    IAttributed<AttributedImportStatementSyntaxNode>, IParsable<ImportStatementSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public IdentifierSyntaxNode Identifier { get; }
-
-    private ImportStatementSyntaxNode(IdentifierSyntaxNode identifier)
+    public class ImportStatementSyntaxNode : StatementSyntaxNode,
+        IAttributed<AttributedImportStatementSyntaxNode>
     {
-        Identifier = identifier;
-    }
+        public IdentifierSyntaxNode Identifier { get; }
 
-    protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
-        CreateAttributed(context);
-
-    public new AttributedImportStatementSyntaxNode CreateAttributed(Context context) =>
-        new AttributedImportStatementSyntaxNode(context, this);
-
-    static ImportStatementSyntaxNode? IParsable<ImportStatementSyntaxNode>.Parse(Parser parser)
-    {
-        IdentifierSyntaxNode id = parser.Parse<IdentifierSyntaxNode>()!;
-        Token? token = parser.Lexer.GetNextToken();
-        if (token?.Kind == TokenKind.Semicolon)
+        private ImportStatementSyntaxNode(IdentifierSyntaxNode identifier)
         {
-            return new(id);
+            Identifier = identifier;
         }
-        else
+
+        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
+            CreateAttributed(context);
+
+        public new AttributedImportStatementSyntaxNode CreateAttributed(Context context) =>
+            new AttributedImportStatementSyntaxNode(context, this);
+
+        internal new static ImportStatementSyntaxNode Parse(Parser parser)
         {
-            throw new ParserException($"Expected end of input \";\" but got {token} instead.");
+            IdentifierSyntaxNode id = IdentifierSyntaxNode.Parse(parser);
+            Token token = parser.Lexer.GetNextToken();
+            if (token?.Kind == TokenKind.Semicolon)
+            {
+                return new ImportStatementSyntaxNode(id);
+            }
+            else
+            {
+                throw new ParserException($"Expected end of input \";\" but got {token} instead.");
+            }
         }
     }
 }

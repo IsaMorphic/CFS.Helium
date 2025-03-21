@@ -5,7 +5,11 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CFS.Helium", "CFS.Helium\CFS.Helium.csproj", "{65A7EA4D-7327-DB45-F2D3-41FB036BCC4A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CFS.Helium.Driver", "CFS.Helium.Driver\CFS.Helium.Driver.csproj", "{2FBAF247-D6E5-43E7-86B5-04686F5CDCB7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CFS.Helium.SourceGenerator", "CFS.Helium.SourceGenerator\CFS.Helium.SourceGenerator.csproj", "{5EE9AAAC-B094-4703-BD65-4BDE56384DFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CFS.Helium.Demo", "CFS.Helium.Demo\CFS.Helium.Demo.csproj", "{688F504F-D91C-4E6F-BA0A-4CE2B22239ED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CFS.Helium.Driver", "CFS.Helium.Driver\CFS.Helium.Driver.csproj", "{0B46E24A-B625-465F-AD9B-290263C45FA9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,12 +21,23 @@ Global
 		{65A7EA4D-7327-DB45-F2D3-41FB036BCC4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{65A7EA4D-7327-DB45-F2D3-41FB036BCC4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{65A7EA4D-7327-DB45-F2D3-41FB036BCC4A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2FBAF247-D6E5-43E7-86B5-04686F5CDCB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2FBAF247-D6E5-43E7-86B5-04686F5CDCB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2FBAF247-D6E5-43E7-86B5-04686F5CDCB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2FBAF247-D6E5-43E7-86B5-04686F5CDCB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5EE9AAAC-B094-4703-BD65-4BDE56384DFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EE9AAAC-B094-4703-BD65-4BDE56384DFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EE9AAAC-B094-4703-BD65-4BDE56384DFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EE9AAAC-B094-4703-BD65-4BDE56384DFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{688F504F-D91C-4E6F-BA0A-4CE2B22239ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{688F504F-D91C-4E6F-BA0A-4CE2B22239ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{688F504F-D91C-4E6F-BA0A-4CE2B22239ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{688F504F-D91C-4E6F-BA0A-4CE2B22239ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B46E24A-B625-465F-AD9B-290263C45FA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B46E24A-B625-465F-AD9B-290263C45FA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B46E24A-B625-465F-AD9B-290263C45FA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B46E24A-B625-465F-AD9B-290263C45FA9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {20F8C28F-00F9-4C6E-B6BD-DC226D2EFDFD}
 	EndGlobalSection
 EndGlobal

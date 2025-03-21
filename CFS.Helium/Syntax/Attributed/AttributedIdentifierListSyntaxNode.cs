@@ -1,24 +1,25 @@
 using System.Linq;
 using CFS.Helium.Analysis;
 
-namespace CFS.Helium.Syntax.Attributed;
-
-public class AttributedIdentifierListSyntaxNode
+namespace CFS.Helium.Syntax.Attributed
 {
-    public Context Context { get; }
-
-    public IdentifierListSyntaxNode Inner { get; }
-
-    public int IdentifierCount => Identifiers.Length;
-
-    public AttributedIdentifierSyntaxNode[] Identifiers { get; }
-
-    internal AttributedIdentifierListSyntaxNode(Context context, IdentifierListSyntaxNode inner)
+    public class AttributedIdentifierListSyntaxNode
     {
-        Context = context;
-        Inner = inner;
-        Identifiers = inner.Identifiers
-            .Select(x => x.CreateAttributed(Context))
-            .ToArray();
+        public Context Context { get; }
+
+        public IdentifierListSyntaxNode Inner { get; }
+
+        public int IdentifierCount => Identifiers.Length;
+
+        public AttributedIdentifierSyntaxNode[] Identifiers { get; }
+
+        internal AttributedIdentifierListSyntaxNode(Context context, IdentifierListSyntaxNode inner)
+        {
+            Context = context;
+            Inner = inner;
+            Identifiers = inner.Identifiers
+                .Select(x => x.CreateAttributed(Context))
+                .ToArray();
+        }
     }
 }

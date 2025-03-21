@@ -1,8 +1,8 @@
-﻿
-namespace CFS.Helium.Analysis;
-
-public class UndefinedValueType : ValueType
+﻿namespace CFS.Helium.Analysis
 {
-    public override ValueTypeKind Kind => ValueTypeKind.UndefinedValue;
+    public class UndefinedValueType : ValueType
+    {
+        public override ValueTypeKind Kind => ValueTypeKind.UndefinedValue;
+    }
 }
 

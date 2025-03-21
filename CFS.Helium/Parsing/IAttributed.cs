@@ -1,9 +1,9 @@
-
 using CFS.Helium.Analysis;
 
-namespace CFS.Helium.Parsing;
-
-internal interface IAttributed<out TAttributed> 
+namespace CFS.Helium.Parsing
 {
-    TAttributed CreateAttributed(Context context);
+    internal interface IAttributed<out TAttributed>
+    {
+        TAttributed CreateAttributed(Context context);
+    }
 }

@@ -1,17 +1,18 @@
-namespace CFS.Helium.Syntax;
-
-public enum OperationKind
+namespace CFS.Helium.Syntax
 {
-    Add,
-    Subtract,
-    Multiply,
-    Divide,
-    LessThan,
-    LessThanEqual,
-    GreaterThan,
-    GreaterThanEqual,
-    Equal,
-    NotEqual,
-    Select,
-    Range,
+    public enum OperationKind
+    {
+        Add,
+        Subtract,
+        Multiply,
+        Divide,
+        LessThan,
+        LessThanEqual,
+        GreaterThan,
+        GreaterThanEqual,
+        Equal,
+        NotEqual,
+        Select,
+        Range,
+    }
 }

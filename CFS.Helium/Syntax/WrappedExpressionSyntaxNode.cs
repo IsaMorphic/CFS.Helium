@@ -2,38 +2,39 @@
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class WrappedExpressionSyntaxNode : ValueExpressionSyntaxNode, 
-    IAttributed<AttributedWrappedExpressionSyntaxNode>, IParsable<WrappedExpressionSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public ExpressionSyntaxNode Expression { get; }
-
-    public Token ExpressionToken { get; }
-
-    private WrappedExpressionSyntaxNode(ExpressionSyntaxNode expression, Token expressionToken)
+    public class WrappedExpressionSyntaxNode : ValueExpressionSyntaxNode,
+        IAttributed<AttributedWrappedExpressionSyntaxNode>
     {
-        Expression = expression;
-        ExpressionToken = expressionToken;
-    }
+        public ExpressionSyntaxNode Expression { get; }
 
-    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
-        CreateAttributed(context);
+        public Token ExpressionToken { get; }
 
-    public new AttributedWrappedExpressionSyntaxNode CreateAttributed(Context context) =>
-        new AttributedWrappedExpressionSyntaxNode(context, this);
-
-    public static WrappedExpressionSyntaxNode? Parse(Parser parser)
-    {
-        Token token = parser.Lexer.GetCurrentToken()!;
-        ExpressionSyntaxNode? expr = parser.Parse<ExpressionSyntaxNode>();
-        if (expr is not null)
+        private WrappedExpressionSyntaxNode(ExpressionSyntaxNode expression, Token expressionToken)
         {
-            return new(expr, token);
+            Expression = expression;
+            ExpressionToken = expressionToken;
         }
-        else 
+
+        protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+            CreateAttributed(context);
+
+        public new AttributedWrappedExpressionSyntaxNode CreateAttributed(Context context) =>
+            new AttributedWrappedExpressionSyntaxNode(context, this);
+
+        internal new static WrappedExpressionSyntaxNode Parse(Parser parser)
         {
-            throw new ParserException($"Unexpected end of input: \"{parser.Lexer.GetCurrentToken()}\"");
+            Token token = parser.Lexer.GetCurrentToken();
+            ExpressionSyntaxNode expr = ExpressionSyntaxNode.Parse(parser);
+            if (expr != null)
+            {
+                return new WrappedExpressionSyntaxNode(expr, token);
+            }
+            else
+            {
+                throw new ParserException($"Unexpected end of input: \"{parser.Lexer.GetCurrentToken()}\"");
+            }
         }
     }
 }

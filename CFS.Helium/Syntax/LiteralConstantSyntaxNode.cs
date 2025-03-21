@@ -2,42 +2,43 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode,
-    IAttributed<AttributedLiteralConstantSyntaxNode>, IParsable<LiteralConstantSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public int Value { get; }
-
-    public Token ValueToken { get; }
-
-    private LiteralConstantSyntaxNode(int value, Token token)
+    public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode,
+        IAttributed<AttributedLiteralConstantSyntaxNode>
     {
-        Value = value;
-        ValueToken = token;
-    }
+        public int Value { get; }
 
-    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) => 
-        CreateAttributed(context);
+        public Token ValueToken { get; }
 
-    public new AttributedLiteralConstantSyntaxNode CreateAttributed(Context context) =>
-        new AttributedLiteralConstantSyntaxNode(context, this);
-
-    static LiteralConstantSyntaxNode? IParsable<LiteralConstantSyntaxNode>.Parse(Parser parser)
-    {
-        Token? token = parser.Lexer.GetCurrentToken();
-        switch(token?.Kind)
+        private LiteralConstantSyntaxNode(int value, Token token)
         {
-            case TokenKind.Literal:
-                if(int.TryParse(token.Value, out int N))
-                {
-                    return new(N, token);
-                }
-                else
-                {
-                    break;
-                }
+            Value = value;
+            ValueToken = token;
         }
-        throw new ParserException($"Expected literal constant but got \"{token}\" instead.");
+
+        protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+            CreateAttributed(context);
+
+        public new AttributedLiteralConstantSyntaxNode CreateAttributed(Context context) =>
+            new AttributedLiteralConstantSyntaxNode(context, this);
+
+        internal new static LiteralConstantSyntaxNode Parse(Parser parser)
+        {
+            Token token = parser.Lexer.GetCurrentToken();
+            switch (token?.Kind)
+            {
+                case TokenKind.Literal:
+                    if (int.TryParse(token.Value, out int N))
+                    {
+                        return new LiteralConstantSyntaxNode(N, token);
+                    }
+                    else
+                    {
+                        break;
+                    }
+            }
+            throw new ParserException($"Expected literal constant but got \"{token}\" instead.");
+        }
     }
 }

@@ -2,57 +2,84 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
 
-namespace CFS.Helium.Syntax;
-
-public class OperationExpressionSyntaxNode : ExpressionSyntaxNode, 
-    IAttributed<AttributedOperationExpressionSyntaxNode>, IParsable<OperationExpressionSyntaxNode>
+namespace CFS.Helium.Syntax
 {
-    public Token OperationToken { get; }
-
-    public OperationKind OperationKind { get; }
-
-    public ExpressionSyntaxNode? Expression { get; }
-
-    private OperationExpressionSyntaxNode(Token token, OperationKind kind, ExpressionSyntaxNode? expression)
+    public class OperationExpressionSyntaxNode : ExpressionSyntaxNode,
+        IAttributed<AttributedOperationExpressionSyntaxNode>
     {
-        OperationToken = token;
-        OperationKind = kind;
-        Expression = expression;
-    }
+        public Token OperationToken { get; }
 
-    protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
-        CreateAttributed(context);
+        public OperationKind OperationKind { get; }
 
-    public new AttributedOperationExpressionSyntaxNode CreateAttributed(Context context) =>
-        new AttributedOperationExpressionSyntaxNode(context, this);
+        public ExpressionSyntaxNode Expression { get; }
 
-    static OperationExpressionSyntaxNode? IParsable<OperationExpressionSyntaxNode>.Parse(Parser parser)
-    {
-        Token? token = parser.Lexer.GetCurrentToken();
-        if(token?.Kind == TokenKind.Operator)
+        private OperationExpressionSyntaxNode(Token token, OperationKind kind, ExpressionSyntaxNode expression)
         {
-            OperationKind kind = token.Value switch 
-            {
-                "+" => OperationKind.Add,
-                "-" => OperationKind.Subtract,
-                "*" => OperationKind.Multiply,
-                "/" => OperationKind.Divide,
-                ">" => OperationKind.GreaterThan,
-                "<" => OperationKind.LessThan,
-                ">=" => OperationKind.GreaterThanEqual,
-                "<=" => OperationKind.LessThanEqual,
-                "==" => OperationKind.Equal,
-                "!=" => OperationKind.NotEqual,
-                "|" => OperationKind.Select,
-                ".." => OperationKind.Range,
-                _ => throw new ParserException($"Expected operator and got \"{token}\" instead."),
-            };
-            ExpressionSyntaxNode? expr = parser.Parse<ExpressionSyntaxNode>();
-            return new(token, kind, expr);
+            OperationToken = token;
+            OperationKind = kind;
+            Expression = expression;
         }
-        else
+
+        protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
+            CreateAttributed(context);
+
+        public new AttributedOperationExpressionSyntaxNode CreateAttributed(Context context) =>
+            new AttributedOperationExpressionSyntaxNode(context, this);
+
+        internal new static OperationExpressionSyntaxNode Parse(Parser parser)
         {
-            throw new ParserException($"Expected operator and got \"{token}\" instead.");
+            Token token = parser.Lexer.GetCurrentToken();
+            if (token?.Kind == TokenKind.Operator)
+            {
+                OperationKind kind;
+                switch (token.Value)
+                {
+                    case "+":
+                        kind = OperationKind.Add;
+                        break;
+                    case "-":
+                        kind = OperationKind.Subtract;
+                        break;
+                    case "*":
+                        kind = OperationKind.Multiply;
+                        break;
+                    case "/":
+                        kind = OperationKind.Divide;
+                        break;
+                    case ">":
+                        kind = OperationKind.GreaterThan;
+                        break;
+                    case "<":
+                        kind = OperationKind.LessThan;
+                        break;
+                    case ">=":
+                        kind = OperationKind.GreaterThanEqual;
+                        break;
+                    case "<=":
+                        kind = OperationKind.LessThanEqual;
+                        break;
+                    case "==":
+                        kind = OperationKind.Equal;
+                        break;
+                    case "!=":
+                        kind = OperationKind.NotEqual;
+                        break;
+                    case "|":
+                        kind = OperationKind.Select;
+                        break;
+                    case "..":
+                        kind = OperationKind.Range;
+                        break;
+                    default:
+                        throw new ParserException($"Expected operator and got \"{token}\" instead.");
+                }
+                ExpressionSyntaxNode expr = ExpressionSyntaxNode.Parse(parser);
+                return new OperationExpressionSyntaxNode(token, kind, expr);
+            }
+            else
+            {
+                throw new ParserException($"Expected operator and got \"{token}\" instead.");
+            }
         }
     }
 }

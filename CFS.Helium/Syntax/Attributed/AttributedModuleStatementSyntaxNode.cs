@@ -1,16 +1,17 @@
 using CFS.Helium.Analysis;
 
-namespace CFS.Helium.Syntax.Attributed;
-
-public class AttributedModuleStatementSyntaxNode : AttributedStatementSyntaxNode
+namespace CFS.Helium.Syntax.Attributed
 {
-    public AttributedIdentifierSyntaxNode Identifier { get; }
-
-    public new ModuleStatementSyntaxNode Inner =>
-        (ModuleStatementSyntaxNode)base.Inner;
-
-    internal AttributedModuleStatementSyntaxNode(Context context, ModuleStatementSyntaxNode inner) : base(context, inner)
+    public class AttributedModuleStatementSyntaxNode : AttributedStatementSyntaxNode
     {
-        Identifier = Inner.Identifier.CreateAttributed(context);
+        public AttributedIdentifierSyntaxNode Identifier { get; }
+
+        public new ModuleStatementSyntaxNode Inner =>
+            (ModuleStatementSyntaxNode)base.Inner;
+
+        internal AttributedModuleStatementSyntaxNode(Context context, ModuleStatementSyntaxNode inner) : base(context, inner)
+        {
+            Identifier = Inner.Identifier.CreateAttributed(context);
+        }
     }
 }
