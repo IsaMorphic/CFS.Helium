@@ -1,6 +1,8 @@
 ﻿using System.Linq;
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
 {
@@ -38,6 +40,24 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 throw new ParserException($"Import statements can only appear before the module declaration.");
             }
+        }
+
+        public ClassDeclarationSyntax Transform()
+        {
+            ClassDeclarationSyntax @class =
+                SyntaxFactory.ClassDeclaration(Name)
+                .AddModifiers(
+                    SyntaxFactory.ParseToken("public"),
+                    SyntaxFactory.ParseToken("static")
+                    );
+
+            MemberDeclarationSyntax[] members = Statements
+                .Where(x => x is AttributedDefinitionStatementSyntaxNode)
+                .Cast<AttributedDefinitionStatementSyntaxNode>()
+                .Select(x => x.Transform())
+                .ToArray();
+
+            return @class.AddMembers(members);
         }
     }
 }

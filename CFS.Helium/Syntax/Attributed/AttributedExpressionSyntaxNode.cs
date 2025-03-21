@@ -1,4 +1,5 @@
 using CFS.Helium.Analysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
 {
@@ -15,5 +16,7 @@ namespace CFS.Helium.Syntax.Attributed
         }
 
         public abstract ValueType GetValueType(ValueType leftExprType);
+
+        public abstract ExpressionSyntax Transform(AttributedExpressionSyntaxNode leftExpr);
     }
 }

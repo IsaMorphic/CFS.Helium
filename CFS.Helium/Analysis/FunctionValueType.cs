@@ -1,4 +1,8 @@
-﻿namespace CFS.Helium.Analysis
+﻿using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System.Collections.Generic;
+
+namespace CFS.Helium.Analysis
 {
     public class FunctionValueType : ValueType
     {
@@ -12,6 +16,17 @@
         {
             Multiplicity = multiplicity;
             ReturnValueType = returnValueType;
+        }
+
+        public override TypeSyntax Transform()
+        {
+            List<TypeSyntax> typeArgs = new List<TypeSyntax>()
+            { ReturnValueType.Transform() };
+            for (int i = 0; i < Multiplicity; i++) 
+            {
+                typeArgs.Add(SyntaxFactory.ParseTypeName("int"));
+            }
+            return SyntaxFactory.GenericName("Func").AddTypeArgumentListArguments(typeArgs.ToArray());
         }
     }
 }

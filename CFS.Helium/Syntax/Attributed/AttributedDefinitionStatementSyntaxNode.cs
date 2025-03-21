@@ -1,5 +1,7 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Linq;
 
 namespace CFS.Helium.Syntax.Attributed
@@ -60,6 +62,31 @@ namespace CFS.Helium.Syntax.Attributed
             else
             {
                 return Expression.GetValueType(null);
+            }
+        }
+
+        public MemberDeclarationSyntax Transform()
+        {
+            ValueType valueType = GetValueType();
+            if (valueType is FunctionValueType funcValueType)
+            {
+                TypeSyntax returnType = funcValueType.ReturnValueType.Transform();
+                MethodDeclarationSyntax method = SyntaxFactory
+                    .MethodDeclaration(returnType, IdentifierList.Identifiers[0].Name)
+                    .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"))
+                    .AddParameterListParameters(IdentifierList.Identifiers
+                        .Skip(1).Select(x =>
+                            SyntaxFactory.Parameter(SyntaxFactory.ParseToken(x.Name))
+                            .WithType(SyntaxFactory.ParseTypeName("int")))
+                        .ToArray())
+                    .WithBody(SyntaxFactory.Block(
+                        SyntaxFactory.ReturnStatement(Expression.Transform(null))
+                        ));
+                return method;
+            }
+            else
+            {
+                // TODO: Create static readonly fields for non-function values
             }
         }
     }
