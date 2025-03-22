@@ -26,7 +26,7 @@ namespace CFS.Helium.Syntax.Attributed
 
         protected override ExpressionSyntax TransformCore()
         {
-            return SyntaxFactory.ParenthesizedExpression(Expression.Transform(null));
+            return Expression.Transform(null);
         }
     }
 }

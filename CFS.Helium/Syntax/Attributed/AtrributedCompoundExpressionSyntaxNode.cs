@@ -1,4 +1,5 @@
 using CFS.Helium.Analysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
@@ -27,7 +28,14 @@ namespace CFS.Helium.Syntax.Attributed
         public override ExpressionSyntax Transform(ExpressionSyntax leftExpr)
         {
             ExpressionSyntax expr = Value.Transform(leftExpr);
-            return Expression.Transform(expr) ?? expr;
+            if (leftExpr is InvocationExpressionSyntax invoc && expr is LambdaExpressionSyntax)
+            {
+                return invoc.AddArgumentListArguments(SyntaxFactory.Argument(Expression?.Transform(expr) ?? expr));
+            }
+            else 
+            {
+                return Expression?.Transform(expr) ?? expr;
+            }
         }
     }
 }

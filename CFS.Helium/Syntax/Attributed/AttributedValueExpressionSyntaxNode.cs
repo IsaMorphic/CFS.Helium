@@ -69,17 +69,24 @@ namespace CFS.Helium.Syntax.Attributed
 
         public override ExpressionSyntax Transform(ExpressionSyntax leftExpr)
         {
+            ExpressionSyntax expr = TransformCore();
             if (leftExpr is InvocationExpressionSyntax invoc)
             {
-                return invoc.AddArgumentListArguments(
-                    SyntaxFactory.Argument(TransformCore()));
+                if (expr is LambdaExpressionSyntax)
+                {
+                    return expr;
+                }
+                else 
+                {
+                    return invoc.AddArgumentListArguments(SyntaxFactory.Argument(expr));
+                }
             }
             else if (leftExpr != null)
             {
                 return SyntaxFactory.InvocationExpression(SyntaxFactory.ParenthesizedExpression(leftExpr))
-                    .AddArgumentListArguments(SyntaxFactory.Argument(TransformCore()));
+                    .AddArgumentListArguments(SyntaxFactory.Argument(expr));
             }
-            else 
+            else
             {
                 return TransformCore();
             }
