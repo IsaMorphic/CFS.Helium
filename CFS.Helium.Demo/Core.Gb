@@ -10,8 +10,8 @@ unit := -2147483648;
 neg := (*) -1;
 
 " Standard min/max
-max a b := | a b (>) a b;
-min a b := | a b (<) a b;
+max a b := | a b (> a b);
+min a b := | a b (< a b);
 
 " Standard absolute value
 abs x := | (neg x) x (<) x 0;

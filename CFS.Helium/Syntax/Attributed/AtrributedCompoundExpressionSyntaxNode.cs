@@ -1,4 +1,5 @@
 using CFS.Helium.Analysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
 {
@@ -21,6 +22,12 @@ namespace CFS.Helium.Syntax.Attributed
         {
             ValueType valueType = Value.GetValueType(leftExprType);
             return Expression?.GetValueType(valueType) ?? valueType;
+        }
+
+        public override ExpressionSyntax Transform(ExpressionSyntax leftExpr)
+        {
+            ExpressionSyntax expr = Value.Transform(leftExpr);
+            return Expression.Transform(expr) ?? expr;
         }
     }
 }

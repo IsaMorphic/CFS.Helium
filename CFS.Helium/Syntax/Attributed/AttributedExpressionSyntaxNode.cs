@@ -17,6 +17,6 @@ namespace CFS.Helium.Syntax.Attributed
 
         public abstract ValueType GetValueType(ValueType leftExprType);
 
-        public abstract ExpressionSyntax Transform(AttributedExpressionSyntaxNode leftExpr);
+        public abstract ExpressionSyntax Transform(ExpressionSyntax leftExpr);
     }
 }

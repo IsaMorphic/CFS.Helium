@@ -1,5 +1,7 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
 {
@@ -18,6 +20,11 @@ namespace CFS.Helium.Syntax.Attributed
         protected override (ValueType, Token) GetValueTypeCore()
         {
             return (Context.IntegerValueType, ValueToken);
+        }
+
+        protected override ExpressionSyntax TransformCore()
+        {
+            return SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(Value));
         }
     }
 }

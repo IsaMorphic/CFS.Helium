@@ -1,5 +1,7 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
 {
@@ -65,6 +67,26 @@ namespace CFS.Helium.Syntax.Attributed
             }
         }
 
+        public override ExpressionSyntax Transform(ExpressionSyntax leftExpr)
+        {
+            if (leftExpr is InvocationExpressionSyntax invoc)
+            {
+                return invoc.AddArgumentListArguments(
+                    SyntaxFactory.Argument(TransformCore()));
+            }
+            else if (leftExpr != null)
+            {
+                return SyntaxFactory.InvocationExpression(SyntaxFactory.ParenthesizedExpression(leftExpr))
+                    .AddArgumentListArguments(SyntaxFactory.Argument(TransformCore()));
+            }
+            else 
+            {
+                return TransformCore();
+            }
+        }
+
         protected abstract (ValueType, Token) GetValueTypeCore();
+
+        protected abstract ExpressionSyntax TransformCore();
     }
 }

@@ -74,11 +74,19 @@ namespace CFS.Helium.Syntax.Attributed
                 MethodDeclarationSyntax method = SyntaxFactory
                     .MethodDeclaration(returnType, IdentifierList.Identifiers[0].Name)
                     .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"))
-                    .AddParameterListParameters(IdentifierList.Identifiers
-                        .Skip(1).Select(x =>
-                            SyntaxFactory.Parameter(SyntaxFactory.ParseToken(x.Name))
-                            .WithType(SyntaxFactory.ParseTypeName("int")))
-                        .ToArray())
+                    .AddParameterListParameters(Enumerable.Range(1, funcValueType.Multiplicity).Select(i => 
+                    {
+                        if (i < IdentifierList.IdentifierCount)
+                        {
+                            return SyntaxFactory.Parameter(SyntaxFactory.Identifier(IdentifierList.Identifiers[i].Name))
+                                .WithType(SyntaxFactory.ParseTypeName("int"));
+                        }
+                        else 
+                        {
+                            return SyntaxFactory.Parameter(SyntaxFactory.Identifier($"param{i}"))
+                                .WithType(SyntaxFactory.ParseTypeName("int"));
+                        }
+                    }).ToArray())
                     .WithBody(SyntaxFactory.Block(
                         SyntaxFactory.ReturnStatement(Expression.Transform(null))
                         ));
@@ -87,6 +95,11 @@ namespace CFS.Helium.Syntax.Attributed
             else
             {
                 // TODO: Create static readonly fields for non-function values
+                return SyntaxFactory.FieldDeclaration(SyntaxFactory.VariableDeclaration(valueType.Transform())
+                    .AddVariables(SyntaxFactory.VariableDeclarator(IdentifierList.Identifiers[0].Name)))
+                    .AddModifiers(SyntaxFactory.ParseToken("public"), 
+                        SyntaxFactory.ParseToken("static"), 
+                        SyntaxFactory.ParseToken("readonly"));
             }
         }
     }
