@@ -15,7 +15,3 @@ min a b := | a b (< a b);
 
 " Standard absolute value
 abs x := | (neg x) x (<) x 0;
-
-" Standard terminal I/O
-read _ := unit;
-print x := epsilon;

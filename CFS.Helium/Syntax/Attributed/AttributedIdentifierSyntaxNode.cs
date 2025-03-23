@@ -38,9 +38,17 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else if (foundSymbol)
             {
-                return (SyntaxFactory.IdentifierName(Name), def.Type);
+                switch (def.Name)
+                {
+                    case "print":
+                        return (SyntaxFactory.ParseExpression("Runtime.IO.Print"), def.Type);
+                    case "read":
+                        return (SyntaxFactory.ParseExpression("Runtime.IO.Read"), def.Type);
+                    default:
+                        return (SyntaxFactory.IdentifierName(Name), def.Type);
+                }
             }
-            else 
+            else
             {
                 throw new System.ArgumentException($"Attempt to call {nameof(TransformCore)} on undefined symbol: \"{Name}\"");
             }

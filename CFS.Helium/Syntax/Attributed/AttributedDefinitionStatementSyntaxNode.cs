@@ -108,7 +108,9 @@ namespace CFS.Helium.Syntax.Attributed
             else
             {
                 return SyntaxFactory.FieldDeclaration(SyntaxFactory.VariableDeclaration(valueType.Transform())
-                    .AddVariables(SyntaxFactory.VariableDeclarator(IdentifierList.Identifiers[0].Name)))
+                    .AddVariables(SyntaxFactory.VariableDeclarator(IdentifierList.Identifiers[0].Name)
+                        .WithInitializer(SyntaxFactory.EqualsValueClause(Expression.Transform(null).Item1))
+                        ))
                     .AddModifiers(SyntaxFactory.ParseToken("public"), 
                         SyntaxFactory.ParseToken("static"), 
                         SyntaxFactory.ParseToken("readonly"));

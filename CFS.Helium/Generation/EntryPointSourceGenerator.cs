@@ -65,7 +65,8 @@ namespace CFS.Helium.Generation
                                     SyntaxFactory.IdentifierName("ToArray")
                                     )) 
                             : y.Expression.Transform(null).Item1))
-                        .ToArray())));
+                        .ToArray()))
+                    .AddBodyStatements(SyntaxFactory.ParseStatement("return 0;")));
 
                 SourceText sourceText = SyntaxFactory.FileScopedNamespaceDeclaration(
                     ((NamespaceDeclarationSyntax)src.Parent).Name)

@@ -7,5 +7,5 @@ module MyProgram;
 PrintMax := print max;
 
 " main loop
-x := read unit;
+x := 2;
 _ := PrintMax x .. 1 3;

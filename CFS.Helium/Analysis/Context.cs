@@ -35,14 +35,22 @@ namespace CFS.Helium.Analysis
 
         public Context(Context parent = null)
         {
-            this.parent = parent;
-
             definedMappings = new Dictionary<string, ValueDefinition>();
             funcValueTypes = new Dictionary<(ValueType, int), ValueType>();
 
             IntegerValueType = parent?.IntegerValueType ?? new IntegerValueType();
             SequenceValueType = parent?.SequenceValueType ?? new SequenceValueType();
             UndefinedValueType = parent?.UndefinedValueType ?? new UndefinedValueType();
+
+            if (parent == null)
+            {
+                TryDefineMapping("print", GetFunctionValueType(IntegerValueType, 1), null);
+                TryDefineMapping("read", GetFunctionValueType(IntegerValueType, 1), null);
+            }
+            else
+            {
+                this.parent = parent;
+            }
         }
 
         public bool TryDefineMapping(string name, ValueType valueType, AttributedModuleSyntaxNode module)
