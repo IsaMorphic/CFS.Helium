@@ -1,6 +1,9 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using CFS.Helium.Analysis;
+using CFS.Helium.Syntax.Attributed;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 using System.IO;
 using System.Linq;
 
@@ -34,34 +37,44 @@ namespace CFS.Helium.Generation
                 .ForAttributeWithMetadataName(
                 "CFS.Helium.Generation.EntryPointAttribute",
                 (x, ct) => true,
-                (x, ct) => (MethodDeclarationSyntax)x.TargetNode
+                (x, ct) => ((MethodDeclarationSyntax)x.TargetNode, (ClassDeclarationSyntax)x.TargetNode.Parent, (NamespaceDeclarationSyntax)x.TargetNode.Parent.Parent)
                 ).Collect();
 
-            //context.RegisterSourceOutput(moduleValuesProvider.Collect().Combine(entryPointValuesProvider), (ctx, x) =>
-            //{
-            //    AttributeSyntax atr = x.Right[0].AttributeLists.SelectMany(y => y.Attributes).Single(y => y.Name.ToString() == "EntryPoint");
-            //    ClassDeclarationSyntax src = x.Right[0].Parent as ClassDeclarationSyntax;
+            context.RegisterSourceOutput(moduleValuesProvider.Collect().Combine(entryPointValuesProvider), (ctx, x) =>
+            {
+                AttributeSyntax atr = x.Right[0].Item1.AttributeLists.SelectMany(y => y.Attributes).Single();
+                ClassDeclarationSyntax src = x.Right[0].Item2;
 
-            //    AttributedModuleSyntaxNode mod = x.Left.Single(y => $"\"{y.Name}\"" == atr.ArgumentList.Arguments[0].Expression.ToString());
-            //    ClassDeclarationSyntax dst = SyntaxFactory.ClassDeclaration(src.Identifier.Text)
-            //        .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("partial"))
-            //        .AddMembers(SyntaxFactory.MethodDeclaration(SyntaxFactory.ParseTypeName("int"), x.Right[0].Identifier.Text)
-            //        .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"))
-            //        .WithBody(SyntaxFactory.Block(mod.Statements.Where(
-            //            y => y is AttributedDefinitionStatementSyntaxNode def &&
-            //            def.IdentifierList.Identifiers[0].Name == "_")
-            //            .Select(y => SyntaxFactory.ExpressionStatement(
-            //                ((AttributedDefinitionStatementSyntaxNode)y).Expression.Transform()
-            //                ))
-            //            .ToArray())));
+                AttributedModuleSyntaxNode mod = x.Left.Single(y => $"\"{y.Name}\"" == atr.ArgumentList?.Arguments[0].Expression.ToString());
+                ClassDeclarationSyntax dst = SyntaxFactory.ClassDeclaration(src.Identifier.Text)
+                    .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("partial"))
+                    .AddMembers(SyntaxFactory.MethodDeclaration(SyntaxFactory.ParseTypeName("int"), x.Right[0].Item1.Identifier.Text)
+                    .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"), SyntaxFactory.ParseToken("partial"))
+                    .AddParameterListParameters(
+                        SyntaxFactory.Parameter(SyntaxFactory.Identifier("args"))
+                        .WithType(SyntaxFactory.ParseTypeName("string[]")))
+                    .WithBody(SyntaxFactory.Block(mod.Statements.Where(
+                        y => y is AttributedDefinitionStatementSyntaxNode def &&
+                        def.IdentifierList.Identifiers[0].Name == "_")
+                        .Cast<AttributedDefinitionStatementSyntaxNode>()
+                        .Select(y => SyntaxFactory.ExpressionStatement(y.GetValueType() is SequenceValueType
+                            ? SyntaxFactory.InvocationExpression(
+                                SyntaxFactory.MemberAccessExpression(
+                                    SyntaxKind.SimpleMemberAccessExpression, 
+                                    y.Expression.Transform(null).Item1, 
+                                    SyntaxFactory.IdentifierName("ToArray")
+                                    )) 
+                            : y.Expression.Transform(null).Item1))
+                        .ToArray())));
 
-            //    SourceText sourceText = SyntaxFactory.FileScopedNamespaceDeclaration(
-            //        ((NamespaceDeclarationSyntax)dst.Parent).Name)
-            //        .AddUsings(SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("CFS.Helium.Generated")))
-            //        .AddMembers(mod.Transform())
-            //        .GetText();
-            //    ctx.AddSource($"{src.Identifier.Text}.g.cs", sourceText);
-            //});
+                SourceText sourceText = SyntaxFactory.FileScopedNamespaceDeclaration(
+                    ((NamespaceDeclarationSyntax)src.Parent).Name)
+                    .AddUsings(SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("CFS.Helium.Generated")))
+                    .AddMembers(dst)
+                    .NormalizeWhitespace()
+                    .GetText(System.Text.Encoding.UTF8);
+                ctx.AddSource($"{src.Identifier.Text}.g.cs", sourceText);
+            });
 
             context.RegisterSourceOutput(moduleValuesProvider, (ctx, mod) =>
             {

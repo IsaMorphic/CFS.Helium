@@ -9,7 +9,7 @@ namespace CFS.Helium.Syntax.Attributed
         public new ImportStatementSyntaxNode Inner =>
             (ImportStatementSyntaxNode)base.Inner;
 
-        internal AttributedImportStatementSyntaxNode(Context context, ImportStatementSyntaxNode inner) : base(context, inner)
+        internal AttributedImportStatementSyntaxNode(Context context, AttributedModuleSyntaxNode module, ImportStatementSyntaxNode inner) : base(context, module, inner)
         {
             Identifier = Inner.Identifier.CreateAttributed(context);
         }

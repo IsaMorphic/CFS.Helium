@@ -9,7 +9,7 @@ namespace CFS.Helium.Syntax.Attributed
         public new CommentStatementSyntaxNode Inner =>
             (CommentStatementSyntaxNode)base.Inner;
 
-        internal AttributedCommentStatementSyntaxNode(Context context, StatementSyntaxNode inner) : base(context, inner)
+        internal AttributedCommentStatementSyntaxNode(Context context, AttributedModuleSyntaxNode module, CommentStatementSyntaxNode inner) : base(context, module, inner)
         {
         }
     }

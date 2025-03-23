@@ -17,7 +17,7 @@ namespace CFS.Helium.Syntax.Attributed
         public new DefinitionStatementSyntaxNode Inner =>
             (DefinitionStatementSyntaxNode)base.Inner;
 
-        internal AttributedDefinitionStatementSyntaxNode(Context context, DefinitionStatementSyntaxNode inner) : base(context, inner)
+        internal AttributedDefinitionStatementSyntaxNode(Context context, AttributedModuleSyntaxNode module, DefinitionStatementSyntaxNode inner) : base(context, module, inner)
         {
             Context = new Context(context);
 
@@ -30,7 +30,7 @@ namespace CFS.Helium.Syntax.Attributed
 
             foreach (AttributedIdentifierSyntaxNode parameterId in IdentifierList.Identifiers.Skip(1))
             {
-                if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType, Module))
+                if (!Context.TryDefineMapping(parameterId.Name, Context.IntegerValueType, null))
                 {
                     throw new ParserException($"Redefinition of function parameter: {parameterId.NameToken}.");
                 }
@@ -70,31 +70,43 @@ namespace CFS.Helium.Syntax.Attributed
             ValueType valueType = GetValueType();
             if (valueType is FunctionValueType funcValueType)
             {
+                Context context = new Context(Expression.Context);
+                ExpressionSyntaxNode expr = Expression.Inner;
+                if (expr is CompoundExpressionSyntaxNode cExpr)
+                {
+                    for (int i = 0; i < funcValueType.Multiplicity - IdentifierList.IdentifierCount + 1; i++)
+                    {
+                        cExpr = cExpr.AppendRight(new IdentifierSyntaxNode($"param{i + 1}", null));
+                        context.TryDefineMapping($"param{i + 1}", context.IntegerValueType, null);
+                    }
+                    expr = cExpr;
+                }
+
                 TypeSyntax returnType = funcValueType.ReturnValueType.Transform();
+                (ExpressionSyntax returnExpr, ValueType _) = expr.CreateAttributed(context).Transform(null);
                 MethodDeclarationSyntax method = SyntaxFactory
                     .MethodDeclaration(returnType, IdentifierList.Identifiers[0].Name)
                     .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"))
-                    .AddParameterListParameters(Enumerable.Range(1, funcValueType.Multiplicity).Select(i => 
+                    .AddParameterListParameters(Enumerable.Range(1, funcValueType.Multiplicity).Select(i =>
                     {
                         if (i < IdentifierList.IdentifierCount)
                         {
                             return SyntaxFactory.Parameter(SyntaxFactory.Identifier(IdentifierList.Identifiers[i].Name))
                                 .WithType(SyntaxFactory.ParseTypeName("int"));
                         }
-                        else 
+                        else
                         {
                             return SyntaxFactory.Parameter(SyntaxFactory.Identifier($"param{i}"))
                                 .WithType(SyntaxFactory.ParseTypeName("int"));
                         }
                     }).ToArray())
                     .WithBody(SyntaxFactory.Block(
-                        SyntaxFactory.ReturnStatement(Expression.Transform(null))
+                        SyntaxFactory.ReturnStatement(returnExpr)
                         ));
                 return method;
             }
             else
             {
-                // TODO: Create static readonly fields for non-function values
                 return SyntaxFactory.FieldDeclaration(SyntaxFactory.VariableDeclaration(valueType.Transform())
                     .AddVariables(SyntaxFactory.VariableDeclarator(IdentifierList.Identifiers[0].Name)))
                     .AddModifiers(SyntaxFactory.ParseToken("public"), 

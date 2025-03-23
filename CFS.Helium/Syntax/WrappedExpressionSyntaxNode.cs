@@ -11,7 +11,7 @@ namespace CFS.Helium.Syntax
 
         public Token ExpressionToken { get; }
 
-        private WrappedExpressionSyntaxNode(ExpressionSyntaxNode expression, Token expressionToken)
+        internal WrappedExpressionSyntaxNode(ExpressionSyntaxNode expression, Token expressionToken)
         {
             Expression = expression;
             ExpressionToken = expressionToken;

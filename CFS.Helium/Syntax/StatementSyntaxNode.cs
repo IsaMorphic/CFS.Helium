@@ -4,12 +4,12 @@ using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax
 {
-    public abstract class StatementSyntaxNode : IAttributed<AttributedStatementSyntaxNode>
+    public abstract class StatementSyntaxNode : IAttributed<AttributedStatementSyntaxNode, AttributedModuleSyntaxNode>
     {
-        protected abstract AttributedStatementSyntaxNode CreateAttributedCore(Context context);
+        protected abstract AttributedStatementSyntaxNode CreateAttributedCore(Context context, AttributedModuleSyntaxNode module);
 
-        public AttributedStatementSyntaxNode CreateAttributed(Context context) =>
-            CreateAttributedCore(context);
+        public AttributedStatementSyntaxNode CreateAttributed(Context context, AttributedModuleSyntaxNode module) =>
+            CreateAttributedCore(context, module);
 
         internal static StatementSyntaxNode Parse(Parser parser)
         {

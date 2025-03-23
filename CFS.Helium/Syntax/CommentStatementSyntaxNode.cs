@@ -5,20 +5,20 @@ using CFS.Helium.Syntax.Attributed;
 namespace CFS.Helium.Syntax
 {
     public class CommentStatementSyntaxNode : StatementSyntaxNode,
-        IAttributed<AttributedCommentStatementSyntaxNode>
+        IAttributed<AttributedCommentStatementSyntaxNode, AttributedModuleSyntaxNode>
     {
         public string Comment { get; }
 
-        private CommentStatementSyntaxNode(string comment)
+        internal CommentStatementSyntaxNode(string comment)
         {
             Comment = comment.TrimStart('"').Trim();
         }
 
-        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
-            CreateAttributed(context);
+        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context, AttributedModuleSyntaxNode module) =>
+            CreateAttributed(context, module);
 
-        public new AttributedCommentStatementSyntaxNode CreateAttributed(Context context) =>
-            new AttributedCommentStatementSyntaxNode(context, this);
+        public new AttributedCommentStatementSyntaxNode CreateAttributed(Context context, AttributedModuleSyntaxNode module) =>
+            new AttributedCommentStatementSyntaxNode(context, module, this);
 
         internal new static CommentStatementSyntaxNode Parse(Parser parser)
         {

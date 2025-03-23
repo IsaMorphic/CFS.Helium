@@ -5,20 +5,20 @@ using CFS.Helium.Syntax.Attributed;
 namespace CFS.Helium.Syntax
 {
     public class ImportStatementSyntaxNode : StatementSyntaxNode,
-        IAttributed<AttributedImportStatementSyntaxNode>
+        IAttributed<AttributedImportStatementSyntaxNode, AttributedModuleSyntaxNode>
     {
         public IdentifierSyntaxNode Identifier { get; }
 
-        private ImportStatementSyntaxNode(IdentifierSyntaxNode identifier)
+        internal ImportStatementSyntaxNode(IdentifierSyntaxNode identifier)
         {
             Identifier = identifier;
         }
 
-        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
-            CreateAttributed(context);
+        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context, AttributedModuleSyntaxNode module) =>
+            CreateAttributed(context, module);
 
-        public new AttributedImportStatementSyntaxNode CreateAttributed(Context context) =>
-            new AttributedImportStatementSyntaxNode(context, this);
+        public new AttributedImportStatementSyntaxNode CreateAttributed(Context context, AttributedModuleSyntaxNode module) =>
+            new AttributedImportStatementSyntaxNode(context, module, this);
 
         internal new static ImportStatementSyntaxNode Parse(Parser parser)
         {

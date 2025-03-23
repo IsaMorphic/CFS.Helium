@@ -11,7 +11,7 @@ namespace CFS.Helium.Syntax
 
         public Token ValueToken { get; }
 
-        private LiteralConstantSyntaxNode(int value, Token token)
+        internal LiteralConstantSyntaxNode(int value, Token token)
         {
             Value = value;
             ValueToken = token;

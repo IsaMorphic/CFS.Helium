@@ -12,7 +12,7 @@ namespace CFS.Helium.Syntax
 
         public IdentifierSyntaxNode[] Identifiers { get; }
 
-        private IdentifierListSyntaxNode(IdentifierSyntaxNode[] identifiers)
+        internal IdentifierListSyntaxNode(IdentifierSyntaxNode[] identifiers)
         {
             Identifiers = identifiers;
         }

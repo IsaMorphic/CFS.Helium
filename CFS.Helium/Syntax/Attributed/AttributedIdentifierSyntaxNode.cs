@@ -29,9 +29,21 @@ namespace CFS.Helium.Syntax.Attributed
             }
         }
 
-        protected override ExpressionSyntax TransformCore()
+        protected override (ExpressionSyntax, ValueType) TransformCore()
         {
-            return SyntaxFactory.IdentifierName(Name);
+            bool foundSymbol = Context.TryGetMapping(Name, out ValueDefinition def);
+            if (foundSymbol && def.Module != null)
+            {
+                return (SyntaxFactory.ParseExpression($"{def.Module.Name}.{Name}"), def.Type);
+            }
+            else if (foundSymbol)
+            {
+                return (SyntaxFactory.IdentifierName(Name), def.Type);
+            }
+            else 
+            {
+                throw new System.ArgumentException($"Attempt to call {nameof(TransformCore)} on undefined symbol: \"{Name}\"");
+            }
         }
     }
 }

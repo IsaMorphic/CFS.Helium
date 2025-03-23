@@ -32,7 +32,14 @@ namespace CFS.Helium.Syntax.Attributed
                             valueType is SequenceValueType || (valueType as FunctionValueType)
                             ?.ReturnValueType is IntegerValueType)
                         {
-                            return valueType;
+                            if (valueType is FunctionValueType _funcValueType)
+                            {
+                                return Context.GetFunctionValueType(funcValueType.ReturnValueType, _funcValueType.Multiplicity);
+                            }
+                            else 
+                            {
+                                return valueType;
+                            }
                         }
                         else if (valueType is IntegerValueType || valueType is UndefinedValueType)
                         {
@@ -67,24 +74,26 @@ namespace CFS.Helium.Syntax.Attributed
             }
         }
 
-        public override ExpressionSyntax Transform(ExpressionSyntax leftExpr)
+        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
         {
-            ExpressionSyntax expr = TransformCore();
+            (ExpressionSyntax expr, ValueType valueType) = TransformCore();
             if (leftExpr is InvocationExpressionSyntax invoc)
             {
-                if (expr is LambdaExpressionSyntax)
+                if (valueType is FunctionValueType)
                 {
-                    return expr;
+                    return (expr, valueType);
                 }
                 else 
                 {
-                    return invoc.AddArgumentListArguments(SyntaxFactory.Argument(expr));
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(expr)), valueType);
                 }
             }
             else if (leftExpr != null)
             {
-                return SyntaxFactory.InvocationExpression(SyntaxFactory.ParenthesizedExpression(leftExpr))
-                    .AddArgumentListArguments(SyntaxFactory.Argument(expr));
+                return (SyntaxFactory.InvocationExpression(leftExpr is CastExpressionSyntax ? 
+                    SyntaxFactory.ParenthesizedExpression(leftExpr) : leftExpr)
+                    .AddArgumentListArguments(SyntaxFactory.Argument(expr)), 
+                    valueType);
             }
             else
             {
@@ -94,6 +103,6 @@ namespace CFS.Helium.Syntax.Attributed
 
         protected abstract (ValueType, Token) GetValueTypeCore();
 
-        protected abstract ExpressionSyntax TransformCore();
+        protected abstract (ExpressionSyntax, ValueType) TransformCore();
     }
 }

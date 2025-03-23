@@ -13,7 +13,7 @@ namespace CFS.Helium.Syntax
 
         public ExpressionSyntaxNode Expression { get; }
 
-        private OperationExpressionSyntaxNode(Token token, OperationKind kind, ExpressionSyntaxNode expression)
+        internal OperationExpressionSyntaxNode(Token token, OperationKind kind, ExpressionSyntaxNode expression)
         {
             OperationToken = token;
             OperationKind = kind;

@@ -5,23 +5,23 @@ using CFS.Helium.Syntax.Attributed;
 namespace CFS.Helium.Syntax
 {
     public class DefinitionStatementSyntaxNode : StatementSyntaxNode,
-        IAttributed<AttributedDefinitionStatementSyntaxNode>
+        IAttributed<AttributedDefinitionStatementSyntaxNode, AttributedModuleSyntaxNode>
     {
         public IdentifierListSyntaxNode IdentifierList { get; }
 
         public ExpressionSyntaxNode Expression { get; }
 
-        private DefinitionStatementSyntaxNode(IdentifierListSyntaxNode identifierList, ExpressionSyntaxNode expression)
+        internal DefinitionStatementSyntaxNode(IdentifierListSyntaxNode identifierList, ExpressionSyntaxNode expression)
         {
             IdentifierList = identifierList;
             Expression = expression;
         }
 
-        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context) =>
-            CreateAttributed(context);
+        protected override AttributedStatementSyntaxNode CreateAttributedCore(Context context, AttributedModuleSyntaxNode module) =>
+            CreateAttributed(context, module);
 
-        public new AttributedDefinitionStatementSyntaxNode CreateAttributed(Context context) =>
-            new AttributedDefinitionStatementSyntaxNode(context, this);
+        public new AttributedDefinitionStatementSyntaxNode CreateAttributed(Context context, AttributedModuleSyntaxNode module) =>
+            new AttributedDefinitionStatementSyntaxNode(context, module, this);
 
         internal new static DefinitionStatementSyntaxNode Parse(Parser parser)
         {

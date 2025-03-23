@@ -25,16 +25,26 @@ namespace CFS.Helium.Syntax.Attributed
             return Expression?.GetValueType(valueType) ?? valueType;
         }
 
-        public override ExpressionSyntax Transform(ExpressionSyntax leftExpr)
+        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
         {
-            ExpressionSyntax expr = Value.Transform(leftExpr);
-            if (leftExpr is InvocationExpressionSyntax invoc && expr is LambdaExpressionSyntax)
+            (ExpressionSyntax expr, ValueType exprType) = Value.Transform(leftExpr);
+            if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
             {
-                return invoc.AddArgumentListArguments(SyntaxFactory.Argument(Expression?.Transform(expr) ?? expr));
+                (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr) ?? (expr, exprType);
+                return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType);
             }
-            else 
+            else if (exprType is FunctionValueType)
             {
-                return Expression?.Transform(expr) ?? expr;
+                invoc = SyntaxFactory.InvocationExpression(
+                    expr is ParenthesizedExpressionSyntax pExpr
+                    ? pExpr.Expression : (expr is CastExpressionSyntax 
+                    ? SyntaxFactory.ParenthesizedExpression(expr) : expr
+                    ));
+                return Expression?.Transform(invoc) ?? (invoc, exprType);
+            }
+            else
+            {
+                return Expression?.Transform(expr) ?? (expr, exprType);
             }
         }
     }

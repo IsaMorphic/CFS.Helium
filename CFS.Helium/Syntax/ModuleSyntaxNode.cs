@@ -13,7 +13,7 @@ namespace CFS.Helium.Syntax
 
         public StatementSyntaxNode[] Statements { get; }
 
-        private ModuleSyntaxNode(StatementSyntaxNode[] statements)
+        internal ModuleSyntaxNode(StatementSyntaxNode[] statements)
         {
             try
             {

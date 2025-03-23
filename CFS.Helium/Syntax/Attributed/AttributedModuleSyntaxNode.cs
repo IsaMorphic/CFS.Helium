@@ -21,12 +21,7 @@ namespace CFS.Helium.Syntax.Attributed
             Context = context;
             Inner = inner;
             Statements = inner.Statements
-                .Select(x =>
-                {
-                    AttributedStatementSyntaxNode statement = x.CreateAttributed(context);
-                    statement.Module = this;
-                    return statement;
-                })
+                .Select(x => x.CreateAttributed(context, this))
                 .ToArray();
 
             if (Statements.TakeWhile(x => !(x is AttributedModuleStatementSyntaxNode))
@@ -54,6 +49,7 @@ namespace CFS.Helium.Syntax.Attributed
             MemberDeclarationSyntax[] members = Statements
                 .Where(x => x is AttributedDefinitionStatementSyntaxNode)
                 .Cast<AttributedDefinitionStatementSyntaxNode>()
+                .Where(x => x.IdentifierList.Identifiers[0].Name != "_")
                 .Select(x => x.Transform())
                 .ToArray();
 

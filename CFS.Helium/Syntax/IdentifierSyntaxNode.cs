@@ -11,10 +11,10 @@ namespace CFS.Helium.Syntax
 
         public Token NameToken { get; }
 
-        private IdentifierSyntaxNode(string name, Token token)
+        internal IdentifierSyntaxNode(string name, Token nameToken)
         {
             Name = name;
-            NameToken = token;
+            NameToken = nameToken;
         }
 
         protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>

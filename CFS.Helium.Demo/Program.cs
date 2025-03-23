@@ -5,6 +5,6 @@ namespace CFS.Helium.Demo
     public partial class Program
     {
         [EntryPoint("MyProgram")]
-        static partial void Main(string[] args);
+        public static partial int Main(string[] args);
     }
 }

@@ -6,13 +6,14 @@ namespace CFS.Helium.Syntax.Attributed
     {
         public Context Context { get; }
 
+        public AttributedModuleSyntaxNode Module { get; }
+
         public StatementSyntaxNode Inner { get; }
 
-        public AttributedModuleSyntaxNode Module { get; set; }
-
-        internal AttributedStatementSyntaxNode(Context context, StatementSyntaxNode inner)
+        internal AttributedStatementSyntaxNode(Context context, AttributedModuleSyntaxNode module, StatementSyntaxNode inner)
         {
             Context = context;
+            Module = module;
             Inner = inner;
         }
     }

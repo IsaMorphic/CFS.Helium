@@ -22,9 +22,9 @@ namespace CFS.Helium.Syntax.Attributed
             return (Context.IntegerValueType, ValueToken);
         }
 
-        protected override ExpressionSyntax TransformCore()
+        protected override (ExpressionSyntax, ValueType) TransformCore()
         {
-            return SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(Value));
+            return (SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(Value)), Context.IntegerValueType);
         }
     }
 }

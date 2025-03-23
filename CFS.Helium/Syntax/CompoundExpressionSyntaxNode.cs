@@ -1,6 +1,7 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
+using System;
 
 namespace CFS.Helium.Syntax
 {
@@ -11,7 +12,7 @@ namespace CFS.Helium.Syntax
 
         public ExpressionSyntaxNode Expression { get; }
 
-        private CompoundExpressionSyntaxNode(ValueExpressionSyntaxNode value, ExpressionSyntaxNode expression)
+        internal CompoundExpressionSyntaxNode(ValueExpressionSyntaxNode value, ExpressionSyntaxNode expression)
         {
             Value = value;
             Expression = expression;
@@ -26,6 +27,26 @@ namespace CFS.Helium.Syntax
         internal new static CompoundExpressionSyntaxNode Parse(Parser parser)
         {
             return new CompoundExpressionSyntaxNode(ValueExpressionSyntaxNode.Parse(parser), ExpressionSyntaxNode.Parse(parser));
+        }
+
+        internal CompoundExpressionSyntaxNode AppendRight(ExpressionSyntaxNode rightExpr)
+        {
+            if (Expression is CompoundExpressionSyntaxNode cExpr)
+            {
+                return new CompoundExpressionSyntaxNode(Value, cExpr.AppendRight(rightExpr));
+            }
+            else if (Expression is ValueExpressionSyntaxNode vExpr)
+            {
+                return new CompoundExpressionSyntaxNode(Value, new CompoundExpressionSyntaxNode(vExpr, rightExpr));
+            }
+            else if (Expression is null)
+            {
+                return new CompoundExpressionSyntaxNode(Value, rightExpr);
+            }
+            else 
+            {
+                throw new ArgumentException($"Cannot {nameof(AppendRight)} on this instance of {nameof(CompoundExpressionSyntaxNode)}.");
+            }
         }
     }
 }
