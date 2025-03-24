@@ -1,6 +1,6 @@
 ﻿namespace CFS.Helium.Runtime
 {
-    public class IO
+    public static class IO
     {
         public static int Read(int _ignore)
         {

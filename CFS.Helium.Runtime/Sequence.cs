@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace CFS.Helium.Runtime
+﻿namespace CFS.Helium.Runtime
 {
     public static class Sequence
     {
