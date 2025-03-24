@@ -32,7 +32,14 @@ namespace CFS.Helium.Syntax.Attributed
             if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
             {
                 (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr) ?? (expr, exprType);
-                return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType);
+                if (invoc.Expression is ParenthesizedExpressionSyntax)
+                {
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<int>(() => {rightExpr})"))), rightExprType);
+                }
+                else 
+                {
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType);
+                }
             }
             else if (exprType is FunctionValueType)
             {

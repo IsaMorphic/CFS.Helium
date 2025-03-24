@@ -20,12 +20,12 @@ namespace CFS.Helium.Analysis
 
         public override TypeSyntax Transform()
         {
-            List<TypeSyntax> typeArgs = new List<TypeSyntax>()
-            { ReturnValueType.Transform() };
+            List<TypeSyntax> typeArgs = new List<TypeSyntax>();
             for (int i = 0; i < Multiplicity; i++) 
             {
-                typeArgs.Add(SyntaxFactory.ParseTypeName("int"));
+                typeArgs.Add(SyntaxFactory.ParseTypeName("Lazy<int>"));
             }
+            typeArgs.Add(ReturnValueType.Transform());
             return SyntaxFactory.GenericName("Func").AddTypeArgumentListArguments(typeArgs.ToArray());
         }
     }

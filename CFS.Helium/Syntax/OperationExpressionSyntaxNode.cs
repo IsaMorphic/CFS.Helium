@@ -58,10 +58,10 @@ namespace CFS.Helium.Syntax
                     case "<=":
                         kind = OperationKind.LessThanEqual;
                         break;
-                    case "==":
+                    case "=":
                         kind = OperationKind.Equal;
                         break;
-                    case "!=":
+                    case "^":
                         kind = OperationKind.NotEqual;
                         break;
                     case "|":

@@ -54,7 +54,7 @@ namespace CFS.Helium.Syntax.Attributed
                             throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer.");
                         }
                     default:
-                        if (valueType is IntegerValueType)
+                        if (valueType is IntegerValueType || valueType is UndefinedValueType)
                         {
                             return Context.GetFunctionValueType(funcValueType.ReturnValueType, funcValueType.Multiplicity - 1);
                         }
@@ -95,7 +95,11 @@ namespace CFS.Helium.Syntax.Attributed
                                 SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
                                 ))))), Context.SequenceValueType);
                 }
-                else 
+                else if (invoc.Expression is ParenthesizedExpressionSyntax)
+                {
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<int>(() => {expr})"))), valueType);
+                }
+                else
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(expr)), valueType);
                 }
@@ -104,7 +108,9 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 return (SyntaxFactory.InvocationExpression(leftExpr is CastExpressionSyntax ?
                     SyntaxFactory.ParenthesizedExpression(leftExpr) : leftExpr)
-                    .AddArgumentListArguments(SyntaxFactory.Argument(expr)),
+                    .AddArgumentListArguments(SyntaxFactory.Argument(leftExpr is CastExpressionSyntax 
+                    ? SyntaxFactory.ParseExpression($"new Lazy<int>(() => {expr})") 
+                    : expr)),
                     valueType);
             }
             else
