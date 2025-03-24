@@ -1,4 +1,5 @@
 using CFS.Helium.Analysis;
+using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -37,7 +38,7 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 invoc = SyntaxFactory.InvocationExpression(
                     expr is ParenthesizedExpressionSyntax pExpr
-                    ? pExpr.Expression : (expr is CastExpressionSyntax 
+                    ? pExpr.Expression : (expr is CastExpressionSyntax
                     ? SyntaxFactory.ParenthesizedExpression(expr) : expr
                     ));
                 return Expression?.Transform(invoc) ?? (invoc, exprType);

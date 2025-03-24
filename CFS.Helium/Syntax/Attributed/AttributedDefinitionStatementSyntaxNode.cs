@@ -48,6 +48,10 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
             }
+            else if (functionId.Name == "_" && returnType is FunctionValueType) 
+            {
+                throw new ParserException($"Declaration of anonymous function value: {functionId.NameToken}.");
+            }
         }
 
         public ValueType GetValueType()

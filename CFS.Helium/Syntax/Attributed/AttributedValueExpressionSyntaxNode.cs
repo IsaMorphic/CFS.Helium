@@ -36,7 +36,7 @@ namespace CFS.Helium.Syntax.Attributed
                             {
                                 return Context.GetFunctionValueType(funcValueType.ReturnValueType, _funcValueType.Multiplicity);
                             }
-                            else 
+                            else
                             {
                                 return valueType;
                             }
@@ -83,6 +83,18 @@ namespace CFS.Helium.Syntax.Attributed
                 {
                     return (expr, valueType);
                 }
+                else if (valueType is SequenceValueType)
+                {
+                    MemberAccessExpressionSyntax selectExpr = SyntaxFactory.MemberAccessExpression(
+                            SyntaxKind.SimpleMemberAccessExpression, expr, SyntaxFactory.IdentifierName("Select")
+                            );
+                    return (SyntaxFactory.InvocationExpression(selectExpr)
+                        .AddArgumentListArguments(SyntaxFactory.Argument(
+                            SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
+                            .WithExpressionBody(invoc.AddArgumentListArguments(
+                                SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                                ))))), Context.SequenceValueType);
+                }
                 else 
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(expr)), valueType);
@@ -90,9 +102,9 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else if (leftExpr != null)
             {
-                return (SyntaxFactory.InvocationExpression(leftExpr is CastExpressionSyntax ? 
+                return (SyntaxFactory.InvocationExpression(leftExpr is CastExpressionSyntax ?
                     SyntaxFactory.ParenthesizedExpression(leftExpr) : leftExpr)
-                    .AddArgumentListArguments(SyntaxFactory.Argument(expr)), 
+                    .AddArgumentListArguments(SyntaxFactory.Argument(expr)),
                     valueType);
             }
             else

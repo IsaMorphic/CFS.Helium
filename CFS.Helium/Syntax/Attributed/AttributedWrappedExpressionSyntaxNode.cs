@@ -26,7 +26,9 @@ namespace CFS.Helium.Syntax.Attributed
 
         protected override (ExpressionSyntax, ValueType) TransformCore()
         {
-            return Expression.Transform(null);
+            (ExpressionSyntax expr, ValueType _) = Expression.Transform(null);
+            (ValueType valueType, Token _) = GetValueTypeCore();
+            return (expr, valueType);
         }
     }
 }
