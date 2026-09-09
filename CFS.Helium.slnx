@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CFS.Helium.Demo/CFS.Helium.Demo.csproj" />
+  <Project Path="CFS.Helium.Runtime/CFS.Helium.Runtime.csproj" />
+  <Project Path="CFS.Helium/CFS.Helium.csproj" />
+</Solution>
