@@ -44,8 +44,13 @@ namespace CFS.Helium.Analysis
 
             if (parent == null)
             {
+                // IO
                 TryDefineMapping("print", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("read", GetFunctionValueType(IntegerValueType, 1), null);
+                TryDefineMapping("readN", GetFunctionValueType(IntegerValueType, 1), null);
+
+                // Sequence
+                TryDefineMapping("filter", GetFunctionValueType(SequenceValueType, 1), null);
             }
             else
             {
