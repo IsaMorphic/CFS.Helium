@@ -66,7 +66,14 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else if (leftExprType is UndefinedValueType)
             {
-                return Context.UndefinedValueType;
+                if (valueType is SequenceValueType)
+                {
+                    return Context.SequenceValueType;
+                }
+                else
+                {
+                    return Context.UndefinedValueType;
+                }
             }
             else
             {
@@ -85,15 +92,25 @@ namespace CFS.Helium.Syntax.Attributed
                 }
                 else if (valueType is SequenceValueType)
                 {
-                    MemberAccessExpressionSyntax selectExpr = SyntaxFactory.MemberAccessExpression(
-                            SyntaxKind.SimpleMemberAccessExpression, expr, SyntaxFactory.IdentifierName("Select")
-                            );
-                    return (SyntaxFactory.InvocationExpression(selectExpr)
+                    MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
+                            SyntaxKind.SimpleMemberAccessExpression, expr,
+                            SyntaxFactory.GenericName("SelectMany")
+                            .AddTypeArgumentListArguments(
+                                SyntaxFactory.ParseTypeName("int"),
+                                SyntaxFactory.ParseTypeName("int")
+                            ));
+                    return (SyntaxFactory.InvocationExpression(selectManyExpr)
                         .AddArgumentListArguments(SyntaxFactory.Argument(
                             SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                            .WithExpressionBody(invoc.AddArgumentListArguments(
+                            .WithExpressionBody(valueType is SequenceValueType ?
+                            (ExpressionSyntax)SyntaxFactory.CollectionExpression()
+                            .AddElements(SyntaxFactory.ExpressionElement(
+                                invoc.AddArgumentListArguments(
                                 SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                                ))))), Context.SequenceValueType);
+                            )))) :
+                            invoc.AddArgumentListArguments(
+                                SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                            ))))), valueType);
                 }
                 else if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
@@ -108,8 +125,8 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 return (SyntaxFactory.InvocationExpression(leftExpr is CastExpressionSyntax ?
                     SyntaxFactory.ParenthesizedExpression(leftExpr) : leftExpr)
-                    .AddArgumentListArguments(SyntaxFactory.Argument(leftExpr is CastExpressionSyntax 
-                    ? SyntaxFactory.ParseExpression($"new Lazy<int>(() => {expr})") 
+                    .AddArgumentListArguments(SyntaxFactory.Argument(leftExpr is CastExpressionSyntax
+                    ? SyntaxFactory.ParseExpression($"new Lazy<int>(() => {expr})")
                     : expr)),
                     valueType);
             }

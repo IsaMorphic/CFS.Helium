@@ -44,6 +44,10 @@ namespace CFS.Helium.Syntax.Attributed
                         return (SyntaxFactory.ParseExpression("Runtime.IO.Print"), def.Type);
                     case "read":
                         return (SyntaxFactory.ParseExpression("Runtime.IO.Read"), def.Type);
+                    case "readN":
+                        return (SyntaxFactory.ParseExpression("Runtime.IO.ReadN"), def.Type);
+                    case "filter":
+                        return (SyntaxFactory.ParseExpression("Runtime.Sequence.Filter"), def.Type);
                     default:
                         return (SyntaxFactory.IdentifierName(Name), def.Type);
                 }

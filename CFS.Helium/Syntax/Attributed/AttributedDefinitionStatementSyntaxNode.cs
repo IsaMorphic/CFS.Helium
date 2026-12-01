@@ -93,7 +93,7 @@ namespace CFS.Helium.Syntax.Attributed
                     .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"))
                     .AddParameterListParameters(Enumerable.Range(1, funcValueType.Multiplicity).Select(i =>
                     {
-                        if (i < IdentifierList.IdentifierCount)
+                        if (i < IdentifierList.IdentifierCount && IdentifierList.Identifiers[i].Name != "_")
                         {
                             return SyntaxFactory.Parameter(SyntaxFactory.Identifier(IdentifierList.Identifiers[i].Name))
                                 .WithType(SyntaxFactory.ParseTypeName("int"));

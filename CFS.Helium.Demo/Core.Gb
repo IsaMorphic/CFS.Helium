@@ -3,8 +3,8 @@
 module Core;
 
 " Void types
-epsilon := .. 0 0;
 unit := -2147483648;
+epsilon := filter unit;
 
 " Unary negation
 neg := (*) -1;

@@ -21,7 +21,7 @@ namespace CFS.Helium.Syntax.Attributed
             Expression = Inner.Expression?.CreateAttributed(context);
         }
 
-        private ValueType GetValueTypeCore() 
+        private ValueType GetValueTypeCore()
         {
             switch (OperationKind)
             {
@@ -146,15 +146,15 @@ namespace CFS.Helium.Syntax.Attributed
                             SyntaxFactory.ConditionalExpression(
                                 SyntaxFactory.BinaryExpression(syntaxKind,
                                     SyntaxFactory.ParseExpression("a.Value"),
-                                    SyntaxFactory.ParseExpression("b.Value")), 
-                                SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(0)),
-                                SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(int.MaxValue))
-                                ))));
+                                    SyntaxFactory.ParseExpression("b.Value")),
+                                SyntaxFactory.ParseExpression("b.Value"),
+                                SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(int.MinValue)))
+                                )));
                     }
                     else
                     {
                         expr = SyntaxFactory.CastExpression(
-                            GetValueTypeCore().Transform(), 
+                            GetValueTypeCore().Transform(),
                             SyntaxFactory.ParenthesizedExpression(
                             SyntaxFactory.ParenthesizedLambdaExpression(
                             SyntaxFactory.ParameterList().AddParameters(
@@ -169,7 +169,7 @@ namespace CFS.Helium.Syntax.Attributed
                     break;
                 case 3:
                     expr = SyntaxFactory.CastExpression(
-                        GetValueTypeCore().Transform(), 
+                        GetValueTypeCore().Transform(),
                         SyntaxFactory.ParenthesizedExpression(
                         SyntaxFactory.ParenthesizedLambdaExpression(
                         SyntaxFactory.ParameterList().AddParameters(
@@ -179,11 +179,11 @@ namespace CFS.Helium.Syntax.Attributed
                             ),
                         SyntaxFactory.ConditionalExpression(
                             SyntaxFactory.BinaryExpression(
-                                SyntaxKind.EqualsExpression,
+                                SyntaxKind.NotEqualsExpression,
                                 SyntaxFactory.ParseExpression("c.Value"),
                                 SyntaxFactory.LiteralExpression(
                                     SyntaxKind.NumericLiteralExpression,
-                                    SyntaxFactory.Literal(0)
+                                    SyntaxFactory.Literal(int.MinValue)
                                     )),
                             SyntaxFactory.ParseExpression("a.Value"),
                             SyntaxFactory.ParseExpression("b.Value"))
@@ -199,15 +199,25 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 if (syntaxKind == SyntaxKind.None)
                 {
-                    MemberAccessExpressionSyntax selectExpr = SyntaxFactory.MemberAccessExpression(
-                            SyntaxKind.SimpleMemberAccessExpression, _expr, SyntaxFactory.IdentifierName("Select")
-                            );
-                    return (SyntaxFactory.InvocationExpression(selectExpr)
+                    MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
+                            SyntaxKind.SimpleMemberAccessExpression, _expr,
+                            SyntaxFactory.GenericName("SelectMany")
+                            .AddTypeArgumentListArguments(
+                                SyntaxFactory.ParseTypeName("int"),
+                                SyntaxFactory.ParseTypeName("int")
+                            ));
+                    return (SyntaxFactory.InvocationExpression(selectManyExpr)
                         .AddArgumentListArguments(SyntaxFactory.Argument(
                             SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                            .WithExpressionBody(invoc.AddArgumentListArguments(
-                                SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                                ))))), Context.SequenceValueType);
+                            .WithExpressionBody(_valueType is SequenceValueType ?
+                            invoc.AddArgumentListArguments(
+                                SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<int>(() => i)")
+                            )) :
+                            (ExpressionSyntax)SyntaxFactory.CollectionExpression()
+                            .AddElements(SyntaxFactory.ExpressionElement(
+                                invoc.AddArgumentListArguments(
+                                SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<int>(() => i)")
+                            ))))))), Context.SequenceValueType);
                 }
                 else if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
@@ -218,7 +228,7 @@ namespace CFS.Helium.Syntax.Attributed
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(_expr)), _valueType);
                 }
             }
-            else 
+            else
             {
                 return (_expr, _valueType);
             }
