@@ -15,3 +15,9 @@ min a b := | a b (<) a b;
 
 " Standard absolute value
 abs x := | (neg x) x (<) x 0;
+
+" Common stack operations
+sum stk acc := | (sum stk (+ acc (pop stk))) acc (> (count stk) 0);
+
+_printstk stk v := | (_printstk stk (print pop stk)) stk (> (count stk) 0);
+printstk stk := _printstk stk unit;
