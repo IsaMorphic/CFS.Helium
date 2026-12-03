@@ -48,13 +48,13 @@ public static class Stack
 
     public static int Delete(int instanceId)
     {
-        if (_instances.Remove(instanceId, out Instance? instance))
+        if (!_instances.Remove(instanceId, out Instance? instance))
         {
-            return instance.Count;
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
         }
         else
         {
-            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+            return instance.Count;
         }
     }
 
