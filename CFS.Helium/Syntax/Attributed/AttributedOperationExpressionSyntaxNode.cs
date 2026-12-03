@@ -195,31 +195,33 @@ namespace CFS.Helium.Syntax.Attributed
 
             (ExpressionSyntax _expr, ValueType _valueType) =
                     Expression?.Transform(expr) ?? (expr, GetValueType(null));
-            if (leftExpr is InvocationExpressionSyntax invoc)
+            if (syntaxKind == SyntaxKind.None && leftExpr != null)
             {
-                if (syntaxKind == SyntaxKind.None)
-                {
-                    MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
-                            SyntaxKind.SimpleMemberAccessExpression, _expr,
-                            SyntaxFactory.GenericName("SelectMany")
-                            .AddTypeArgumentListArguments(
-                                SyntaxFactory.ParseTypeName("int"),
-                                SyntaxFactory.ParseTypeName("int")
-                            ));
-                    return (SyntaxFactory.InvocationExpression(selectManyExpr)
-                        .AddArgumentListArguments(SyntaxFactory.Argument(
-                            SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                            .WithExpressionBody(_valueType is SequenceValueType ?
+                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 
+                    SyntaxFactory.InvocationExpression(leftExpr);
+                MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
+                        SyntaxKind.SimpleMemberAccessExpression, _expr,
+                        SyntaxFactory.GenericName("SelectMany")
+                        .AddTypeArgumentListArguments(
+                            SyntaxFactory.ParseTypeName("int"),
+                            SyntaxFactory.ParseTypeName("int")
+                        ));
+                return (SyntaxFactory.InvocationExpression(selectManyExpr)
+                    .AddArgumentListArguments(SyntaxFactory.Argument(
+                        SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
+                        .WithExpressionBody(_valueType is SequenceValueType ?
+                        invoc.AddArgumentListArguments(
+                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                        )) :
+                        (ExpressionSyntax)SyntaxFactory.CollectionExpression()
+                        .AddElements(SyntaxFactory.ExpressionElement(
                             invoc.AddArgumentListArguments(
-                                SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<int>(() => i)")
-                            )) :
-                            (ExpressionSyntax)SyntaxFactory.CollectionExpression()
-                            .AddElements(SyntaxFactory.ExpressionElement(
-                                invoc.AddArgumentListArguments(
-                                SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<int>(() => i)")
-                            ))))))), Context.SequenceValueType);
-                }
-                else if (invoc.Expression is ParenthesizedExpressionSyntax)
+                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                        ))))))), Context.SequenceValueType);
+            }
+            else if (leftExpr is InvocationExpressionSyntax invoc)
+            {
+                if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<int>(() => {_expr})"))), _valueType);
                 }
