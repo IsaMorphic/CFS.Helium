@@ -31,7 +31,7 @@ namespace CFS.Helium.Syntax.Attributed
             (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr) ?? (expr, exprType);
             if (rightExprType is SequenceValueType && exprType is FunctionValueType && leftExpr != null)
             {
-                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 
+                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, rightExpr,
@@ -63,6 +63,16 @@ namespace CFS.Helium.Syntax.Attributed
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType);
                 }
+            }
+            else if (leftExpr != null && expr is InvocationExpressionSyntax && exprType is FunctionValueType)
+            {
+                invoc = (InvocationExpressionSyntax)expr;
+                (rightExpr, rightExprType) = Expression?.Transform(invoc
+                    .ArgumentList.Arguments[0].Expression) ?? (invoc, exprType);
+                return leftExpr is InvocationExpressionSyntax leftInvoc
+                    ? (leftInvoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType)
+                    : (SyntaxFactory.InvocationExpression(leftExpr)
+                        .AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType);
             }
             else if (exprType is FunctionValueType)
             {
