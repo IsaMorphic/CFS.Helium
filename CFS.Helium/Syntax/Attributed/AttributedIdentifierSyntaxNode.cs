@@ -44,8 +44,16 @@ namespace CFS.Helium.Syntax.Attributed
                         return (SyntaxFactory.ParseExpression("Runtime.IO.Print"), def.Type);
                     case "read":
                         return (SyntaxFactory.ParseExpression("Runtime.IO.Read"), def.Type);
-                    case "readN":
+                    case "readn":
                         return (SyntaxFactory.ParseExpression("Runtime.IO.ReadN"), def.Type);
+                    case "mkstack":
+                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Create"), def.Type);
+                    case "pop":
+                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Pop"), def.Type);
+                    case "push":
+                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Push"), def.Type);
+                    case "count":
+                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Count"), def.Type);
                     case "filter":
                         return (SyntaxFactory.ParseExpression("Runtime.Sequence.Filter"), def.Type);
                     default:
