@@ -28,9 +28,9 @@ namespace CFS.Helium.Syntax.Attributed
                     case 0:
                         throw new ParserException($"Invalid function value type around {valueToken}. This is a bug!!");
                     case 1:
-                        if (funcValueType.ReturnValueType is IntegerValueType &&
-                            valueType is SequenceValueType || (valueType as FunctionValueType)
-                            ?.ReturnValueType is IntegerValueType)
+                        if ((funcValueType.ReturnValueType is IntegerValueType &&
+                            valueType is SequenceValueType) || (valueType is FunctionValueType &&
+                            ((FunctionValueType)valueType).ReturnValueType is IntegerValueType))
                         {
                             if (valueType is FunctionValueType _funcValueType)
                             {
@@ -84,33 +84,35 @@ namespace CFS.Helium.Syntax.Attributed
         public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
         {
             (ExpressionSyntax expr, ValueType valueType) = TransformCore();
-            if (leftExpr is InvocationExpressionSyntax invoc)
+            if (valueType is SequenceValueType && leftExpr != null)
+            {
+                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 
+                    SyntaxFactory.InvocationExpression(leftExpr);
+                MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
+                        SyntaxKind.SimpleMemberAccessExpression, expr,
+                        SyntaxFactory.GenericName("SelectMany")
+                        .AddTypeArgumentListArguments(
+                            SyntaxFactory.ParseTypeName("int"),
+                            SyntaxFactory.ParseTypeName("int")
+                        ));
+                return (SyntaxFactory.InvocationExpression(selectManyExpr)
+                    .AddArgumentListArguments(SyntaxFactory.Argument(
+                        SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
+                        .WithExpressionBody(valueType is SequenceValueType ?
+                        (ExpressionSyntax)SyntaxFactory.CollectionExpression()
+                        .AddElements(SyntaxFactory.ExpressionElement(
+                            invoc.AddArgumentListArguments(
+                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                        )))) :
+                        invoc.AddArgumentListArguments(
+                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                        ))))), valueType);
+            }
+            else if (leftExpr is InvocationExpressionSyntax invoc)
             {
                 if (valueType is FunctionValueType)
                 {
                     return (expr, valueType);
-                }
-                else if (valueType is SequenceValueType)
-                {
-                    MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
-                            SyntaxKind.SimpleMemberAccessExpression, expr,
-                            SyntaxFactory.GenericName("SelectMany")
-                            .AddTypeArgumentListArguments(
-                                SyntaxFactory.ParseTypeName("int"),
-                                SyntaxFactory.ParseTypeName("int")
-                            ));
-                    return (SyntaxFactory.InvocationExpression(selectManyExpr)
-                        .AddArgumentListArguments(SyntaxFactory.Argument(
-                            SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                            .WithExpressionBody(valueType is SequenceValueType ?
-                            (ExpressionSyntax)SyntaxFactory.CollectionExpression()
-                            .AddElements(SyntaxFactory.ExpressionElement(
-                                invoc.AddArgumentListArguments(
-                                SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                            )))) :
-                            invoc.AddArgumentListArguments(
-                                SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                            ))))), valueType);
                 }
                 else if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
@@ -132,7 +134,7 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else
             {
-                return TransformCore();
+                return (expr, valueType);
             }
         }
 

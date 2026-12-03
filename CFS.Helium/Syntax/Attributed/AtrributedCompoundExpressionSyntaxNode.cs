@@ -1,5 +1,4 @@
 using CFS.Helium.Analysis;
-using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -29,25 +28,33 @@ namespace CFS.Helium.Syntax.Attributed
         public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
         {
             (ExpressionSyntax expr, ValueType exprType) = Value.Transform(leftExpr);
-            if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
+            (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr) ?? (expr, exprType);
+            if (rightExprType is SequenceValueType && exprType is FunctionValueType && leftExpr != null)
             {
-                (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr) ?? (expr, exprType);
-                if (rightExprType is SequenceValueType)
-                {
-                    MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
-                            SyntaxKind.SimpleMemberAccessExpression, rightExpr,
-                            SyntaxFactory.GenericName("SelectMany")
-                            .AddTypeArgumentListArguments(
-                                SyntaxFactory.ParseTypeName("int"),
-                                SyntaxFactory.ParseTypeName("int")
-                            ));
-                    return (SyntaxFactory.InvocationExpression(selectManyExpr)
-                        .AddArgumentListArguments(SyntaxFactory.Argument(
-                            SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                            .WithExpressionBody(invoc.AddArgumentListArguments(
-                                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                                    ))))), rightExprType);
-                }
+                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 
+                    SyntaxFactory.InvocationExpression(leftExpr);
+                MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
+                        SyntaxKind.SimpleMemberAccessExpression, rightExpr,
+                        SyntaxFactory.GenericName("SelectMany")
+                        .AddTypeArgumentListArguments(
+                            SyntaxFactory.ParseTypeName("int"),
+                            SyntaxFactory.ParseTypeName("int")
+                        ));
+                return (SyntaxFactory.InvocationExpression(selectManyExpr)
+                    .AddArgumentListArguments(SyntaxFactory.Argument(
+                        SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
+                        .WithExpressionBody(exprType is SequenceValueType ?
+                        invoc.AddArgumentListArguments(
+                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                        )) :
+                        (ExpressionSyntax)SyntaxFactory.CollectionExpression()
+                        .AddElements(SyntaxFactory.ExpressionElement(
+                            invoc.AddArgumentListArguments(
+                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                        ))))))), Context.SequenceValueType);
+            }
+            else if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
+            {
                 if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<int>(() => {rightExpr})"))), rightExprType);

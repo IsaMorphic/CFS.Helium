@@ -7,5 +7,9 @@ module MyProgram;
 PrintMax := print max;
 
 " main loop
-x := 2;
-_ := PrintMax x (filter (<=) 0 .. -3 3);
+
+fib n := | 1 (+ (fib (- n 2)) (fib (- n 1))) (<= n 2);
+
+L := mkstack unit;
+_ := push L fib .. 10 1;
+_ := printstk L;
