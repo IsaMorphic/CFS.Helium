@@ -13,14 +13,15 @@ public static class Stack
 
         public int Count => _inner.Count;
 
-        public void Push(int value)
+        public int Push(int value)
         {
             _inner.Push(value);
+            return value;
         }
 
         public int Pop()
         {
-            if(_inner.TryPop(out int value))
+            if (_inner.TryPop(out int value))
             {
                 return value;
             }
@@ -31,7 +32,7 @@ public static class Stack
         }
     }
 
-    private static readonly List<Instance> _instances;
+    private static readonly Dictionary<int, Instance> _instances;
 
     static Stack()
     {
@@ -40,39 +41,56 @@ public static class Stack
 
     public static int Create(int _ignore)
     {
-        Instance instance = new();
-        _instances.Add(instance);
-        return _instances.Count - 1;
+        int instanceId = _instances.Count;
+        _instances.Add(instanceId, new());
+        return instanceId;
+    }
+
+    public static int Delete(int instanceId)
+    {
+        if (_instances.Remove(instanceId, out Instance? instance))
+        {
+            return instance.Count;
+        }
+        else
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
     }
 
     public static int Count(int instanceId)
     {
-        if (instanceId < 0 || instanceId >= _instances.Count)
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
             throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
         }
-
-        return _instances[instanceId].Count;
+        else
+        {
+            return instance.Count;
+        }
     }
 
     public static int Push(int instanceId, int value)
     {
-        if (instanceId < 0 || instanceId >= _instances.Count)
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
             throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
         }
-
-        _instances[instanceId].Push(value);
-        return instanceId; // Return the instance ID for chaining purposes
+        else
+        {
+            return instance.Push(value);
+        }
     }
 
     public static int Pop(int instanceId)
     {
-        if (instanceId < 0 || instanceId >= _instances.Count)
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
             throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
         }
-
-        return _instances[instanceId].Pop();
+        else
+        {
+            return instance.Pop();
+        }
     }
 }

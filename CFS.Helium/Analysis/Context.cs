@@ -50,7 +50,8 @@ namespace CFS.Helium.Analysis
                 TryDefineMapping("readN", GetFunctionValueType(IntegerValueType, 1), null);
 
                 // Stack
-                TryDefineMapping("mkstack", GetFunctionValueType(IntegerValueType, 1), null);
+                TryDefineMapping("create", GetFunctionValueType(IntegerValueType, 1), null);
+                TryDefineMapping("delete", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("pop", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("count", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("push", GetFunctionValueType(IntegerValueType, 2), null);

@@ -2,11 +2,26 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System.Collections.Generic;
 
 namespace CFS.Helium.Syntax.Attributed
 {
     public class AttributedIdentifierSyntaxNode : AttributedValueExpressionSyntaxNode
     {
+        private static readonly IReadOnlyDictionary<string, string> _words =
+            new Dictionary<string, string>
+            {
+                { "print", "Runtime.IO.Print" },
+                { "read", "Runtime.IO.Read" },
+                { "readn", "Runtime.IO.ReadN" },
+                { "create", "Runtime.Stack.Create" },
+                { "delete", "Runtime.Stack.Delete" },
+                { "pop", "Runtime.Stack.Pop" },
+                { "push", "Runtime.Stack.Push" },
+                { "count", "Runtime.Stack.Count" },
+                { "filter", "Runtime.Sequence.Filter" }
+            };
+
         public string Name => Inner.Name;
 
         public Token NameToken => Inner.NameToken;
@@ -38,26 +53,13 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else if (foundSymbol)
             {
-                switch (def.Name)
+                if (_words.TryGetValue(def.Name, out string fullName))
                 {
-                    case "print":
-                        return (SyntaxFactory.ParseExpression("Runtime.IO.Print"), def.Type);
-                    case "read":
-                        return (SyntaxFactory.ParseExpression("Runtime.IO.Read"), def.Type);
-                    case "readn":
-                        return (SyntaxFactory.ParseExpression("Runtime.IO.ReadN"), def.Type);
-                    case "mkstack":
-                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Create"), def.Type);
-                    case "pop":
-                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Pop"), def.Type);
-                    case "push":
-                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Push"), def.Type);
-                    case "count":
-                        return (SyntaxFactory.ParseExpression("Runtime.Stack.Count"), def.Type);
-                    case "filter":
-                        return (SyntaxFactory.ParseExpression("Runtime.Sequence.Filter"), def.Type);
-                    default:
-                        return (SyntaxFactory.IdentifierName(Name), def.Type);
+                    return (SyntaxFactory.ParseExpression(fullName), def.Type);
+                }
+                else
+                {
+                    return (SyntaxFactory.IdentifierName(Name), def.Type);
                 }
             }
             else
