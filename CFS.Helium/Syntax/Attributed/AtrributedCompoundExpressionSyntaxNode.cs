@@ -68,7 +68,8 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 invoc = (InvocationExpressionSyntax)expr;
                 (rightExpr, rightExprType) = Expression?.Transform(invoc
-                    .ArgumentList.Arguments[0].Expression) ?? (invoc, exprType);
+                    .ArgumentList.Arguments[invoc.ArgumentList.Arguments.Count - 1]
+                    .Expression) ?? (invoc, exprType);
                 return leftExpr is InvocationExpressionSyntax leftInvoc
                     ? (leftInvoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType)
                     : (SyntaxFactory.InvocationExpression(leftExpr)
