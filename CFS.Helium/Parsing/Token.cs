@@ -9,14 +9,17 @@ namespace CFS.Helium.Parsing
 
         public int Column { get; }
 
+        public string FileName { get; }
+
         public TokenKind Kind { get; }
 
         public string Value { get; }
 
-        public Token(int line, int column, TokenKind kind, string value) 
+        public Token(int line, int column, string fileName, TokenKind kind, string value) 
         {
             Line = line;
             Column = column;
+            FileName = fileName;
             Kind = kind;
             Value = value;
         }
@@ -24,7 +27,8 @@ namespace CFS.Helium.Parsing
         public bool Equals(Token other)
         {
             return Line == other.Line && 
-                Column == other.Column && 
+                Column == other.Column &&
+                FileName == other.FileName &&
                 Kind == other.Kind && 
                 Value == other.Value;
         }
@@ -46,6 +50,7 @@ namespace CFS.Helium.Parsing
             int hashCode = 1148684107;
             hashCode = hashCode * -1521134295 + Line.GetHashCode();
             hashCode = hashCode * -1521134295 + Column.GetHashCode();
+            hashCode = hashCode * -1521134295 + FileName.GetHashCode();
             hashCode = hashCode * -1521134295 + Kind.GetHashCode();
             hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Value);
             return hashCode;
@@ -53,7 +58,7 @@ namespace CFS.Helium.Parsing
 
         public override string ToString()
         {
-            return $"{{ Line = {Line}, Column = {Column}, Kind = {Kind}, Value = {Value} }}";
+            return $"{{ Line = {Line}, Column = {Column}, FileName = {FileName}, Kind = {Kind}, Value = {Value} }}";
         }
 
         public static bool operator ==(Token left, Token right)

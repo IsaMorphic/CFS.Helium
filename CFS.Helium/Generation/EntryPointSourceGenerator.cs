@@ -24,7 +24,7 @@ namespace CFS.Helium.Generation
                     {
                         using (StringReader reader = new StringReader(additionalText.GetText().ToString()))
                         {
-                            if (!compiler.TryAddModule(reader))
+                            if (!compiler.TryAddModule(reader, Path.GetFileName(additionalText.Path)))
                             {
                                 throw new CompilerException($"Duplicate input module found in file: \"{additionalText.Path}\"");
                             }
