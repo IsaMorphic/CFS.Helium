@@ -4,10 +4,16 @@ import Core;
 module MyProgram;
 
 " function definition
-fib n := | (+ (fib (-) n 2) (fib (-) n 1)) (- n 1) (>) n 2;
+fib stk n := | (push stk (+) (pop stk) (peek stk)) (push stk (-) n 1) (>) n 2;
 
-" main loop
-L := create unit;
-_ := push L fib .. 10 1;
-_ := print (iterate L);
-_ := delete L;
+" allocate scratch and result stacks
+scratch := create unit;
+result := create unit;
+
+" run the program
+_ := push result fib scratch .. 1 10;
+_ := print (iterate result);
+
+" cleanup
+_ := delete scratch;
+_ := delete result;

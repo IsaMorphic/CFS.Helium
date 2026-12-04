@@ -16,6 +16,12 @@ min a b := | a b (<) a b;
 " Standard absolute value
 abs x := | (neg x) x (<) x 0;
 
+" Utilities
+_chain a b := b;
+
 " Common stack operations
-_sum stk acc := | (_sum stk (+ acc pop stk)) acc (>) (count stk) 0;
+_sum stk acc := | (_sum stk (+) acc pop stk) acc (>) (count stk) 0;
 sum stk := _sum stk 0;
+
+_reverse stk v := | (_chain (_reverse stk pop stk) push stk v) (push stk v) (>) (count stk) 0;
+reverse stk := _chain (_reverse stk pop stk) stk;
