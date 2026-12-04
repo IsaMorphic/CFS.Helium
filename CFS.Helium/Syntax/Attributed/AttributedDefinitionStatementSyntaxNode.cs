@@ -58,10 +58,12 @@ namespace CFS.Helium.Syntax.Attributed
         {
             if (IdentifierList.Identifiers.Length > 1)
             {
+                ValueType exprValueType = Expression.GetValueType(null);
+                FunctionValueType funcValueType = exprValueType as FunctionValueType;
                 return Context.GetFunctionValueType(
-                    Expression.GetValueType(null),
-                    IdentifierList.Identifiers.Length - 1
-                    );
+                    funcValueType?.ReturnValueType ?? exprValueType,
+                    IdentifierList.Identifiers.Length - 1 +
+                    (funcValueType?.Multiplicity ?? 0));
             }
             else
             {
@@ -78,7 +80,7 @@ namespace CFS.Helium.Syntax.Attributed
                 ExpressionSyntaxNode expr = Expression.Inner;
                 if (expr is CompoundExpressionSyntaxNode cExpr)
                 {
-                    for (int i = 0; i < funcValueType.Multiplicity - IdentifierList.IdentifierCount + 1; i++)
+                    for (int i = IdentifierList.IdentifierCount - 1; i < funcValueType.Multiplicity; i++)
                     {
                         cExpr = cExpr.AppendRight(new IdentifierSyntaxNode($"param{i + 1}", null));
                         context.TryDefineMapping($"param{i + 1}", context.IntegerValueType, null);
