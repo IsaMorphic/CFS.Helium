@@ -30,6 +30,11 @@ public static class Stack
                 return int.MinValue;
             }
         }
+
+        public IEnumerable<int> Iterate()
+        {
+            return _inner.ToArray();
+        }
     }
 
     private static readonly Dictionary<int, Instance> _instances;
@@ -91,6 +96,18 @@ public static class Stack
         else
         {
             return instance.Pop();
+        }
+    }
+
+    public static IEnumerable<int> Iterate(int instanceId)
+    {
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
+        else
+        {
+            return instance.Iterate();
         }
     }
 }
