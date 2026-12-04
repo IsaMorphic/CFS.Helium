@@ -14,6 +14,6 @@ result := create unit;
 _ := push result fib scratch .. 1 10;
 _ := print (iterate result);
 
-" cleanup
+" cleanup stack references
 _ := delete scratch;
 _ := delete result;

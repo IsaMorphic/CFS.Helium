@@ -66,14 +66,7 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else if (leftExprType is UndefinedValueType)
             {
-                if (valueType is SequenceValueType)
-                {
-                    return Context.SequenceValueType;
-                }
-                else
-                {
-                    return Context.UndefinedValueType;
-                }
+                return Context.UndefinedValueType;
             }
             else
             {
@@ -86,7 +79,7 @@ namespace CFS.Helium.Syntax.Attributed
             (ExpressionSyntax expr, ValueType valueType) = TransformCore();
             if (valueType is SequenceValueType && leftExpr != null)
             {
-                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 
+                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, expr,
