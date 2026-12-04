@@ -18,11 +18,11 @@ namespace CFS.Helium.Generation
             moduleMapping = new Dictionary<string, ModuleSyntaxNode>();
         }
 
-        public bool TryAddModule(TextReader reader)
+        public bool TryAddModule(TextReader reader, string fileName)
         {
             try
             {
-                ModuleSyntaxNode module = Parser.ParseModule(reader);
+                ModuleSyntaxNode module = Parser.ParseModule(reader, fileName);
                 moduleMapping.Add(module.Name, module);
                 return true;
             }

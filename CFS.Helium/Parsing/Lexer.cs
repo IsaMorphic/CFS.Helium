@@ -11,13 +11,16 @@ namespace CFS.Helium.Parsing
 
         private readonly TextReader sourceReader;
 
+        private readonly string fileName;
+
         private readonly IEnumerator<Token> tokens;
 
         private bool disposedValue;
 
-        public Lexer(TextReader sourceReader)
+        public Lexer(TextReader sourceReader, string fileName)
         {
             this.sourceReader = sourceReader;
+            this.fileName = fileName;
             tokens = GetTokens().GetEnumerator();
         }
 
@@ -65,7 +68,7 @@ namespace CFS.Helium.Parsing
                                     kind = TokenKind.Unknown;
                                     break;
                             }
-                            yield return new Token(lineNum, group.Index + 1, kind, group.Value);
+                            yield return new Token(lineNum, group.Index + 1, fileName, kind, group.Value);
                         }
                     }
                 }

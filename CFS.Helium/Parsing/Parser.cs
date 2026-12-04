@@ -13,9 +13,9 @@ namespace CFS.Helium.Parsing
             Lexer = lexer;
         }
 
-        public static ModuleSyntaxNode ParseModule(TextReader reader)
+        public static ModuleSyntaxNode ParseModule(TextReader reader, string fileName)
         {
-            Lexer lexer = new Lexer(reader);
+            Lexer lexer = new Lexer(reader, fileName);
             Parser parser = new Parser(lexer);
             return ModuleSyntaxNode.Parse(parser);
         }
