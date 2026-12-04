@@ -4,7 +4,7 @@ import Core;
 module MyProgram;
 
 " function definition
-fib n := | (- n 1) (+ (fib (-) n 2) (fib (-) n 1)) (<=) n 2;
+fib n := | (+ (fib (-) n 2) (fib (-) n 1)) (- n 1) (>) n 2;
 
 " main loop
 L := create unit;
