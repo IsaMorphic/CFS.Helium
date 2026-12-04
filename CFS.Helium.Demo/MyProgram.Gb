@@ -9,5 +9,5 @@ fib n := | (- n 1) (+ (fib (-) n 2) (fib (-) n 1)) (<=) n 2;
 " main loop
 L := create unit;
 _ := push L fib .. 10 1;
-_ := printstk L;
+_ := print (iterate L);
 _ := delete L;

@@ -47,7 +47,7 @@ namespace CFS.Helium.Analysis
                 // IO
                 TryDefineMapping("print", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("read", GetFunctionValueType(IntegerValueType, 1), null);
-                TryDefineMapping("readN", GetFunctionValueType(IntegerValueType, 1), null);
+                TryDefineMapping("readn", GetFunctionValueType(IntegerValueType, 1), null);
 
                 // Stack
                 TryDefineMapping("create", GetFunctionValueType(IntegerValueType, 1), null);
@@ -55,6 +55,7 @@ namespace CFS.Helium.Analysis
                 TryDefineMapping("pop", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("count", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("push", GetFunctionValueType(IntegerValueType, 2), null);
+                TryDefineMapping("iterate", GetFunctionValueType(SequenceValueType, 1), null);
 
                 // Sequence
                 TryDefineMapping("filter", GetFunctionValueType(SequenceValueType, 1), null);
