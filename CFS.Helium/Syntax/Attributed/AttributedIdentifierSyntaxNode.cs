@@ -19,6 +19,7 @@ namespace CFS.Helium.Syntax.Attributed
                 { "pop", "Runtime.Stack.Pop" },
                 { "peek", "Runtime.Stack.Peek" },
                 { "push", "Runtime.Stack.Push" },
+                { "clear", "Runtime.Stack.Clear" },
                 { "count", "Runtime.Stack.Count" },
                 { "iterate", "Runtime.Stack.Iterate" },
                 { "filter", "Runtime.Sequence.Filter" }

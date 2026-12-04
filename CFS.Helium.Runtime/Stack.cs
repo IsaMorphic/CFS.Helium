@@ -43,6 +43,13 @@ public static class Stack
             }
         }
 
+        public int Clear()
+        {
+            int count = _inner.Count;
+            _inner.Clear();
+            return count;
+        }
+
         public IEnumerable<int> Iterate()
         {
             return _inner.ToArray();
@@ -120,6 +127,18 @@ public static class Stack
         else
         {
             return instance.Peek();
+        }
+    }
+
+    public static int Clear(int instanceId)
+    {
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
+        else
+        {
+            return instance.Clear();
         }
     }
 
