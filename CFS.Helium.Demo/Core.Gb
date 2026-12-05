@@ -27,5 +27,4 @@ sum stk := _sum stk 0;
 _reverse stk v := | (_chain (_reverse stk pop stk) push stk v) (push stk v) (>) (count stk) 0;
 reverse stk := _chain (_reverse stk pop stk) stk;
 
-_copy a b := | (_chain (push b get a count b) (_copy a b)) b (<) (count b) (count a);
-copy stk := _copy stk create unit;
+copy src dst := | (_chain (push dst get src count dst) (copy src dst)) dst (<) (count dst) (count src);
