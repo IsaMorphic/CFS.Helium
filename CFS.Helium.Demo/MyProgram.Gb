@@ -12,7 +12,7 @@ result := create unit;
 
 " run the program
 _ := push result fib scratch .. 1 10;
-_ := print (iterate result);
+_ := print (iterate reverse copy result);
 
 " cleanup stack references
 _ := delete scratch;
