@@ -4,14 +4,14 @@ import Core;
 module MyProgram;
 
 " function definition
-fib stk n := | (push stk (+) (get stk (-) n 2) (get stk (-) n 3)) (push stk (-) n 1) (>) n 2;
+_fib stk n := | (push stk (+) (get stk (-) n 2) (get stk (-) n 3)) (push stk (-) n 1) (>) n 2;
+fib stk n := _fib stk .. 1 n;
 
 " allocate result stack
 result := create unit;
 
 " run the program
-_ := fib result .. 1 10;
-_ := print (iterate result);
+_ := print (fib result 10);
 
 " cleanup stack reference
 _ := delete result;
