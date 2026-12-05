@@ -64,10 +64,6 @@ namespace CFS.Helium.Syntax.Attributed
                         }
                 }
             }
-            else if (leftExprType is UndefinedValueType)
-            {
-                return Context.UndefinedValueType;
-            }
             else
             {
                 throw new ParserException($"Attempted invocation of a simple value around {valueToken}, expected function value instead.");
