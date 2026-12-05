@@ -21,10 +21,11 @@ _chain a b := b;
 _swap a b := a;
 
 " Common stack operations
-_sum stk acc := | (_sum stk (+) acc pop stk) acc (>) (count stk) 0;
-sum stk := _sum stk 0;
+_sum stk n acc := | (_sum stk (+ n 1) (+) acc get stk n) acc (<) n (count stk);
+sum stk := _sum stk 0 0;
 
 _reverse stk v := | (_chain (_reverse stk pop stk) push stk v) (push stk v) (>) (count stk) 0;
 reverse stk := _chain (_reverse stk pop stk) stk;
 
-copy src dst := | (_chain (push dst get src count dst) (copy src dst)) dst (<) (count dst) (count src);
+_concat a b n m := | (_chain (push a get b n) (_concat a b (+ n 1) m)) a (<) n m;
+concat a b := _concat a b 0 (count b);
