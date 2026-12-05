@@ -17,6 +17,7 @@ namespace CFS.Helium.Syntax.Attributed
                 { "create", "Runtime.Stack.Create" },
                 { "delete", "Runtime.Stack.Delete" },
                 { "pop", "Runtime.Stack.Pop" },
+                { "get", "Runtime.Stack.Get" },
                 { "peek", "Runtime.Stack.Peek" },
                 { "push", "Runtime.Stack.Push" },
                 { "clear", "Runtime.Stack.Clear" },

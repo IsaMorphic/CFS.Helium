@@ -4,7 +4,7 @@ public static class Stack
 {
     private class Instance
     {
-        private readonly Queue<int> _inner;
+        private readonly List<int> _inner;
 
         public Instance()
         {
@@ -15,14 +15,16 @@ public static class Stack
 
         public int Push(int value)
         {
-            _inner.Enqueue(value);
+            _inner.Add(value);
             return value;
         }
 
         public int Pop()
         {
-            if (_inner.TryDequeue(out int value))
+            if (_inner.Count > 0)
             {
+                int value = _inner[0];
+                _inner.RemoveAt(0);
                 return value;
             }
             else
@@ -33,14 +35,19 @@ public static class Stack
 
         public int Peek()
         {
-            if (_inner.TryPeek(out int value))
+            if (_inner.Count > 0)
             {
-                return value;
+                return _inner[0];
             }
             else
             {
                 return int.MinValue;
             }
+        }
+
+        public int Get(int index)
+        {
+            return _inner[index];
         }
 
         public int Clear()
@@ -127,6 +134,18 @@ public static class Stack
         else
         {
             return instance.Peek();
+        }
+    }
+
+    public static int Get(int instanceId, int index)
+    {
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
+        else
+        {
+            return instance.Get(index);
         }
     }
 
