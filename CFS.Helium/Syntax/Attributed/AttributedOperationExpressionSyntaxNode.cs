@@ -140,15 +140,15 @@ namespace CFS.Helium.Syntax.Attributed
                             SyntaxFactory.ParenthesizedExpression(
                             SyntaxFactory.ParenthesizedLambdaExpression(
                             SyntaxFactory.ParameterList().AddParameters(
-                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("a")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>")),
-                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("b")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>"))
+                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("a")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>")),
+                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("b")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>"))
                                 ),
                             SyntaxFactory.ConditionalExpression(
                                 SyntaxFactory.BinaryExpression(syntaxKind,
                                     SyntaxFactory.ParseExpression("a.Value"),
                                     SyntaxFactory.ParseExpression("b.Value")),
                                 SyntaxFactory.ParseExpression("b.Value"),
-                                SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(int.MinValue)))
+                                SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(long.MinValue)))
                                 )));
                     }
                     else
@@ -158,8 +158,8 @@ namespace CFS.Helium.Syntax.Attributed
                             SyntaxFactory.ParenthesizedExpression(
                             SyntaxFactory.ParenthesizedLambdaExpression(
                             SyntaxFactory.ParameterList().AddParameters(
-                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("a")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>")),
-                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("b")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>"))
+                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("a")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>")),
+                                SyntaxFactory.Parameter(SyntaxFactory.Identifier("b")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>"))
                                 ),
                             SyntaxFactory.BinaryExpression(syntaxKind,
                                 SyntaxFactory.ParseExpression("a.Value"),
@@ -173,9 +173,9 @@ namespace CFS.Helium.Syntax.Attributed
                         SyntaxFactory.ParenthesizedExpression(
                         SyntaxFactory.ParenthesizedLambdaExpression(
                         SyntaxFactory.ParameterList().AddParameters(
-                            SyntaxFactory.Parameter(SyntaxFactory.Identifier("a")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>")),
-                            SyntaxFactory.Parameter(SyntaxFactory.Identifier("b")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>")),
-                            SyntaxFactory.Parameter(SyntaxFactory.Identifier("c")).WithType(SyntaxFactory.ParseTypeName("Lazy<int>"))
+                            SyntaxFactory.Parameter(SyntaxFactory.Identifier("a")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>")),
+                            SyntaxFactory.Parameter(SyntaxFactory.Identifier("b")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>")),
+                            SyntaxFactory.Parameter(SyntaxFactory.Identifier("c")).WithType(SyntaxFactory.ParseTypeName("Lazy<long>"))
                             ),
                         SyntaxFactory.ConditionalExpression(
                             SyntaxFactory.BinaryExpression(
@@ -183,7 +183,7 @@ namespace CFS.Helium.Syntax.Attributed
                                 SyntaxFactory.ParseExpression("c.Value"),
                                 SyntaxFactory.LiteralExpression(
                                     SyntaxKind.NumericLiteralExpression,
-                                    SyntaxFactory.Literal(int.MinValue)
+                                    SyntaxFactory.Literal(long.MinValue)
                                     )),
                             SyntaxFactory.ParseExpression("a.Value"),
                             SyntaxFactory.ParseExpression("b.Value"))
@@ -203,8 +203,8 @@ namespace CFS.Helium.Syntax.Attributed
                         SyntaxKind.SimpleMemberAccessExpression, _expr,
                         SyntaxFactory.GenericName("SelectMany")
                         .AddTypeArgumentListArguments(
-                            SyntaxFactory.ParseTypeName("int"),
-                            SyntaxFactory.ParseTypeName("int")
+                            SyntaxFactory.ParseTypeName("long"),
+                            SyntaxFactory.ParseTypeName("long")
                         ));
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
@@ -223,7 +223,7 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
-                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<int>(() => {_expr})"))), _valueType);
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<long>(() => {_expr})"))), _valueType);
                 }
                 else
                 {

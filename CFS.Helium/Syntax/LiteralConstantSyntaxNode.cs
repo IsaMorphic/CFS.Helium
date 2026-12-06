@@ -7,11 +7,11 @@ namespace CFS.Helium.Syntax
     public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode,
         IAttributed<AttributedLiteralConstantSyntaxNode>
     {
-        public int Value { get; }
+        public long Value { get; }
 
         public Token ValueToken { get; }
 
-        internal LiteralConstantSyntaxNode(int value, Token token)
+        internal LiteralConstantSyntaxNode(long value, Token token)
         {
             Value = value;
             ValueToken = token;
@@ -29,7 +29,7 @@ namespace CFS.Helium.Syntax
             switch (token?.Kind)
             {
                 case TokenKind.Literal:
-                    if (int.TryParse(token.Value, out int N))
+                    if (long.TryParse(token.Value, out long N))
                     {
                         return new LiteralConstantSyntaxNode(N, token);
                     }

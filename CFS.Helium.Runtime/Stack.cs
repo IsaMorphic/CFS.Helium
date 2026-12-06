@@ -4,36 +4,36 @@ public static class Stack
 {
     private class Instance
     {
-        private readonly List<int> _inner;
+        private readonly List<long> _inner;
 
         public Instance()
         {
             _inner = new();
         }
 
-        public int Count => _inner.Count;
+        public long Count => _inner.Count;
 
-        public int Push(int value)
+        public long Push(long value)
         {
             _inner.Add(value);
             return value;
         }
 
-        public int Pop()
+        public long Pop()
         {
             if (_inner.Count > 0)
             {
-                int value = _inner[0];
+                long value = _inner[0];
                 _inner.RemoveAt(0);
                 return value;
             }
             else
             {
-                return int.MinValue;
+                return long.MinValue;
             }
         }
 
-        public int Peek()
+        public long Peek()
         {
             if (_inner.Count > 0)
             {
@@ -41,62 +41,62 @@ public static class Stack
             }
             else
             {
-                return int.MinValue;
+                return long.MinValue;
             }
         }
 
-        public int Get(int index)
+        public long Get(long index)
         {
-            return _inner[index];
+            return _inner[(int)index];
         }
 
-        public int Set(int index, int value)
+        public long Set(long index, long value)
         {
-            _inner[index] = value;
+            _inner[(int)index] = value;
             return value;
         }
 
-        public int Insert(int index, int value)
+        public long Insert(long index, long value)
         {
-            _inner.Insert(index, value);
+            _inner.Insert((int)index, value);
             return value;
         }
 
-        public int Remove(int index)
+        public long Remove(long index)
         {
-            int value = _inner[index];
-            _inner.RemoveAt(index);
+            long value = _inner[(int)index];
+            _inner.RemoveAt((int)index);
             return value;
         }
 
-        public int Clear()
+        public long Clear()
         {
-            int count = _inner.Count;
+            long count = _inner.Count;
             _inner.Clear();
             return count;
         }
 
-        public IEnumerable<int> Iterate()
+        public IEnumerable<long> Iterate()
         {
             return _inner.ToArray();
         }
     }
 
-    private static readonly Dictionary<int, Instance> _instances;
+    private static readonly Dictionary<long, Instance> _instances;
 
     static Stack()
     {
         _instances = new();
     }
 
-    public static int Create(int _ignore)
+    public static long Create(long _ignore)
     {
-        int instanceId = _instances.Count;
+        long instanceId = _instances.Count;
         _instances.Add(instanceId, new());
         return instanceId;
     }
 
-    public static int Delete(int instanceId)
+    public static long Delete(long instanceId)
     {
         if (!_instances.Remove(instanceId, out Instance? instance))
         {
@@ -108,7 +108,7 @@ public static class Stack
         }
     }
 
-    public static int Count(int instanceId)
+    public static long Count(long instanceId)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -120,7 +120,7 @@ public static class Stack
         }
     }
 
-    public static int Push(int instanceId, int value)
+    public static long Push(long instanceId, long value)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -132,7 +132,7 @@ public static class Stack
         }
     }
 
-    public static int Pop(int instanceId)
+    public static long Pop(long instanceId)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -144,7 +144,7 @@ public static class Stack
         }
     }
 
-    public static int Peek(int instanceId)
+    public static long Peek(long instanceId)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -156,7 +156,7 @@ public static class Stack
         }
     }
 
-    public static int Get(int instanceId, int index)
+    public static long Get(long instanceId, long index)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -168,7 +168,7 @@ public static class Stack
         }
     }
 
-    public static int Set(int instanceId, int index, int value)
+    public static long Set(long instanceId, long index, long value)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -180,7 +180,7 @@ public static class Stack
         }
     }
 
-    public static int Insert(int instanceId, int index, int value)
+    public static long Insert(long instanceId, long index, long value)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -192,7 +192,7 @@ public static class Stack
         }
     }
 
-    public static int Remove(int instanceId, int index)
+    public static long Remove(long instanceId, long index)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -204,7 +204,7 @@ public static class Stack
         }
     }
 
-    public static int Clear(int instanceId)
+    public static long Clear(long instanceId)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
@@ -216,7 +216,7 @@ public static class Stack
         }
     }
 
-    public static IEnumerable<int> Iterate(int instanceId)
+    public static IEnumerable<long> Iterate(long instanceId)
     {
         if (!_instances.TryGetValue(instanceId, out Instance? instance))
         {
