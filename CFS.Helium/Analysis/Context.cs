@@ -47,7 +47,7 @@ namespace CFS.Helium.Analysis
                 // IO
                 TryDefineMapping("print", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("read", GetFunctionValueType(IntegerValueType, 1), null);
-                TryDefineMapping("readn", GetFunctionValueType(IntegerValueType, 1), null);
+                TryDefineMapping("readn", GetFunctionValueType(SequenceValueType, 1), null);
 
                 // Stack
                 TryDefineMapping("create", GetFunctionValueType(IntegerValueType, 1), null);
