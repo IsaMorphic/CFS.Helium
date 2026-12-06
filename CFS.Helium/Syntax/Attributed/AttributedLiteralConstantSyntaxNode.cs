@@ -7,7 +7,7 @@ namespace CFS.Helium.Syntax.Attributed
 {
     public class AttributedLiteralConstantSyntaxNode : AttributedValueExpressionSyntaxNode
     {
-        public int Value => Inner.Value;
+        public long Value => Inner.Value;
 
         public Token ValueToken => Inner.ValueToken;
 

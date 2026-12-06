@@ -2,18 +2,18 @@
 {
     public static class Sequence
     {
-        public static IEnumerable<int> Range(int a, int b)
+        public static IEnumerable<long> Range(long a, long b)
         {
             switch (a.CompareTo(b))
             {
                 case -1:
-                    for (int i = a; i <= b; i++)
+                    for (long i = a; i <= b; i++)
                     {
                         yield return i;
                     }
                     break;
                 case 1:
-                    for (int i = a; i >= b; i--)
+                    for (long i = a; i >= b; i--)
                     {
                         yield return i;
                     }
@@ -24,9 +24,9 @@
             }
         }
 
-        public static IEnumerable<int> Filter(int a)
+        public static IEnumerable<long> Filter(long a)
         {
-            return a == int.MinValue ? Enumerable.Empty<int>() : [ a ];
+            return a == long.MinValue ? Enumerable.Empty<long>() : [ a ];
         }
     }
 }

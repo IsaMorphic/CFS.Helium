@@ -37,8 +37,8 @@ namespace CFS.Helium.Syntax.Attributed
                         SyntaxKind.SimpleMemberAccessExpression, rightExpr,
                         SyntaxFactory.GenericName("SelectMany")
                         .AddTypeArgumentListArguments(
-                            SyntaxFactory.ParseTypeName("int"),
-                            SyntaxFactory.ParseTypeName("int")
+                            SyntaxFactory.ParseTypeName("long"),
+                            SyntaxFactory.ParseTypeName("long")
                         ));
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
@@ -57,7 +57,7 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
-                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<int>(() => {rightExpr})"))), rightExprType);
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<long>(() => {rightExpr})"))), rightExprType);
                 }
                 else
                 {

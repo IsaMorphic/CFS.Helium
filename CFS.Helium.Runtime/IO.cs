@@ -2,28 +2,28 @@
 {
     public static class IO
     {
-        public static int Read(int _ignore)
+        public static long Read(long _ignore)
         {
             Console.Write("> ");
             string? line = Console.ReadLine();
-            if (int.TryParse(line, out int result))
+            if (long.TryParse(line, out long result))
             {
                 return result;
             }
             else
             {
-                return int.MinValue;
+                return long.MinValue;
             }
         }
 
-        public static IEnumerable<int> ReadN(int N)
+        public static IEnumerable<long> ReadN(long N)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(N, nameof(N));
-            for (int i = 0; i < N; i++)
+            for (long i = 0; i < N; i++)
             {
                 Console.Write("> ");
                 string? line = Console.ReadLine();
-                if (int.TryParse(line, out int result))
+                if (long.TryParse(line, out long result))
                 {
                     yield return result;
                 }
@@ -34,7 +34,7 @@
             }
         }
 
-        public static int Print(int value)
+        public static long Print(long value)
         {
             Console.WriteLine(value);
             return value;

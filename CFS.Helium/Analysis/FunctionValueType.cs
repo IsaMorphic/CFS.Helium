@@ -23,7 +23,7 @@ namespace CFS.Helium.Analysis
             List<TypeSyntax> typeArgs = new List<TypeSyntax>();
             for (int i = 0; i < Multiplicity; i++) 
             {
-                typeArgs.Add(SyntaxFactory.ParseTypeName("Lazy<int>"));
+                typeArgs.Add(SyntaxFactory.ParseTypeName("Lazy<long>"));
             }
             typeArgs.Add(ReturnValueType.Transform());
             return SyntaxFactory.GenericName("Func").AddTypeArgumentListArguments(typeArgs.ToArray());

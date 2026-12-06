@@ -99,12 +99,12 @@ namespace CFS.Helium.Syntax.Attributed
                         if (i < IdentifierList.IdentifierCount && IdentifierList.Identifiers[i].Name != "_")
                         {
                             return SyntaxFactory.Parameter(SyntaxFactory.Identifier(IdentifierList.Identifiers[i].Name))
-                                .WithType(SyntaxFactory.ParseTypeName("int"));
+                                .WithType(SyntaxFactory.ParseTypeName("long"));
                         }
                         else
                         {
                             return SyntaxFactory.Parameter(SyntaxFactory.Identifier($"param{i}"))
-                                .WithType(SyntaxFactory.ParseTypeName("int"));
+                                .WithType(SyntaxFactory.ParseTypeName("long"));
                         }
                     }).ToArray())
                     .WithBody(SyntaxFactory.Block(

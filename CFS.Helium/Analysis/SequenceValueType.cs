@@ -9,7 +9,7 @@ namespace CFS.Helium.Analysis
 
         public override TypeSyntax Transform()
         {
-            return SyntaxFactory.ParseTypeName("IEnumerable<int>");
+            return SyntaxFactory.ParseTypeName("IEnumerable<long>");
         }
     }
 }
