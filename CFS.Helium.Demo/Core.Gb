@@ -3,7 +3,7 @@
 module Core;
 
 " Void types
-unit := -2147483648;
+unit := -9223372036854775808;
 epsilon := filter unit;
 
 " Unary negation
@@ -21,13 +21,18 @@ _chain a b := b;
 _swap a b := a;
 
 " Common stack operations
+swapel stk i j := set stk i _swap (get stk j) (set stk j get stk i);
+
 _sum stk n acc := | (_sum stk (+ n 1) (+) acc get stk n) acc (<) n (count stk);
 sum stk := _sum stk 0 0;
 
-_reverse stk i j := | (_chain (set stk i 
-    (_swap (get stk j) (set stk j get stk i))) 
-    (_reverse stk (+ i 1) (- j 1))) stk (<) i j;
-reverse stk := _reverse stk 0 (-) (count stk) 1;
+_reverse stk i j := | (_chain (swapel stk i j) (_reverse stk (+ i 1) (- j 1))) stk (<) i j;
+reverse stk := _reverse stk 0 (+) -1 count stk;
 
 _concat a b n m := | (_chain (push a get b n) (_concat a b (+ n 1) m)) a (<) n m;
 concat a b := _concat a b 0 (count b);
+
+_swapmin stk k := | unit (swapel stk k (+) k 1) (<) (get stk k) (get stk (+ k 1));
+_sortonce stk n i j := | (_chain (_swapmin stk j) (_sortonce stk n i (+) 1 j)) stk (<) j (-) n (+) i 1;
+_sort stk n i := | (_chain (_sortonce stk n i 0) (_sort stk n (+) i 1)) stk (<) i n;
+sort stk := _sort stk (count stk) 0;

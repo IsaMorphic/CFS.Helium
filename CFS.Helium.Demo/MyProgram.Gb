@@ -11,8 +11,9 @@ fib stk := _fib stk .. 1;
 result := create unit;
 
 " run the program
-_ := fib result 10;
-_ := print (iterate reverse result);
+_ := fib result 75;
+_ := reverse result;
+_ := print (iterate sort result); 
 
 " cleanup stack reference
 _ := delete result;
