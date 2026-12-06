@@ -58,6 +58,9 @@ namespace CFS.Helium.Analysis
                 TryDefineMapping("clear", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("count", GetFunctionValueType(IntegerValueType, 1), null);
                 TryDefineMapping("push", GetFunctionValueType(IntegerValueType, 2), null);
+                TryDefineMapping("rm", GetFunctionValueType(IntegerValueType, 2), null);
+                TryDefineMapping("ins", GetFunctionValueType(IntegerValueType, 3), null);
+                TryDefineMapping("set", GetFunctionValueType(IntegerValueType, 3), null);
                 TryDefineMapping("iterate", GetFunctionValueType(SequenceValueType, 1), null);
 
                 // Sequence
