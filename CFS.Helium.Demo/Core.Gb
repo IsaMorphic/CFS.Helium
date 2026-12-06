@@ -24,8 +24,10 @@ _swap a b := a;
 _sum stk n acc := | (_sum stk (+ n 1) (+) acc get stk n) acc (<) n (count stk);
 sum stk := _sum stk 0 0;
 
-_reverse stk v := | (_chain (_reverse stk pop stk) push stk v) (push stk v) (>) (count stk) 0;
-reverse stk := _chain (_reverse stk pop stk) stk;
+_reverse stk i j := | (_chain (set stk i 
+    (_swap (get stk j) (set stk j get stk i))) 
+    (_reverse stk (+ i 1) (- j 1))) stk (<) i j;
+reverse stk := _reverse stk 0 (-) (count stk) 1;
 
 _concat a b n m := | (_chain (push a get b n) (_concat a b (+ n 1) m)) a (<) n m;
 concat a b := _concat a b 0 (count b);
