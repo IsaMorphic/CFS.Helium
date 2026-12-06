@@ -50,6 +50,25 @@ public static class Stack
             return _inner[index];
         }
 
+        public int Set(int index, int value)
+        {
+            _inner[index] = value;
+            return value;
+        }
+
+        public int Insert(int index, int value)
+        {
+            _inner.Insert(index, value);
+            return value;
+        }
+
+        public int Remove(int index)
+        {
+            int value = _inner[index];
+            _inner.RemoveAt(index);
+            return value;
+        }
+
         public int Clear()
         {
             int count = _inner.Count;
@@ -146,6 +165,42 @@ public static class Stack
         else
         {
             return instance.Get(index);
+        }
+    }
+
+    public static int Set(int instanceId, int index, int value)
+    {
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
+        else
+        {
+            return instance.Set(index, value);
+        }
+    }
+
+    public static int Insert(int instanceId, int index, int value)
+    {
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
+        else
+        {
+            return instance.Insert(index, value);
+        }
+    }
+
+    public static int Remove(int instanceId, int index)
+    {
+        if (!_instances.TryGetValue(instanceId, out Instance? instance))
+        {
+            throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
+        }
+        else
+        {
+            return instance.Remove(index);
         }
     }
 
