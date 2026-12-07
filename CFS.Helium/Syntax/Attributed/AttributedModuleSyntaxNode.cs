@@ -1,8 +1,8 @@
-﻿using System.Linq;
-using CFS.Helium.Analysis;
+﻿using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System.Linq;
 
 namespace CFS.Helium.Syntax.Attributed
 {
@@ -20,6 +20,23 @@ namespace CFS.Helium.Syntax.Attributed
         {
             Context = context;
             Inner = inner;
+
+            foreach (DefinitionStatementSyntaxNode def in Inner.Statements
+                .Select(x => x as DefinitionStatementSyntaxNode)
+                .Where(x => x?.IdentifierList.IdentifierCount > 1)) 
+            {
+                IdentifierSyntaxNode functionId = def.IdentifierList.Identifiers[0];
+                ValueType returnType = Context.GetFunctionValueType(Context.UndefinedValueType, def.IdentifierList.IdentifierCount - 1);
+                if (functionId.Name != "_" && !Context.TryDefineMapping(functionId.Name, returnType, this))
+                {
+                    throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
+                }
+                else if (functionId.Name == "_")
+                {
+                    throw new ParserException($"Declaration of anonymous function value: {functionId.NameToken}.");
+                }
+            }
+
             Statements = inner.Statements
                 .Select(x => x.CreateAttributed(context, this))
                 .ToArray();
