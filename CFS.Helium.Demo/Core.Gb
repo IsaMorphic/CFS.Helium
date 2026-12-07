@@ -20,19 +20,18 @@ abs x := | (neg x) x (<) x 0;
 _chain a b := b;
 _swap a b := a;
 
-" Common stack operations
+" Swap
 swapel stk i j := _swap j set stk i _swap (get stk j) (set stk j get stk i);
 
-" Sum elements of a stack
-_sum stk n acc := | (_sum stk (+ n 1) (+) acc get stk n) acc (<) n (count stk);
-sum stk := _sum stk 0 0;
+" Sum
+_sum stk i j acc := | (_sum stk (+ i 1) j (+) acc get stk i) acc (<=) i j;
+sum stk i j := _sum stk i j 0;
 
-" Reverse stack contents
+" Reverse
 reverse stk i j := | (_chain (swapel stk i j) (reverse stk (+ i 1) (- j 1))) stk (<) i j;
 
-" Append stacks
-_concat a b n m := | (_chain (push a get b n) (_concat a b (+ n 1) m)) a (<) n m;
-concat a b := _concat a b 0 (count b);
+" Concatenate
+concat a b i j := | (_chain (push a get b i) (concat a b (+ i 1) j)) a (<=) i j;
 
 " Quicksort
 _partonce stk piv i j := | (swapel stk j (+) i 1) i (>) piv get stk j;
