@@ -5,7 +5,7 @@ module MyProgram;
 
 " function definition
 _fib stk n := | (get stk dec n) (push stk fib stk n) (<=) n count stk;
-fib stk n := | (+ (_fib stk (-) n 2) (_fib stk (-) n 1)) 1 (>) n 2;
+fib stk n := | (+ (_fib stk (-) n 2) (_fib stk (-) n 1)) (min 1 dec n) (>) n 3;
 
 " allocate memo stack
 stk := create unit;
