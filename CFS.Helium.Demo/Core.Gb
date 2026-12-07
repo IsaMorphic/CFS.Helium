@@ -45,7 +45,7 @@ concat a b i j := | (_chain (push a get b i) (concat a b (inc i) j)) a (<=) i j;
 
 " Quicksort
 _partonce stk piv i j := | (swapel stk j inc i) i (>) piv get stk j;
-_part stk n piv i j := | (_part stk n piv (_partonce stk piv i j) inc j) i (<) j n;
+_part stk hi piv i j := | (_part stk hi piv (_partonce stk piv i j) inc j) i (<) j hi;
 part stk lo hi := swapel stk hi inc _part stk hi (get stk hi) (dec lo) lo;
 _sort stk lo hi piv := _chain (sort stk lo (dec piv)) (sort stk (inc piv) hi);
 sort stk lo hi := | (_sort stk lo hi part stk lo hi) stk (<) lo hi;
