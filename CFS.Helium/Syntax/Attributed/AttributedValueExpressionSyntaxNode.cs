@@ -30,7 +30,8 @@ namespace CFS.Helium.Syntax.Attributed
                     case 1:
                         if ((funcValueType.ReturnValueType is IntegerValueType &&
                             valueType is SequenceValueType) || (valueType is FunctionValueType &&
-                            ((FunctionValueType)valueType).ReturnValueType is IntegerValueType))
+                            (((FunctionValueType)valueType).ReturnValueType is IntegerValueType || 
+                            ((FunctionValueType)valueType).ReturnValueType is UndefinedValueType)))
                         {
                             if (valueType is FunctionValueType _funcValueType)
                             {
