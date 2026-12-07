@@ -87,7 +87,16 @@ namespace CFS.Helium.Analysis
                 }
                 catch (ArgumentException)
                 {
-                    return false;
+                    if (definedMappings[name].Type is FunctionValueType funcValueType &&
+                        funcValueType.ReturnValueType is UndefinedValueType)
+                    {
+                        definedMappings[name] = new ValueDefinition(name, valueType, module);
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
             }
         }
