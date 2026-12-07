@@ -78,26 +78,20 @@ namespace CFS.Helium.Analysis
             {
                 return true;
             }
+            else if (!definedMappings.TryGetValue(name, out ValueDefinition def))
+            {
+                definedMappings.Add(name, new ValueDefinition(name, valueType, module));
+                return true;
+            }
+            else if (def.Type is FunctionValueType funcValueType &&
+                    funcValueType.ReturnValueType is UndefinedValueType)
+            {
+                definedMappings[name] = new ValueDefinition(name, valueType, module);
+                return true;
+            }
             else
             {
-                try
-                {
-                    definedMappings.Add(name, new ValueDefinition(name, valueType, module));
-                    return true;
-                }
-                catch (ArgumentException)
-                {
-                    if (definedMappings[name].Type is FunctionValueType funcValueType &&
-                        funcValueType.ReturnValueType is UndefinedValueType)
-                    {
-                        definedMappings[name] = new ValueDefinition(name, valueType, module);
-                        return true;
-                    }
-                    else
-                    {
-                        return false;
-                    }
-                }
+                return false;
             }
         }
 
