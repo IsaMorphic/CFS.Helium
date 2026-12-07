@@ -2,12 +2,19 @@
 
 module Core;
 
+" Simple operations
+" ==================
+
 " Void types
 unit := -9223372036854775808;
 epsilon := filter unit;
 
 " Unary negation
 neg := (*) -1;
+
+" Unary increment/decrement
+inc := (+) 1;
+dec := (+) -1;
 
 " Standard min/max
 max a b := | a b (>) a b;
@@ -20,22 +27,25 @@ abs x := | (neg x) x (<) x 0;
 _chain a b := b;
 _swap a b := a;
 
+" Stack operations
+" =================
+
 " Swap
 swapel stk i j := _swap j set stk i _swap (get stk j) (set stk j get stk i);
 
 " Sum
-_sum stk i j acc := | (_sum stk (+ i 1) j (+) acc get stk i) acc (<=) i j;
+_sum stk i j acc := | (_sum stk (inc i) j (+) acc get stk i) acc (<=) i j;
 sum stk i j := _sum stk i j 0;
 
 " Reverse
-reverse stk i j := | (_chain (swapel stk i j) (reverse stk (+ i 1) (- j 1))) stk (<) i j;
+reverse stk i j := | (_chain (swapel stk i j) (reverse stk (inc i) (dec j))) stk (<) i j;
 
 " Concatenate
-concat a b i j := | (_chain (push a get b i) (concat a b (+ i 1) j)) a (<=) i j;
+concat a b i j := | (_chain (push a get b i) (concat a b (inc i) j)) a (<=) i j;
 
 " Quicksort
-_partonce stk piv i j := | (swapel stk j (+) i 1) i (>) piv get stk j;
-_part stk n piv i j := | (_part stk n piv (_partonce stk piv i j) (+) j 1) i (<) j n;
-part stk lo hi := swapel stk hi (+) 1 _part stk hi (get stk hi) (- lo 1) lo;
-_sort stk lo hi piv := _chain (sort stk lo (- piv 1)) (sort stk (+ piv 1) hi);
+_partonce stk piv i j := | (swapel stk j inc i) i (>) piv get stk j;
+_part stk n piv i j := | (_part stk n piv (_partonce stk piv i j) inc j) i (<) j n;
+part stk lo hi := swapel stk hi inc _part stk hi (get stk hi) (dec lo) lo;
+_sort stk lo hi piv := _chain (sort stk lo (dec piv)) (sort stk (inc piv) hi);
 sort stk lo hi := | (_sort stk lo hi part stk lo hi) stk (<) lo hi;
