@@ -19,7 +19,7 @@ dec := (+) -1;
 " Standard min/max
 max a b := | a b (>) a b;
 min a b := | a b (<) a b;
-clamp x a b := max a min x b;
+clamp a b := max a min b;
 
 " Standard absolute value
 abs x := | (neg x) x (<) x 0;
