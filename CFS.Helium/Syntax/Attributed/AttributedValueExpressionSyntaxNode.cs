@@ -31,11 +31,7 @@ namespace CFS.Helium.Syntax.Attributed
                     case 1:
                         if (valueType is FunctionValueType)
                         {
-                            return Context.GetFunctionValueType(((FunctionValueType)valueType).ReturnValueType, ((FunctionValueType)valueType).Multiplicity);
-                        }
-                        else if (valueType is SequenceValueType)
-                        {
-                            return Context.SequenceValueType;
+                            return Context.GetFunctionValueType(funcValueType.ReturnValueType, ((FunctionValueType)valueType).Multiplicity);
                         }
                         else
                         {
@@ -84,9 +80,7 @@ namespace CFS.Helium.Syntax.Attributed
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(valueType is SequenceValueType ?
-                        (ExpressionSyntax)SyntaxFactory.CollectionExpression()
-                        .AddElements(SyntaxFactory.ExpressionElement(invoc)) : invoc))),
+                        .WithExpressionBody(invoc))),
                         valueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc)
