@@ -194,11 +194,12 @@ namespace CFS.Helium.Syntax.Attributed
             }
 
             (ExpressionSyntax _expr, ValueType _valueType) =
-                    Expression?.Transform(expr, GetValueType(null)) ?? (expr, GetValueType(null));
+                    Expression?.Transform(expr, GetValueType(leftExprType)) ?? (expr, GetValueType(leftExprType));
             if (syntaxKind == SyntaxKind.None && leftExpr != null)
             {
-                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 
+                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
+
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, _expr,
                         SyntaxFactory.GenericName("SelectMany")
@@ -206,18 +207,27 @@ namespace CFS.Helium.Syntax.Attributed
                             SyntaxFactory.ParseTypeName("long"),
                             SyntaxFactory.ParseTypeName("long")
                         ));
+
+                invoc = invoc.AddArgumentListArguments(
+                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
+                    ));
+
+                ExpressionSyntax bodyExpr;
+                if (_valueType is SequenceValueType)
+                {
+                    bodyExpr = SyntaxFactory.CollectionExpression()
+                        .AddElements(SyntaxFactory.ExpressionElement(invoc));
+                }
+                else
+                {
+                    bodyExpr = invoc;
+                }
+
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(_valueType is SequenceValueType ?
-                        invoc.AddArgumentListArguments(
-                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                        )) :
-                        (ExpressionSyntax)SyntaxFactory.CollectionExpression()
-                        .AddElements(SyntaxFactory.ExpressionElement(
-                            invoc.AddArgumentListArguments(
-                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                        ))))))), Context.SequenceValueType);
+                        .WithExpressionBody(bodyExpr))),
+                        Context.SequenceValueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc)
             {

@@ -58,7 +58,7 @@ namespace CFS.Helium.Syntax.Attributed
                     );
 
                 ExpressionSyntax bodyExpr;
-                if ((leftExprType as FunctionValueType)?.ReturnValueType is SequenceValueType)
+                if (((leftExprType as FunctionValueType)?.ReturnValueType ?? leftExprType) is SequenceValueType)
                 {
                     bodyExpr = invoc;
                 }
@@ -71,7 +71,8 @@ namespace CFS.Helium.Syntax.Attributed
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(bodyExpr))), Context.SequenceValueType);
+                        .WithExpressionBody(bodyExpr))),
+                        Context.SequenceValueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
             {
