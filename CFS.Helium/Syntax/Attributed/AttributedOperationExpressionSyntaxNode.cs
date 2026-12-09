@@ -51,7 +51,7 @@ namespace CFS.Helium.Syntax.Attributed
             return Expression?.GetValueType(valueType) ?? valueType;
         }
 
-        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
+        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr, ValueType leftExprType)
         {
             int degree;
             bool conditionalFlag;
@@ -194,7 +194,7 @@ namespace CFS.Helium.Syntax.Attributed
             }
 
             (ExpressionSyntax _expr, ValueType _valueType) =
-                    Expression?.Transform(expr) ?? (expr, GetValueType(null));
+                    Expression?.Transform(expr, GetValueType(null)) ?? (expr, GetValueType(null));
             if (syntaxKind == SyntaxKind.None && leftExpr != null)
             {
                 InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ?? 

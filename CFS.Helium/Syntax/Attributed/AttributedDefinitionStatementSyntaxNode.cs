@@ -84,7 +84,7 @@ namespace CFS.Helium.Syntax.Attributed
                 }
 
                 TypeSyntax returnType = funcValueType.ReturnValueType.Transform();
-                (ExpressionSyntax returnExpr, ValueType _) = expr.CreateAttributed(context).Transform(null);
+                (ExpressionSyntax returnExpr, ValueType _) = expr.CreateAttributed(context).Transform(null, null);
                 MethodDeclarationSyntax method = SyntaxFactory
                     .MethodDeclaration(returnType, IdentifierList.Identifiers[0].Name)
                     .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("static"))
@@ -110,7 +110,7 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 return SyntaxFactory.FieldDeclaration(SyntaxFactory.VariableDeclaration(valueType.Transform())
                     .AddVariables(SyntaxFactory.VariableDeclarator(IdentifierList.Identifiers[0].Name)
-                        .WithInitializer(SyntaxFactory.EqualsValueClause(Expression.Transform(null).Item1))
+                        .WithInitializer(SyntaxFactory.EqualsValueClause(Expression.Transform(null, null).Item1))
                         ))
                     .AddModifiers(SyntaxFactory.ParseToken("public"), 
                         SyntaxFactory.ParseToken("static"), 

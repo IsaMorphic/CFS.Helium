@@ -1,3 +1,4 @@
+using System.ComponentModel.Design.Serialization;
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
@@ -28,31 +29,17 @@ namespace CFS.Helium.Syntax.Attributed
                     case 0:
                         throw new ParserException($"Invalid function value type around {valueToken}. This is a bug!!");
                     case 1:
-                        if ((funcValueType.ReturnValueType is IntegerValueType &&
-                            valueType is SequenceValueType) || (valueType is FunctionValueType &&
-                            (((FunctionValueType)valueType).ReturnValueType is IntegerValueType || 
-                            ((FunctionValueType)valueType).ReturnValueType is UndefinedValueType)))
+                        if (valueType is FunctionValueType)
                         {
-                            if (valueType is FunctionValueType _funcValueType)
-                            {
-                                return Context.GetFunctionValueType(funcValueType.ReturnValueType, _funcValueType.Multiplicity);
-                            }
-                            else
-                            {
-                                return valueType;
-                            }
+                            return Context.GetFunctionValueType(((FunctionValueType)valueType).ReturnValueType, ((FunctionValueType)valueType).Multiplicity);
                         }
-                        else if (valueType is IntegerValueType || valueType is UndefinedValueType)
+                        else if (valueType is SequenceValueType)
                         {
-                            return funcValueType.ReturnValueType;
-                        }
-                        else if (funcValueType.ReturnValueType is IntegerValueType)
-                        {
-                            throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer, sequence, or integer valued function.");
+                            return Context.SequenceValueType;
                         }
                         else
                         {
-                            throw new ParserException($"Invalid function invocation around {valueToken}: last argument must be an integer.");
+                            return funcValueType.ReturnValueType;
                         }
                     default:
                         if (valueType is IntegerValueType || valueType is UndefinedValueType)
@@ -71,13 +58,15 @@ namespace CFS.Helium.Syntax.Attributed
             }
         }
 
-        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
+        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr, ValueType leftExprType)
         {
             (ExpressionSyntax expr, ValueType valueType) = TransformCore();
-            if (valueType is SequenceValueType && leftExpr != null)
+            if (((valueType as FunctionValueType)?.ReturnValueType ?? valueType)
+                is SequenceValueType && leftExpr != null)
             {
                 InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
+
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, expr,
                         SyntaxFactory.GenericName("SelectMany")
@@ -85,18 +74,20 @@ namespace CFS.Helium.Syntax.Attributed
                             SyntaxFactory.ParseTypeName("long"),
                             SyntaxFactory.ParseTypeName("long")
                         ));
+
+                invoc = invoc.AddArgumentListArguments(
+                    invoc.Expression is ParenthesizedExpressionSyntax ?
+                    SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<long>(() => i)")) :
+                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
+                    );
+
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
                         .WithExpressionBody(valueType is SequenceValueType ?
                         (ExpressionSyntax)SyntaxFactory.CollectionExpression()
-                        .AddElements(SyntaxFactory.ExpressionElement(
-                            invoc.AddArgumentListArguments(
-                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                        )))) :
-                        invoc.AddArgumentListArguments(
-                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                        ))))), valueType);
+                        .AddElements(SyntaxFactory.ExpressionElement(invoc)) : invoc))),
+                        valueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc)
             {
@@ -104,7 +95,14 @@ namespace CFS.Helium.Syntax.Attributed
                 {
                     return (expr, valueType);
                 }
-                else if (invoc.Expression is ParenthesizedExpressionSyntax)
+                else if (invoc.Expression is MemberAccessExpressionSyntax access &&
+                    access.Name.Identifier.Text == "SelectMany")
+                {
+                    invoc = access.Expression as InvocationExpressionSyntax ??
+                    SyntaxFactory.InvocationExpression(access.Expression);
+                }
+
+                if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<long>(() => {expr})"))), valueType);
                 }

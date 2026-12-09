@@ -34,6 +34,23 @@
             }
         }
 
+        public static IEnumerable<long> ReadAll(long _ignore)
+        {
+            while (true)
+            {
+                Console.Write("> ");
+                string? line = Console.ReadLine();
+                if (long.TryParse(line, out long result))
+                {
+                    yield return result;
+                }
+                else
+                {
+                    break;
+                }
+            }
+        }
+
         public static long Print(long value)
         {
             Console.WriteLine(value);

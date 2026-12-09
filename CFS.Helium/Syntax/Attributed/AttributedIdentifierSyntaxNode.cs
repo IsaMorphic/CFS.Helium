@@ -14,6 +14,7 @@ namespace CFS.Helium.Syntax.Attributed
                 { "print", "Runtime.IO.Print" },
                 { "read", "Runtime.IO.Read" },
                 { "readn", "Runtime.IO.ReadN" },
+                { "readall", "Runtime.IO.ReadAll" },
                 { "create", "Runtime.Stack.Create" },
                 { "delete", "Runtime.Stack.Delete" },
                 { "pop", "Runtime.Stack.Pop" },
