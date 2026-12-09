@@ -25,33 +25,53 @@ namespace CFS.Helium.Syntax.Attributed
             return Expression?.GetValueType(valueType) ?? valueType;
         }
 
-        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr)
+        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr, ValueType leftExprType)
         {
-            (ExpressionSyntax expr, ValueType exprType) = Value.Transform(leftExpr);
-            (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr) ?? (expr, exprType);
-            if (rightExprType is SequenceValueType && exprType is FunctionValueType && leftExpr != null)
+            (ExpressionSyntax expr, ValueType exprType) = Value.Transform(leftExpr, leftExprType);
+            (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr, exprType) ?? (expr, exprType);
+            if (leftExpr != null &&
+                ((rightExprType is SequenceValueType && exprType is FunctionValueType) ||
+                ((exprType as FunctionValueType)?.ReturnValueType ?? exprType) is SequenceValueType))
             {
                 InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
+
+                if (invoc.Expression is MemberAccessExpressionSyntax access &&
+                    access.Name.Identifier.Text == "SelectMany")
+                {
+                    invoc = access.Expression as InvocationExpressionSyntax ??
+                    SyntaxFactory.InvocationExpression(access.Expression);
+                }
+
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, rightExpr,
                         SyntaxFactory.GenericName("SelectMany")
                         .AddTypeArgumentListArguments(
                             SyntaxFactory.ParseTypeName("long"),
                             SyntaxFactory.ParseTypeName("long")
-                        ));
+                            ));
+
+                invoc = invoc.AddArgumentListArguments(
+                    invoc.Expression is ParenthesizedExpressionSyntax ?
+                    SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<long>(() => i)")) :
+                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
+                    );
+
+                ExpressionSyntax bodyExpr;
+                if ((leftExprType as FunctionValueType)?.ReturnValueType is SequenceValueType)
+                {
+                    bodyExpr = invoc;
+                }
+                else
+                {
+                    bodyExpr = SyntaxFactory.CollectionExpression()
+                        .AddElements(SyntaxFactory.ExpressionElement(invoc));
+                }
+
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(exprType is SequenceValueType ?
-                        invoc.AddArgumentListArguments(
-                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                        )) :
-                        (ExpressionSyntax)SyntaxFactory.CollectionExpression()
-                        .AddElements(SyntaxFactory.ExpressionElement(
-                            invoc.AddArgumentListArguments(
-                            SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                        ))))))), Context.SequenceValueType);
+                        .WithExpressionBody(bodyExpr))), Context.SequenceValueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
             {
@@ -69,7 +89,7 @@ namespace CFS.Helium.Syntax.Attributed
                 invoc = (InvocationExpressionSyntax)expr;
                 (rightExpr, rightExprType) = Expression?.Transform(invoc
                     .ArgumentList.Arguments[invoc.ArgumentList.Arguments.Count - 1]
-                    .Expression) ?? (invoc, exprType);
+                    .Expression, exprType) ?? (invoc, exprType);
                 return leftExpr is InvocationExpressionSyntax leftInvoc
                     ? (leftInvoc.AddArgumentListArguments(SyntaxFactory.Argument(rightExpr)), rightExprType)
                     : (SyntaxFactory.InvocationExpression(leftExpr)
@@ -82,11 +102,11 @@ namespace CFS.Helium.Syntax.Attributed
                     ? pExpr.Expression : (expr is CastExpressionSyntax
                     ? SyntaxFactory.ParenthesizedExpression(expr) : expr
                     ));
-                return Expression?.Transform(invoc) ?? (invoc, exprType);
+                return Expression?.Transform(invoc, exprType) ?? (invoc, exprType);
             }
             else
             {
-                return Expression?.Transform(expr) ?? (expr, exprType);
+                return Expression?.Transform(expr, exprType) ?? (expr, exprType);
             }
         }
     }

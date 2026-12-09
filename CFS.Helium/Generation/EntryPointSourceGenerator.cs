@@ -57,14 +57,15 @@ namespace CFS.Helium.Generation
                         y => y is AttributedDefinitionStatementSyntaxNode def &&
                         def.IdentifierList.Identifiers[0].Name == "_")
                         .Cast<AttributedDefinitionStatementSyntaxNode>()
-                        .Select(y => SyntaxFactory.ExpressionStatement(y.GetValueType() is SequenceValueType
+                        .Select(y => SyntaxFactory.ExpressionStatement(
+                            y.Expression.Transform(null, null).Item2 is SequenceValueType
                             ? SyntaxFactory.InvocationExpression(
                                 SyntaxFactory.MemberAccessExpression(
                                     SyntaxKind.SimpleMemberAccessExpression, 
-                                    y.Expression.Transform(null).Item1, 
+                                    y.Expression.Transform(null, null).Item1, 
                                     SyntaxFactory.IdentifierName("ToArray")
                                     )) 
-                            : y.Expression.Transform(null).Item1))
+                            : y.Expression.Transform(null, null).Item1))
                         .ToArray()))
                     .AddBodyStatements(SyntaxFactory.ParseStatement("return 0;")));
 
