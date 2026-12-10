@@ -1,23 +1,18 @@
 ﻿" simple program demonstrating G♭
 import Core;
+import Sequence;
 
 module MyProgram;
 
-" function definition
-_fib stk n := | (get stk dec n) (push stk fib stk n) (<=) n count stk;
-fib stk n := | (+ (_fib stk (-) n 2) (_fib stk (-) n 1)) (clamp 0 1 n) (>) n 2;
-
-" allocate memo & result stack
-stk := create unit;
+" allocate result stack
 result := create unit;
 
 " collect input values
-_ := print push result fib stk filter (<=) 0 dec readall unit;
+_ := print push result fib filter (<=) 0 dec readall unit;
 
 " sort and print output
 _ := sort result 0 dec count result;
 _ := print iterate result;
 
-" cleanup stack references
-_ := delete stk;
+" cleanup stack reference
 _ := delete result;
