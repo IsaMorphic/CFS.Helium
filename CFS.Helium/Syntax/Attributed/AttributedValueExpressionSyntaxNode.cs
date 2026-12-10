@@ -1,4 +1,4 @@
-using System.ComponentModel.Design.Serialization;
+
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
@@ -31,11 +31,19 @@ namespace CFS.Helium.Syntax.Attributed
                     case 1:
                         if (valueType is FunctionValueType)
                         {
-                            return Context.GetFunctionValueType(funcValueType.ReturnValueType, ((FunctionValueType)valueType).Multiplicity);
+                            return Context.GetFunctionValueType(((FunctionValueType)valueType).ReturnValueType, ((FunctionValueType)valueType).Multiplicity);
+                        }
+                        else if (valueType is SequenceValueType && funcValueType.ReturnValueType is IntegerValueType)
+                        {
+                            return Context.SequenceValueType;
+                        }
+                        else if (valueType is IntegerValueType || valueType is UndefinedValueType)
+                        {
+                            return funcValueType.ReturnValueType;
                         }
                         else
                         {
-                            return funcValueType.ReturnValueType;
+                            throw new ParserException($"Last argument to sequence valued function must be an integer: {valueToken}");
                         }
                     default:
                         if (valueType is IntegerValueType || valueType is UndefinedValueType)
@@ -77,10 +85,21 @@ namespace CFS.Helium.Syntax.Attributed
                     SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
                     );
 
+                ExpressionSyntax bodyExpr;
+                if (valueType is SequenceValueType)
+                {
+                    bodyExpr = SyntaxFactory.CollectionExpression()
+                        .AddElements(SyntaxFactory.ExpressionElement(invoc));
+                }
+                else
+                {
+                    bodyExpr = invoc;
+                }
+
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(invoc))),
+                        .WithExpressionBody(bodyExpr))),
                         valueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc)

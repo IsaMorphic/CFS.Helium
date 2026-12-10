@@ -58,7 +58,7 @@ namespace CFS.Helium.Syntax.Attributed
                     );
 
                 ExpressionSyntax bodyExpr;
-                if (((leftExprType as FunctionValueType)?.ReturnValueType ?? leftExprType) is SequenceValueType)
+                if ((leftExprType as FunctionValueType)?.ReturnValueType is SequenceValueType)
                 {
                     bodyExpr = invoc;
                 }
