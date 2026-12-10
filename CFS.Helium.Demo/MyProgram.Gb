@@ -8,11 +8,11 @@ module MyProgram;
 result := create unit;
 
 " collect input values
-_ := print push result fib filter (<=) 0 dec readall unit;
+_ := print push result fib (filter <= 0 dec (readall unit));
 
 " sort and print output
 _ := sort result 0 dec count result;
-_ := print iterate result;
+_ := print (iterate result);
 
 " cleanup stack reference
 _ := delete result;

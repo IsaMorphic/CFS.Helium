@@ -29,9 +29,11 @@ namespace CFS.Helium.Syntax.Attributed
                     case 0:
                         throw new ParserException($"Invalid function value type around {valueToken}. This is a bug!!");
                     case 1:
-                        if (valueType is FunctionValueType)
+                        if (valueType is FunctionValueType _funcValueType &&
+                            (_funcValueType.ReturnValueType is IntegerValueType ||
+                            _funcValueType.ReturnValueType is UndefinedValueType))
                         {
-                            return Context.GetFunctionValueType(((FunctionValueType)valueType).ReturnValueType, ((FunctionValueType)valueType).Multiplicity);
+                            return Context.GetFunctionValueType(_funcValueType.ReturnValueType, _funcValueType.Multiplicity);
                         }
                         else if (valueType is SequenceValueType && funcValueType.ReturnValueType is IntegerValueType)
                         {
@@ -70,6 +72,13 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
+
+                if (invoc.Expression is MemberAccessExpressionSyntax access &&
+                    access.Name.Identifier.Text == "SelectMany")
+                {
+                    invoc = access.Expression as InvocationExpressionSyntax ??
+                    SyntaxFactory.InvocationExpression(access.Expression);
+                }
 
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, expr,

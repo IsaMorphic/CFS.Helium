@@ -195,10 +195,17 @@ namespace CFS.Helium.Syntax.Attributed
 
             (ExpressionSyntax _expr, ValueType _valueType) =
                     Expression?.Transform(expr, GetValueType(leftExprType)) ?? (expr, GetValueType(leftExprType));
-            if (syntaxKind == SyntaxKind.None && leftExpr != null)
+            if ((syntaxKind == SyntaxKind.None || _valueType is SequenceValueType) && leftExpr != null)
             {
                 InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(leftExpr);
+
+                if (invoc.Expression is MemberAccessExpressionSyntax access &&
+                    access.Name.Identifier.Text == "SelectMany")
+                {
+                    invoc = access.Expression as InvocationExpressionSyntax ??
+                    SyntaxFactory.InvocationExpression(access.Expression);
+                }
 
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, _expr,
@@ -209,11 +216,14 @@ namespace CFS.Helium.Syntax.Attributed
                         ));
 
                 invoc = invoc.AddArgumentListArguments(
-                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i")
-                    ));
+                    invoc.Expression is ParenthesizedExpressionSyntax ?
+                    SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<long>(() => i)")) :
+                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
+                    );
 
                 ExpressionSyntax bodyExpr;
-                if (_valueType is SequenceValueType)
+                if (invoc.Expression is ParenthesizedExpressionSyntax || 
+                    (leftExprType as FunctionValueType)?.ReturnValueType is IntegerValueType)
                 {
                     bodyExpr = SyntaxFactory.CollectionExpression()
                         .AddElements(SyntaxFactory.ExpressionElement(invoc));
