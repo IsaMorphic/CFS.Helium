@@ -19,10 +19,12 @@ namespace CFS.Helium.Syntax
                     return IdentifierSyntaxNode.Parse(parser);
                 case TokenKind.Literal:
                     return LiteralConstantSyntaxNode.Parse(parser);
+                case TokenKind.Operator:
+                    return OperationExpressionSyntaxNode.Parse(parser);
                 case TokenKind.LeftParenthesis:
                     return WrappedExpressionSyntaxNode.Parse(parser);
                 default:
-                    throw new ParserException($"Expected identifier or literal constant, but got \"{token}\" instead.");
+                    throw new ParserException($"Expected operator, identifier or literal constant, but got \"{token}\" instead.");
             }
         }
     }

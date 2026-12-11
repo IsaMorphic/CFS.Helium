@@ -5,6 +5,6 @@ module Sequence;
 " Fibonacci Sequence
 " =====================
 
-_fib_stk := create unit;
+_fib_stk := create ();
 _fib n := | (get _fib_stk dec n) (push _fib_stk fib n) (<=) n count _fib_stk;
-fib n := | (+ (_fib (-) n 2) (_fib (-) n 1)) (clamp 0 1 n) (>) n 2;
+fib n := | (+ (_fib (-) n 2) (_fib (-) n 1)) (| () (min n 1) < n 0) (>) n 2;

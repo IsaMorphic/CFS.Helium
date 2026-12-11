@@ -27,14 +27,17 @@ namespace CFS.Helium.Syntax
         {
             Token token = parser.Lexer.GetCurrentToken();
             ExpressionSyntaxNode expr = ExpressionSyntaxNode.Parse(parser);
-            if (expr != null)
+
+            if (expr == null && parser.Lexer.GetCurrentToken().Kind == TokenKind.RightParenthesis)
             {
-                return new WrappedExpressionSyntaxNode(expr, token);
+                expr = new LiteralConstantSyntaxNode(long.MinValue, token);
             }
-            else
+            else if(expr == null)
             {
                 throw new ParserException($"Unexpected end of input: \"{parser.Lexer.GetCurrentToken()}\"");
             }
+
+            return new WrappedExpressionSyntaxNode(expr, token);
         }
     }
 }

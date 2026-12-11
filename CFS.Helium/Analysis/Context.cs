@@ -1,5 +1,4 @@
 using CFS.Helium.Syntax.Attributed;
-using System;
 using System.Collections.Generic;
 
 namespace CFS.Helium.Analysis
@@ -63,9 +62,6 @@ namespace CFS.Helium.Analysis
                 TryDefineMapping("ins", GetFunctionValueType(IntegerValueType, 3), null);
                 TryDefineMapping("set", GetFunctionValueType(IntegerValueType, 3), null);
                 TryDefineMapping("iterate", GetFunctionValueType(SequenceValueType, 1), null);
-
-                // Sequence
-                TryDefineMapping("filter", GetFunctionValueType(SequenceValueType, 1), null);
             }
             else
             {
