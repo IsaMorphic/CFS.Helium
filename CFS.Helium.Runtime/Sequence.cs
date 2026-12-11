@@ -23,10 +23,5 @@
                     break;
             }
         }
-
-        public static IEnumerable<long> Filter(long a)
-        {
-            return a == long.MinValue ? Enumerable.Empty<long>() : [ a ];
-        }
     }
 }

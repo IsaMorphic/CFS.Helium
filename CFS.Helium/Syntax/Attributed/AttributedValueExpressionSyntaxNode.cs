@@ -72,8 +72,20 @@ namespace CFS.Helium.Syntax.Attributed
             if (((valueType as FunctionValueType)?.ReturnValueType ?? valueType)
                 is SequenceValueType && leftExpr != null)
             {
-                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
-                    SyntaxFactory.InvocationExpression(leftExpr);
+                if ((leftExprType as FunctionValueType)?.Multiplicity == 1 &&
+                    leftExpr is InvocationExpressionSyntax invoc &&
+                    invoc.ArgumentList.Arguments.Count > 0)
+                {
+                    ExpressionSyntax lastArgExpr = ((InvocationExpressionSyntax)leftExpr)
+                        .ArgumentList.Arguments.Last()?.Expression;
+                    invoc = lastArgExpr as InvocationExpressionSyntax ??
+                        SyntaxFactory.InvocationExpression(lastArgExpr);
+                }
+                else
+                {
+                    invoc = leftExpr as InvocationExpressionSyntax ??
+                        SyntaxFactory.InvocationExpression(leftExpr);
+                }
 
                 if (invoc.Expression is MemberAccessExpressionSyntax access &&
                     access.Name.Identifier.Text == "SelectMany")
@@ -97,7 +109,9 @@ namespace CFS.Helium.Syntax.Attributed
                     );
 
                 ExpressionSyntax bodyExpr;
-                if (valueType is SequenceValueType)
+                if (valueType is IntegerValueType ||
+                    invoc.Expression is ParenthesizedExpressionSyntax ||
+                    (leftExprType as FunctionValueType)?.ReturnValueType is IntegerValueType)
                 {
                     bodyExpr = SyntaxFactory.CollectionExpression()
                         .AddElements(SyntaxFactory.ExpressionElement(invoc));
@@ -119,14 +133,7 @@ namespace CFS.Helium.Syntax.Attributed
                 {
                     return (expr, valueType);
                 }
-                else if (invoc.Expression is MemberAccessExpressionSyntax access &&
-                    access.Name.Identifier.Text == "SelectMany")
-                {
-                    invoc = access.Expression as InvocationExpressionSyntax ??
-                    SyntaxFactory.InvocationExpression(access.Expression);
-                }
-
-                if (invoc.Expression is ParenthesizedExpressionSyntax)
+                else if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
                     return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<long>(() => {expr})"))), valueType);
                 }

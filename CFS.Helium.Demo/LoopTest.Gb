@@ -5,8 +5,8 @@ import Core;
 module LoopTest;
 
 _PrintSum S x := | 
-    (_PrintSum (print (+) S x) (read unit)) 
-    unit (^ x unit);
+    (_PrintSum (print (+) S x) (read ())) 
+    () (^ x ());
 PrintSum := _PrintSum 0 read;
 
-_ := PrintSum unit;
+_ := PrintSum ();

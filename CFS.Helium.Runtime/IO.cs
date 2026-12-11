@@ -53,7 +53,15 @@
 
         public static long Print(long value)
         {
-            Console.WriteLine(value);
+            if (value == long.MinValue)
+            {
+                Console.WriteLine("()");
+            }
+            else
+            {
+                Console.WriteLine(value);
+            }
+
             return value;
         }
     }

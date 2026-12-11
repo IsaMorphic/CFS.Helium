@@ -5,10 +5,6 @@ module Core;
 " Simple operations
 " ==================
 
-" Void types
-unit := -9223372036854775808;
-epsilon := filter unit;
-
 " Unary negation
 neg := (*) -1;
 
@@ -23,6 +19,9 @@ clamp a b := max a min b;
 
 " Standard absolute value
 abs x := | (neg x) x (<) x 0;
+
+" Range predicate
+inrange a b x := | x () ^ () (min (>= x a) (<= x b));
 
 " Utilities
 _chain a b := b;
@@ -50,3 +49,8 @@ _part stk hi piv i j := | (_part stk hi piv (_partonce stk piv i j) inc j) i (<)
 part stk lo hi := swapel stk hi inc _part stk hi (get stk hi) (dec lo) lo;
 _sort stk lo hi piv := _chain (sort stk lo (dec piv)) (sort stk (inc piv) hi);
 sort stk lo hi := | (_sort stk lo hi part stk lo hi) stk (<) lo hi;
+
+" Filter
+_filteronce stk i k := | k (_swap (inc k) rm stk (- i k)) ^ () get stk (- i k);
+_filter stk i j k := | (_filter stk (inc i) j _filteronce stk i k) stk <= i j;
+filter stk i j := _filter stk i j 0;

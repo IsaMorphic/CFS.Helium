@@ -18,6 +18,7 @@ namespace CFS.Helium.Syntax
                 case TokenKind.Identifier:
                 case TokenKind.Literal:
                 case TokenKind.LeftParenthesis:
+                case TokenKind.Operator:
                     CompoundExpressionSyntaxNode expr = CompoundExpressionSyntaxNode.Parse(parser);
                     if (expr?.Expression == null)
                     {
@@ -27,8 +28,6 @@ namespace CFS.Helium.Syntax
                     {
                         return expr;
                     }
-                case TokenKind.Operator:
-                    return OperationExpressionSyntaxNode.Parse(parser);
                 case TokenKind.RightParenthesis:
                 case TokenKind.Semicolon:
                     return null;

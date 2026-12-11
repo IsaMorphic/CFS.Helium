@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using CFS.Helium.Analysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -33,8 +34,20 @@ namespace CFS.Helium.Syntax.Attributed
                 ((rightExprType is SequenceValueType && exprType is FunctionValueType) ||
                 ((exprType as FunctionValueType)?.ReturnValueType ?? exprType) is SequenceValueType))
             {
-                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
-                    SyntaxFactory.InvocationExpression(leftExpr);
+                if((leftExprType as FunctionValueType)?.Multiplicity == 1 &&
+                    leftExpr is InvocationExpressionSyntax invoc && 
+                    invoc.ArgumentList.Arguments.Count > 0)
+                { 
+                    ExpressionSyntax lastArgExpr = ((InvocationExpressionSyntax)leftExpr)
+                        .ArgumentList.Arguments.Last()?.Expression;
+                    invoc = lastArgExpr as InvocationExpressionSyntax ??
+                        SyntaxFactory.InvocationExpression(lastArgExpr);
+                }
+                else
+                {
+                    invoc = leftExpr as InvocationExpressionSyntax ??
+                        SyntaxFactory.InvocationExpression(leftExpr);
+                }
 
                 if (invoc.Expression is MemberAccessExpressionSyntax access &&
                     access.Name.Identifier.Text == "SelectMany")
@@ -58,21 +71,23 @@ namespace CFS.Helium.Syntax.Attributed
                     );
 
                 ExpressionSyntax bodyExpr;
-                if ((leftExprType as FunctionValueType)?.ReturnValueType is SequenceValueType)
-                {
-                    bodyExpr = invoc;
-                }
-                else
+                if (rightExprType is IntegerValueType ||
+                    invoc.Expression is ParenthesizedExpressionSyntax ||
+                    (exprType as FunctionValueType)?.ReturnValueType is IntegerValueType)
                 {
                     bodyExpr = SyntaxFactory.CollectionExpression()
                         .AddElements(SyntaxFactory.ExpressionElement(invoc));
+                }
+                else
+                {
+                    bodyExpr = invoc;
                 }
 
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
                         .WithExpressionBody(bodyExpr))),
-                        Context.SequenceValueType);
+                        rightExprType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc && exprType is FunctionValueType)
             {

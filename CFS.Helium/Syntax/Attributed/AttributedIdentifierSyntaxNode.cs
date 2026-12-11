@@ -27,7 +27,6 @@ namespace CFS.Helium.Syntax.Attributed
                 { "clear", "Runtime.Stack.Clear" },
                 { "count", "Runtime.Stack.Count" },
                 { "iterate", "Runtime.Stack.Iterate" },
-                { "filter", "Runtime.Sequence.Filter" }
             };
 
         public string Name => Inner.Name;

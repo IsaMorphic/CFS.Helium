@@ -39,17 +39,6 @@ namespace CFS.Helium.Syntax
             {
                 return new CompoundExpressionSyntaxNode(Value, new CompoundExpressionSyntaxNode(vExpr, rightExpr));
             }
-            else if (Expression is OperationExpressionSyntaxNode opExpr)
-            {
-                if (opExpr.Expression is CompoundExpressionSyntaxNode _cExpr)
-                {
-                    return new CompoundExpressionSyntaxNode(Value, new OperationExpressionSyntaxNode(opExpr.OperationToken, opExpr.OperationKind, _cExpr.AppendRight(rightExpr)));
-                }
-                else if (opExpr.Expression is ValueExpressionSyntaxNode _vExpr)
-                {
-                    return new CompoundExpressionSyntaxNode(Value, new OperationExpressionSyntaxNode(opExpr.OperationToken, opExpr.OperationKind, new CompoundExpressionSyntaxNode(_vExpr, rightExpr)));
-                }
-            }
             else if (Expression is null)
             {
                 return new CompoundExpressionSyntaxNode(Value, rightExpr);

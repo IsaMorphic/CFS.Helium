@@ -4,20 +4,17 @@ using CFS.Helium.Syntax.Attributed;
 
 namespace CFS.Helium.Syntax
 {
-    public class OperationExpressionSyntaxNode : ExpressionSyntaxNode,
+    public class OperationExpressionSyntaxNode : ValueExpressionSyntaxNode,
         IAttributed<AttributedOperationExpressionSyntaxNode>
     {
         public Token OperationToken { get; }
 
         public OperationKind OperationKind { get; }
 
-        public ExpressionSyntaxNode Expression { get; }
-
-        internal OperationExpressionSyntaxNode(Token token, OperationKind kind, ExpressionSyntaxNode expression)
+        internal OperationExpressionSyntaxNode(Token token, OperationKind kind)
         {
             OperationToken = token;
             OperationKind = kind;
-            Expression = expression;
         }
 
         protected override AttributedExpressionSyntaxNode CreateAttributedCore(Context context) =>
@@ -73,8 +70,8 @@ namespace CFS.Helium.Syntax
                     default:
                         throw new ParserException($"Expected operator and got \"{token}\" instead.");
                 }
-                ExpressionSyntaxNode expr = ExpressionSyntaxNode.Parse(parser);
-                return new OperationExpressionSyntaxNode(token, kind, expr);
+                
+                return new OperationExpressionSyntaxNode(token, kind);
             }
             else
             {

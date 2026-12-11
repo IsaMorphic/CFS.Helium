@@ -5,23 +5,20 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CFS.Helium.Syntax.Attributed
 {
-    public class AttributedOperationExpressionSyntaxNode : AttributedExpressionSyntaxNode
+    public class AttributedOperationExpressionSyntaxNode : AttributedValueExpressionSyntaxNode
     {
         public Token OperationToken => Inner.OperationToken;
 
         public OperationKind OperationKind => Inner.OperationKind;
-
-        public AttributedExpressionSyntaxNode Expression { get; }
 
         public new OperationExpressionSyntaxNode Inner =>
             (OperationExpressionSyntaxNode)base.Inner;
 
         internal AttributedOperationExpressionSyntaxNode(Context context, OperationExpressionSyntaxNode inner) : base(context, inner)
         {
-            Expression = Inner.Expression?.CreateAttributed(context);
         }
 
-        private ValueType GetValueTypeCore()
+        protected override (ValueType, Token) GetValueTypeCore()
         {
             switch (OperationKind)
             {
@@ -35,23 +32,17 @@ namespace CFS.Helium.Syntax.Attributed
                 case OperationKind.GreaterThanEqual:
                 case OperationKind.Equal:
                 case OperationKind.NotEqual:
-                    return Context.GetFunctionValueType(Context.IntegerValueType, 2);
+                    return (Context.GetFunctionValueType(Context.IntegerValueType, 2), OperationToken);
                 case OperationKind.Range:
-                    return Context.GetFunctionValueType(Context.SequenceValueType, 2);
+                    return (Context.GetFunctionValueType(Context.SequenceValueType, 2), OperationToken);
                 case OperationKind.Select:
-                    return Context.GetFunctionValueType(Context.IntegerValueType, 3);
+                    return (Context.GetFunctionValueType(Context.IntegerValueType, 3), OperationToken);
                 default:
                     throw new ParserException($"Unrecognized operation: {OperationToken}");
             }
         }
 
-        public override ValueType GetValueType(ValueType leftExprType)
-        {
-            ValueType valueType = GetValueTypeCore();
-            return Expression?.GetValueType(valueType) ?? valueType;
-        }
-
-        public override (ExpressionSyntax, ValueType) Transform(ExpressionSyntax leftExpr, ValueType leftExprType)
+        protected override (ExpressionSyntax, ValueType) TransformCore()
         {
             int degree;
             bool conditionalFlag;
@@ -126,6 +117,7 @@ namespace CFS.Helium.Syntax.Attributed
             }
 
             ExpressionSyntax expr;
+            (ValueType valueType, Token _) = GetValueTypeCore();
             switch (degree)
             {
                 case 2:
@@ -136,7 +128,7 @@ namespace CFS.Helium.Syntax.Attributed
                     else if (conditionalFlag)
                     {
                         expr = SyntaxFactory.CastExpression(
-                            GetValueTypeCore().Transform(),
+                            valueType.Transform(),
                             SyntaxFactory.ParenthesizedExpression(
                             SyntaxFactory.ParenthesizedLambdaExpression(
                             SyntaxFactory.ParameterList().AddParameters(
@@ -154,7 +146,7 @@ namespace CFS.Helium.Syntax.Attributed
                     else
                     {
                         expr = SyntaxFactory.CastExpression(
-                            GetValueTypeCore().Transform(),
+                            valueType.Transform(),
                             SyntaxFactory.ParenthesizedExpression(
                             SyntaxFactory.ParenthesizedLambdaExpression(
                             SyntaxFactory.ParameterList().AddParameters(
@@ -169,7 +161,7 @@ namespace CFS.Helium.Syntax.Attributed
                     break;
                 case 3:
                     expr = SyntaxFactory.CastExpression(
-                        GetValueTypeCore().Transform(),
+                        valueType.Transform(),
                         SyntaxFactory.ParenthesizedExpression(
                         SyntaxFactory.ParenthesizedLambdaExpression(
                         SyntaxFactory.ParameterList().AddParameters(
@@ -193,67 +185,7 @@ namespace CFS.Helium.Syntax.Attributed
                     throw new System.ArgumentException($"Unrecognized OperationKind near {OperationToken}");
             }
 
-            (ExpressionSyntax _expr, ValueType _valueType) =
-                    Expression?.Transform(expr, GetValueType(leftExprType)) ?? (expr, GetValueType(leftExprType));
-            if ((syntaxKind == SyntaxKind.None || _valueType is SequenceValueType) && leftExpr != null)
-            {
-                InvocationExpressionSyntax invoc = leftExpr as InvocationExpressionSyntax ??
-                    SyntaxFactory.InvocationExpression(leftExpr);
-
-                if (invoc.Expression is MemberAccessExpressionSyntax access &&
-                    access.Name.Identifier.Text == "SelectMany")
-                {
-                    invoc = access.Expression as InvocationExpressionSyntax ??
-                    SyntaxFactory.InvocationExpression(access.Expression);
-                }
-
-                MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
-                        SyntaxKind.SimpleMemberAccessExpression, _expr,
-                        SyntaxFactory.GenericName("SelectMany")
-                        .AddTypeArgumentListArguments(
-                            SyntaxFactory.ParseTypeName("long"),
-                            SyntaxFactory.ParseTypeName("long")
-                        ));
-
-                invoc = invoc.AddArgumentListArguments(
-                    invoc.Expression is ParenthesizedExpressionSyntax ?
-                    SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<long>(() => i)")) :
-                    SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
-                    );
-
-                ExpressionSyntax bodyExpr;
-                if (invoc.Expression is ParenthesizedExpressionSyntax || 
-                    (leftExprType as FunctionValueType)?.ReturnValueType is IntegerValueType)
-                {
-                    bodyExpr = SyntaxFactory.CollectionExpression()
-                        .AddElements(SyntaxFactory.ExpressionElement(invoc));
-                }
-                else
-                {
-                    bodyExpr = invoc;
-                }
-
-                return (SyntaxFactory.InvocationExpression(selectManyExpr)
-                    .AddArgumentListArguments(SyntaxFactory.Argument(
-                        SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(bodyExpr))),
-                        Context.SequenceValueType);
-            }
-            else if (leftExpr is InvocationExpressionSyntax invoc)
-            {
-                if (invoc.Expression is ParenthesizedExpressionSyntax)
-                {
-                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<long>(() => {_expr})"))), _valueType);
-                }
-                else
-                {
-                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(_expr)), _valueType);
-                }
-            }
-            else
-            {
-                return (_expr, _valueType);
-            }
+            return (expr, valueType);
         }
     }
 }
