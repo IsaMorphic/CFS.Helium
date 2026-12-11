@@ -30,6 +30,8 @@ namespace CFS.Helium.Syntax.Attributed
                         throw new ParserException($"Invalid function value type around {valueToken}. This is a bug!!");
                     case 1:
                         if (valueType is FunctionValueType _funcValueType &&
+                            (funcValueType.ReturnValueType is IntegerValueType ||
+                            funcValueType.ReturnValueType is UndefinedValueType) &&
                             (_funcValueType.ReturnValueType is IntegerValueType ||
                             _funcValueType.ReturnValueType is UndefinedValueType))
                         {
