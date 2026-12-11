@@ -88,7 +88,7 @@ namespace CFS.Helium.Syntax.Attributed
                 }
 
                 if (invoc.Expression is MemberAccessExpressionSyntax access &&
-                    access.Name.Identifier.Text == "SelectMany")
+                    access.Name.Identifier.Text == "Select")
                 {
                     invoc = access.Expression as InvocationExpressionSyntax ??
                     SyntaxFactory.InvocationExpression(access.Expression);
@@ -96,11 +96,7 @@ namespace CFS.Helium.Syntax.Attributed
 
                 MemberAccessExpressionSyntax selectManyExpr = SyntaxFactory.MemberAccessExpression(
                         SyntaxKind.SimpleMemberAccessExpression, expr,
-                        SyntaxFactory.GenericName("SelectMany")
-                        .AddTypeArgumentListArguments(
-                            SyntaxFactory.ParseTypeName("long"),
-                            SyntaxFactory.ParseTypeName("long")
-                        ));
+                        SyntaxFactory.IdentifierName("Select"));
 
                 invoc = invoc.AddArgumentListArguments(
                     invoc.Expression is ParenthesizedExpressionSyntax ?
@@ -108,23 +104,10 @@ namespace CFS.Helium.Syntax.Attributed
                     SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
                     );
 
-                ExpressionSyntax bodyExpr;
-                if (valueType is IntegerValueType ||
-                    invoc.Expression is ParenthesizedExpressionSyntax ||
-                    (leftExprType as FunctionValueType)?.ReturnValueType is IntegerValueType)
-                {
-                    bodyExpr = SyntaxFactory.CollectionExpression()
-                        .AddElements(SyntaxFactory.ExpressionElement(invoc));
-                }
-                else
-                {
-                    bodyExpr = invoc;
-                }
-
                 return (SyntaxFactory.InvocationExpression(selectManyExpr)
                     .AddArgumentListArguments(SyntaxFactory.Argument(
                         SyntaxFactory.SimpleLambdaExpression(SyntaxFactory.Parameter(SyntaxFactory.Identifier("i")))
-                        .WithExpressionBody(bodyExpr))),
+                        .WithExpressionBody(invoc))),
                         valueType);
             }
             else if (leftExpr is InvocationExpressionSyntax invoc)
