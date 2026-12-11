@@ -32,7 +32,7 @@ namespace CFS.Helium.Syntax
             {
                 expr = new LiteralConstantSyntaxNode(long.MinValue, token);
             }
-            else if(expr == null)
+            else if (expr == null)
             {
                 throw new ParserException($"Unexpected end of input: \"{parser.Lexer.GetCurrentToken()}\"");
             }
