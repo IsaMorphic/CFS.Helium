@@ -84,6 +84,8 @@ public static class Stack
 
     private static readonly Dictionary<long, Instance> _instances;
 
+    private static long _instanceCount;
+
     static Stack()
     {
         _instances = new();
@@ -91,9 +93,8 @@ public static class Stack
 
     public static long Create(long _ignore)
     {
-        long instanceId = _instances.Count;
-        _instances.Add(instanceId, new());
-        return instanceId;
+        _instances.Add(_instanceCount, new());
+        return _instanceCount++;
     }
 
     public static long Delete(long instanceId)
