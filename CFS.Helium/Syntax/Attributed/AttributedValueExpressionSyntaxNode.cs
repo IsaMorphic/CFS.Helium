@@ -111,9 +111,13 @@ namespace CFS.Helium.Syntax.Attributed
             }
             else if (leftExpr is InvocationExpressionSyntax invoc)
             {
-                if (valueType is FunctionValueType)
+                if (valueType is FunctionValueType && expr is CastExpressionSyntax)
                 {
                     return (expr, valueType);
+                }
+                else if (valueType is FunctionValueType)
+                {
+                    return (SyntaxFactory.InvocationExpression(expr), valueType);
                 }
                 else if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
