@@ -30,7 +30,7 @@ namespace CFS.Helium.Syntax
 
             if (expr == null && parser.Lexer.GetCurrentToken().Kind == TokenKind.RightParenthesis)
             {
-                expr = new LiteralConstantSyntaxNode(long.MinValue, token);
+                expr = new LiteralConstantSyntaxNode(null, token);
             }
             else if (expr == null)
             {

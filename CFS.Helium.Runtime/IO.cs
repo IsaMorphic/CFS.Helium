@@ -1,29 +1,31 @@
-﻿namespace CFS.Helium.Runtime
+﻿using System.Numerics;
+
+namespace CFS.Helium.Runtime
 {
     public static class IO
     {
-        public static long Read(long _ignore)
+        public static BigInteger? Read(BigInteger? _ignore)
         {
             Console.Write("> ");
             string? line = Console.ReadLine();
-            if (long.TryParse(line, out long result))
+            if (BigInteger.TryParse(line, out BigInteger result))
             {
                 return result;
             }
             else
             {
-                return long.MinValue;
+                return null;
             }
         }
 
-        public static IEnumerable<long> ReadN(long N)
+        public static IEnumerable<BigInteger?> ReadN(BigInteger? N)
         {
-            ArgumentOutOfRangeException.ThrowIfNegative(N, nameof(N));
-            for (long i = 0; i < N; i++)
+            ArgumentOutOfRangeException.ThrowIfNegative(N ?? -1, nameof(N));
+            for (BigInteger i = 0; i < N; i++)
             {
                 Console.Write("> ");
                 string? line = Console.ReadLine();
-                if (long.TryParse(line, out long result))
+                if (BigInteger.TryParse(line, out BigInteger result))
                 {
                     yield return result;
                 }
@@ -34,13 +36,13 @@
             }
         }
 
-        public static IEnumerable<long> ReadAll(long _ignore)
+        public static IEnumerable<BigInteger?> ReadAll(BigInteger? _ignore)
         {
             while (true)
             {
                 Console.Write("> ");
                 string? line = Console.ReadLine();
-                if (long.TryParse(line, out long result))
+                if (BigInteger.TryParse(line, out BigInteger result))
                 {
                     yield return result;
                 }
@@ -51,9 +53,9 @@
             }
         }
 
-        public static long Print(long value)
+        public static BigInteger? Print(BigInteger? value)
         {
-            if (value == long.MinValue)
+            if (value is null)
             {
                 Console.WriteLine("()");
             }

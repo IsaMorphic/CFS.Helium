@@ -1,17 +1,18 @@
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
+using System.Numerics;
 
 namespace CFS.Helium.Syntax
 {
     public class LiteralConstantSyntaxNode : ValueExpressionSyntaxNode,
         IAttributed<AttributedLiteralConstantSyntaxNode>
     {
-        public long Value { get; }
+        public BigInteger? Value { get; }
 
         public Token ValueToken { get; }
 
-        internal LiteralConstantSyntaxNode(long value, Token token)
+        internal LiteralConstantSyntaxNode(BigInteger? value, Token token)
         {
             Value = value;
             ValueToken = token;
@@ -29,7 +30,7 @@ namespace CFS.Helium.Syntax
             switch (token?.Kind)
             {
                 case TokenKind.Literal:
-                    if (long.TryParse(token.Value, out long N))
+                    if (BigInteger.TryParse(token.Value, out BigInteger N))
                     {
                         return new LiteralConstantSyntaxNode(N, token);
                     }

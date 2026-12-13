@@ -71,7 +71,10 @@ namespace CFS.Helium.Generation
 
                 SourceText sourceText = SyntaxFactory.FileScopedNamespaceDeclaration(
                     ((NamespaceDeclarationSyntax)src.Parent).Name)
-                    .AddUsings(SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("CFS.Helium.Generated")))
+                    .AddUsings(
+                        SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("CFS.Helium.Generated")),
+                        SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("System.Numerics"))
+                        )
                     .AddMembers(dst)
                     .NormalizeWhitespace()
                     .GetText(System.Text.Encoding.UTF8);
@@ -80,9 +83,13 @@ namespace CFS.Helium.Generation
 
             context.RegisterSourceOutput(moduleValuesProvider, (ctx, mod) =>
             {
-                string sourceText = SyntaxFactory.FileScopedNamespaceDeclaration(
+                SourceText sourceText = SyntaxFactory.FileScopedNamespaceDeclaration(
                     SyntaxFactory.ParseName("CFS.Helium.Generated")
-                    ).AddMembers(mod.Transform()).NormalizeWhitespace().ToFullString();
+                    )
+                .AddUsings(SyntaxFactory.UsingDirective(SyntaxFactory.ParseName("System.Numerics")))
+                .AddMembers(mod.Transform())
+                .NormalizeWhitespace()
+                .GetText(System.Text.Encoding.UTF8);
                 ctx.AddSource($"{mod.Name}.cs", sourceText);
             });
         }

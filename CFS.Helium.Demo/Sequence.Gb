@@ -2,7 +2,7 @@ import Core;
 
 module Sequence;
 
-" Fibonacci Sequence
+" Fibonacci
 " =====================
 
 _fib_stk := create ();

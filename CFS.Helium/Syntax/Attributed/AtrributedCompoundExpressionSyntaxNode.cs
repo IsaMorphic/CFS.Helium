@@ -61,7 +61,7 @@ namespace CFS.Helium.Syntax.Attributed
 
                 invoc = invoc.AddArgumentListArguments(
                     invoc.Expression is ParenthesizedExpressionSyntax ?
-                    SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<long>(() => i)")) :
+                    SyntaxFactory.Argument(SyntaxFactory.ParseExpression("new Lazy<BigInteger?>(() => i)")) :
                     SyntaxFactory.Argument(SyntaxFactory.IdentifierName("i"))
                     );
 
@@ -75,7 +75,7 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 if (invoc.Expression is ParenthesizedExpressionSyntax)
                 {
-                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<long>(() => {rightExpr})"))), rightExprType);
+                    return (invoc.AddArgumentListArguments(SyntaxFactory.Argument(SyntaxFactory.ParseExpression($"new Lazy<BigInteger?>(() => {rightExpr})"))), rightExprType);
                 }
                 else
                 {
