@@ -29,9 +29,9 @@ namespace CFS.Helium.Syntax.Attributed
         {
             (ExpressionSyntax expr, ValueType exprType) = Value.Transform(leftExpr, leftExprType);
             (ExpressionSyntax rightExpr, ValueType rightExprType) = Expression?.Transform(expr, exprType) ?? (expr, exprType);
-            if (leftExpr != null &&
-                ((rightExprType is SequenceValueType && exprType is FunctionValueType) ||
-                ((exprType as FunctionValueType)?.ReturnValueType ?? exprType) is SequenceValueType))
+            if (leftExpr != null && 
+                rightExprType is SequenceValueType && 
+                exprType is FunctionValueType)
             {
                 if ((leftExprType as FunctionValueType)?.Multiplicity == 1 &&
                     leftExpr is InvocationExpressionSyntax invoc &&
