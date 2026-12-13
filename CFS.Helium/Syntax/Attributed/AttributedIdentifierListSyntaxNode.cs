@@ -1,5 +1,5 @@
-using System.Linq;
 using CFS.Helium.Analysis;
+using System.Linq;
 
 namespace CFS.Helium.Syntax.Attributed
 {
