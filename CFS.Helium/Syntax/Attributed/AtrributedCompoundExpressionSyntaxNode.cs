@@ -1,4 +1,3 @@
-using System.Linq.Expressions;
 using CFS.Helium.Analysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -34,10 +33,10 @@ namespace CFS.Helium.Syntax.Attributed
                 ((rightExprType is SequenceValueType && exprType is FunctionValueType) ||
                 ((exprType as FunctionValueType)?.ReturnValueType ?? exprType) is SequenceValueType))
             {
-                if((leftExprType as FunctionValueType)?.Multiplicity == 1 &&
-                    leftExpr is InvocationExpressionSyntax invoc && 
+                if ((leftExprType as FunctionValueType)?.Multiplicity == 1 &&
+                    leftExpr is InvocationExpressionSyntax invoc &&
                     invoc.ArgumentList.Arguments.Count > 0)
-                { 
+                {
                     ExpressionSyntax lastArgExpr = ((InvocationExpressionSyntax)leftExpr)
                         .ArgumentList.Arguments.Last()?.Expression;
                     invoc = lastArgExpr as InvocationExpressionSyntax ??

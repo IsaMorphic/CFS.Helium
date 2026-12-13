@@ -26,7 +26,7 @@ namespace CFS.Helium.Generation
                 moduleMapping.Add(module.Name, module);
                 return true;
             }
-            catch (ArgumentException) 
+            catch (ArgumentException)
             {
                 return false;
             }
@@ -34,7 +34,7 @@ namespace CFS.Helium.Generation
 
         public IReadOnlyDictionary<string, AttributedModuleSyntaxNode> VerifyAll()
         {
-            Dictionary<string, AttributedModuleSyntaxNode> attrModuleMapping = 
+            Dictionary<string, AttributedModuleSyntaxNode> attrModuleMapping =
                 new Dictionary<string, AttributedModuleSyntaxNode>();
             foreach (KeyValuePair<string, ModuleSyntaxNode> kv in moduleMapping)
             {

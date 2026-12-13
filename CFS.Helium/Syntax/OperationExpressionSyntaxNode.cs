@@ -70,7 +70,7 @@ namespace CFS.Helium.Syntax
                     default:
                         throw new ParserException($"Expected operator and got \"{token}\" instead.");
                 }
-                
+
                 return new OperationExpressionSyntaxNode(token, kind);
             }
             else

@@ -23,7 +23,7 @@ namespace CFS.Helium.Syntax.Attributed
 
             foreach (DefinitionStatementSyntaxNode def in Inner.Statements
                 .Select(x => x as DefinitionStatementSyntaxNode)
-                .Where(x => x?.IdentifierList.IdentifierCount > 1)) 
+                .Where(x => x?.IdentifierList.IdentifierCount > 1))
             {
                 IdentifierSyntaxNode functionId = def.IdentifierList.Identifiers[0];
                 ValueType returnType = Context.GetFunctionValueType(Context.UndefinedValueType, def.IdentifierList.IdentifierCount - 1);

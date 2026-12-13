@@ -43,7 +43,7 @@ namespace CFS.Helium.Syntax.Attributed
             {
                 throw new ParserException($"Redefinition of named value: {functionId.NameToken}.");
             }
-            else if (functionId.Name == "_" && returnType is FunctionValueType) 
+            else if (functionId.Name == "_" && returnType is FunctionValueType)
             {
                 throw new ParserException($"Declaration of anonymous function value: {functionId.NameToken}.");
             }
@@ -112,8 +112,8 @@ namespace CFS.Helium.Syntax.Attributed
                     .AddVariables(SyntaxFactory.VariableDeclarator(IdentifierList.Identifiers[0].Name)
                         .WithInitializer(SyntaxFactory.EqualsValueClause(Expression.Transform(null, null).Item1))
                         ))
-                    .AddModifiers(SyntaxFactory.ParseToken("public"), 
-                        SyntaxFactory.ParseToken("static"), 
+                    .AddModifiers(SyntaxFactory.ParseToken("public"),
+                        SyntaxFactory.ParseToken("static"),
                         SyntaxFactory.ParseToken("readonly"));
             }
         }

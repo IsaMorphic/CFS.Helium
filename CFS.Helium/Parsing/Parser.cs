@@ -1,6 +1,6 @@
+using CFS.Helium.Syntax;
 using System;
 using System.IO;
-using CFS.Helium.Syntax;
 
 namespace CFS.Helium.Parsing
 {

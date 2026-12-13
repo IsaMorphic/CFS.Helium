@@ -12,7 +12,7 @@ namespace CFS.Helium.Analysis
 
         public override ValueTypeKind Kind => ValueTypeKind.FunctionValue;
 
-        public FunctionValueType(ValueType returnValueType, int multiplicity) 
+        public FunctionValueType(ValueType returnValueType, int multiplicity)
         {
             Multiplicity = multiplicity;
             ReturnValueType = returnValueType;
@@ -21,7 +21,7 @@ namespace CFS.Helium.Analysis
         public override TypeSyntax Transform()
         {
             List<TypeSyntax> typeArgs = new List<TypeSyntax>();
-            for (int i = 0; i < Multiplicity; i++) 
+            for (int i = 0; i < Multiplicity; i++)
             {
                 typeArgs.Add(SyntaxFactory.ParseTypeName("Lazy<long>"));
             }

@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using CFS.Helium.Syntax.Attributed;
+using System.Collections.Generic;
 
 namespace CFS.Helium.Syntax
 {

@@ -61,10 +61,10 @@ namespace CFS.Helium.Generation
                             y.Expression.Transform(null, null).Item2 is SequenceValueType
                             ? SyntaxFactory.InvocationExpression(
                                 SyntaxFactory.MemberAccessExpression(
-                                    SyntaxKind.SimpleMemberAccessExpression, 
-                                    y.Expression.Transform(null, null).Item1, 
+                                    SyntaxKind.SimpleMemberAccessExpression,
+                                    y.Expression.Transform(null, null).Item1,
                                     SyntaxFactory.IdentifierName("ToArray")
-                                    )) 
+                                    ))
                             : y.Expression.Transform(null, null).Item1))
                         .ToArray()))
                     .AddBodyStatements(SyntaxFactory.ParseStatement("return 0;")));

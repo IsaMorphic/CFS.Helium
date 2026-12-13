@@ -15,7 +15,7 @@ namespace CFS.Helium.Parsing
 
         public string Value { get; }
 
-        public Token(int line, int column, string fileName, TokenKind kind, string value) 
+        public Token(int line, int column, string fileName, TokenKind kind, string value)
         {
             Line = line;
             Column = column;
@@ -26,10 +26,10 @@ namespace CFS.Helium.Parsing
 
         public bool Equals(Token other)
         {
-            return Line == other.Line && 
+            return Line == other.Line &&
                 Column == other.Column &&
                 FileName == other.FileName &&
-                Kind == other.Kind && 
+                Kind == other.Kind &&
                 Value == other.Value;
         }
 

@@ -10,7 +10,7 @@ namespace CFS.Helium.Analysis
 
         public AttributedModuleSyntaxNode Module { get; }
 
-        public ValueDefinition(string name, ValueType type, AttributedModuleSyntaxNode module) 
+        public ValueDefinition(string name, ValueType type, AttributedModuleSyntaxNode module)
         {
             Name = name;
             Type = type;
