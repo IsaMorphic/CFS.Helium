@@ -2,12 +2,13 @@ using CFS.Helium.Analysis;
 using CFS.Helium.Parsing;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System.Numerics;
 
 namespace CFS.Helium.Syntax.Attributed
 {
     public class AttributedLiteralConstantSyntaxNode : AttributedValueExpressionSyntaxNode
     {
-        public long Value => Inner.Value;
+        public BigInteger? Value => Inner.Value;
 
         public Token ValueToken => Inner.ValueToken;
 
@@ -24,7 +25,7 @@ namespace CFS.Helium.Syntax.Attributed
 
         protected override (ExpressionSyntax, ValueType) TransformCore()
         {
-            return (SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal(Value)), Context.IntegerValueType);
+            return (SyntaxFactory.ParseExpression(Value is null ? "null" : $"BigInteger.Parse(\"{Value}\")"), Context.IntegerValueType);
         }
     }
 }

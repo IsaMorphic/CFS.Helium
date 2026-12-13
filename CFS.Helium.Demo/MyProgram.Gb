@@ -8,7 +8,7 @@ module MyProgram;
 result := create ();
 
 " collect input values
-_ := print push result fib dec (readall ());
+_ := print push result pi dec (readall ());
 
 " filter, sort and print output
 _ := filter result 0 dec count result;

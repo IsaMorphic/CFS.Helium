@@ -9,7 +9,7 @@ namespace CFS.Helium.Analysis
 
         public override TypeSyntax Transform()
         {
-            return SyntaxFactory.ParseTypeName("long");
+            return SyntaxFactory.ParseTypeName("BigInteger?");
         }
     }
 }
