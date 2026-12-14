@@ -21,7 +21,7 @@ clamp a b := max a min b;
 abs x := | (neg x) x (<) x 0;
 
 " Range predicate
-inrange a b x := | x () ^ () (+ (>= x a) (<= x b));
+inrange a b x := | x () ^ () (>= (<= x b) a);
 
 " Utilities
 _chain a b := b;
