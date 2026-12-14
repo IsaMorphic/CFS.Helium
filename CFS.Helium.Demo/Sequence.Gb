@@ -3,11 +3,11 @@ import Core;
 module Sequence;
 
 " Fibonacci
-" =====================
+" ==========
 
 _fib_stk := create ();
 _fib n := | (get _fib_stk dec n) (push _fib_stk fib n) (<=) n count _fib_stk;
-fib n := | (+ (_fib (-) n 2) (_fib (-) n 1)) (| () (min n 1) < n 0) (>) n 2;
+fib n := | (+ (_fib (-) n 2) (_fib (-) n 1)) (| (min n 1) () >= n 0) (>) n 2;
 
 " Digits of Pi
 " =============
@@ -16,4 +16,4 @@ _pi N q r t k n l := |
     (| (_pi (dec N) (* q 10) (* 10 - r * n t) t k (- (/ (* 10 + r * 3 q) t) * 10 n) l) n (>) N 0)
     (_pi N (* q k) (* l + r * q 2) (* t l) (inc k) (/ (+ (* r l) * q + 2 * 7 k) * t l) + l 2)
     (<) (neg - t + r * 4 q) * n t;
-pi N := | () (| (_pi N 1 0 1 1 3 3) () ^ () N) (<) N 0;
+pi N := | (_pi N 1 0 1 1 3 3) () (>=) N 0;
