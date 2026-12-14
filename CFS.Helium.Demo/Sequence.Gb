@@ -12,8 +12,37 @@ fib n := | (+ (_fib (-) n 2) (_fib (-) n 1)) (| (min n 1) () >= n 0) (>) n 2;
 " Digits of Pi
 " =============
 
+_pi_stk_mem := create ();
+_pi_stk := create ();
+
 _pi N q r t k n l := | 
-    (| (_pi (dec N) (* q 10) (* 10 - r * n t) t k (- (/ (* 10 + r * 3 q) t) * 10 n) l) n (>) N 0)
+    (| (_chain (push _pi_stk n)
+        (_pi (dec N) 
+        (set _pi_stk_mem 0 * q 10) 
+        (set _pi_stk_mem 1 * 10 - r * n t) 
+        (set _pi_stk_mem 2 t) 
+        (set _pi_stk_mem 3 k) 
+        (set _pi_stk_mem 4 - (/ (* 10 + r * 3 q) t) * 10 n) 
+        (set _pi_stk_mem 5 l)))
+        n (>) N 0)
     (_pi N (* q k) (* l + r * q 2) (* t l) (inc k) (/ (+ (* r l) * q + 2 * 7 k) * t l) + l 2)
     (<) (neg - t + r * 4 q) * n t;
-pi N := | (_pi N 1 0 1 1 3 3) () (>=) N 0;
+
+pi N := | (get _pi_stk N)
+    (| (_pi (- N count _pi_stk) 
+        (get _pi_stk_mem 0)
+        (get _pi_stk_mem 1) 
+        (get _pi_stk_mem 2) 
+        (get _pi_stk_mem 3) 
+        (get _pi_stk_mem 4) 
+        (get _pi_stk_mem 5))
+    (| () (_pi N 
+        (push _pi_stk_mem 1) 
+        (push _pi_stk_mem 0) 
+        (push _pi_stk_mem 1) 
+        (push _pi_stk_mem 1) 
+        (push _pi_stk_mem 3) 
+        (push _pi_stk_mem 3)) 
+        (<) N 0)
+    (>) N 0) 
+    inrange 0 (dec count _pi_stk) N;
