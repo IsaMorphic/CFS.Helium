@@ -12,6 +12,7 @@ namespace CFS.Helium.Syntax.Attributed
             new Dictionary<string, string>
             {
                 { "print", "Runtime.IO.Print" },
+                { "println", "Runtime.IO.PrintLn" },
                 { "read", "Runtime.IO.Read" },
                 { "readn", "Runtime.IO.ReadN" },
                 { "readall", "Runtime.IO.ReadAll" },
