@@ -44,5 +44,5 @@ pi N := | (get _pi_stk N)
         (push _pi_stk_mem 3) 
         (push _pi_stk_mem 3)) 
         (<) N 0)
-    (>) N 0) 
+    inrange 0 (dec count _pi_stk) N) 
     inrange 0 (dec count _pi_stk) N;
