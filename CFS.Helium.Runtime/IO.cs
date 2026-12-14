@@ -53,7 +53,7 @@ namespace CFS.Helium.Runtime
             }
         }
 
-        public static BigInteger? Print(BigInteger? value)
+        public static BigInteger? PrintLn(BigInteger? value)
         {
             if (value is null)
             {
@@ -62,6 +62,20 @@ namespace CFS.Helium.Runtime
             else
             {
                 Console.WriteLine(value);
+            }
+
+            return value;
+        }
+
+        public static BigInteger? Print(BigInteger? value)
+        {
+            if (value is null)
+            {
+                Console.Write("()");
+            }
+            else
+            {
+                Console.Write(value);
             }
 
             return value;
