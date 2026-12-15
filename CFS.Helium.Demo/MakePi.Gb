@@ -1,0 +1,7 @@
+﻿import Core;
+import Sequence;
+
+module MakePi;
+
+" Make Pi!
+_ := print pi dec (.. 1 10000);
