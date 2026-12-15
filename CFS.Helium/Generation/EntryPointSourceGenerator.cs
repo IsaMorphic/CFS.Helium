@@ -45,7 +45,10 @@ namespace CFS.Helium.Generation
                 AttributeSyntax atr = x.Right[0].Item1.AttributeLists.SelectMany(y => y.Attributes).Single();
                 ClassDeclarationSyntax src = x.Right[0].Item2;
 
-                AttributedModuleSyntaxNode mod = x.Left.Single(y => $"\"{y.Name}\"" == atr.ArgumentList?.Arguments[0].Expression.ToString());
+                string moduleName = atr.ArgumentList?.Arguments[0].Expression.ToString();
+                AttributedModuleSyntaxNode mod = x.Left.SingleOrDefault(y => $"\"{y.Name}\"" == moduleName);
+                if (mod is null) throw new System.ArgumentException($"No module with name {moduleName} could be found for use as entry point.");
+
                 ClassDeclarationSyntax dst = SyntaxFactory.ClassDeclaration(src.Identifier.Text)
                     .AddModifiers(SyntaxFactory.ParseToken("public"), SyntaxFactory.ParseToken("partial"))
                     .AddMembers(SyntaxFactory.MethodDeclaration(SyntaxFactory.ParseTypeName("int"), x.Right[0].Item1.Identifier.Text)
