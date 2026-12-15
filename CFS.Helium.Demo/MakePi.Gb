@@ -4,4 +4,4 @@ import Sequence;
 module MakePi;
 
 " Make Pi!
-_ := print pi dec (.. 1 10000);
+_ := print pi dec (.. 1 (read ()));
