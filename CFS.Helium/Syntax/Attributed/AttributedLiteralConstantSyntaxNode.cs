@@ -25,7 +25,21 @@ namespace CFS.Helium.Syntax.Attributed
 
         protected override (ExpressionSyntax, ValueType) TransformCore()
         {
-            return (SyntaxFactory.ParseExpression(Value is null ? "null" : $"BigInteger.Parse(\"{Value}\")"), Context.IntegerValueType);
+            ExpressionSyntax expr;
+            if (Value is null)
+            {
+                expr = SyntaxFactory.LiteralExpression(SyntaxKind.NullLiteralExpression);
+            }
+            else if (Value >= long.MinValue && Value <= long.MaxValue)
+            {
+                expr = SyntaxFactory.LiteralExpression(SyntaxKind.NumericLiteralExpression, SyntaxFactory.Literal((long)Value));
+            }
+            else
+            {
+                expr = SyntaxFactory.ParseExpression($"BigInteger.Parse(\"{Value}\")");
+            }
+
+            return (expr, Context.IntegerValueType);
         }
     }
 }
