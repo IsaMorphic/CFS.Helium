@@ -6,7 +6,7 @@ namespace CFS.Helium.Runtime
     {
         public static BigInteger? Read(BigInteger? _ignore)
         {
-            Console.Write("> ");
+            Console.Error.Write("> ");
             string? line = Console.ReadLine();
             if (BigInteger.TryParse(line, out BigInteger result))
             {
@@ -23,7 +23,7 @@ namespace CFS.Helium.Runtime
             ArgumentOutOfRangeException.ThrowIfNegative(N ?? -1, nameof(N));
             for (BigInteger i = 0; i < N; i++)
             {
-                Console.Write("> ");
+                Console.Error.Write("> ");
                 string? line = Console.ReadLine();
                 if (BigInteger.TryParse(line, out BigInteger result))
                 {
@@ -40,7 +40,7 @@ namespace CFS.Helium.Runtime
         {
             while (true)
             {
-                Console.Write("> ");
+                Console.Error.Write("> ");
                 string? line = Console.ReadLine();
                 if (BigInteger.TryParse(line, out BigInteger result))
                 {
