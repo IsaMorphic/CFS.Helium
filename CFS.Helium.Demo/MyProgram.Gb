@@ -4,5 +4,16 @@ import Sequence;
 
 module MyProgram;
 
-" make pie!
-_ := print pi dec (.. 1 10000);
+" allocate result stack
+result := create ();
+
+" collect input values
+_ := println push result fib dec (readall ());
+
+" filter, sort and print output
+_ := filter result 0 dec count result;
+_ := sort result 0 dec count result;
+_ := println (iterate result);
+
+" cleanup stack reference
+_ := delete result;
