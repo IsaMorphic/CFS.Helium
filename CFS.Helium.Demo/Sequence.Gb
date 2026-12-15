@@ -28,7 +28,7 @@ _pi N q r t k n l := |
     (_pi N (* q k) (* l + r * q 2) (* t l) (inc k) (/ (+ (* r l) * q + 2 * 7 k) * t l) + l 2)
     (<) (neg - t + r * 4 q) * n t;
 
-pi N := | (get _pi_stk N) (| ()
+pi N := | (get _pi_stk N) (|
     (| (_pi (- N count _pi_stk) 
         (get _pi_stk_mem 0)
         (get _pi_stk_mem 1) 
@@ -43,5 +43,5 @@ pi N := | (get _pi_stk N) (| ()
         (push _pi_stk_mem 1) 
         (push _pi_stk_mem 3) 
         (push _pi_stk_mem 3)) 
-    (>) (count _pi_stk) 0) (<) N 0)
+    (>) (count _pi_stk) 0) () (>=) N 0)
     inrange 0 (dec count _pi_stk) N;
