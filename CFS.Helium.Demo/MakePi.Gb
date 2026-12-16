@@ -12,6 +12,7 @@ _ := filter iargs 0 dec count iargs;
 irange := create ();
 _ := push irange < 0 (.. 0 (| (get iargs 0) (read ()) = 1 count iargs));
 _ := filter irange 0 dec count irange;
+_ := | () (push irange ()) > (count irange) 0;
 
 " Make Pi!
 _ := print pi dec (iterate irange);
