@@ -26,6 +26,8 @@ namespace CFS.Helium.Syntax.Attributed
                 case OperationKind.Subtract:
                 case OperationKind.Multiply:
                 case OperationKind.Divide:
+                case OperationKind.Modulo:
+                case OperationKind.Exponent:
                 case OperationKind.LessThan:
                 case OperationKind.GreaterThan:
                 case OperationKind.LessThanEqual:
@@ -46,72 +48,98 @@ namespace CFS.Helium.Syntax.Attributed
         {
             int degree;
             bool conditionalFlag;
+            bool arithmeticFlag;
             SyntaxKind syntaxKind;
             switch (OperationKind)
             {
                 case OperationKind.Add:
                     degree = 2;
                     conditionalFlag = false;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.AddExpression;
                     break;
                 case OperationKind.Subtract:
                     degree = 2;
                     conditionalFlag = false;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.SubtractExpression;
                     break;
                 case OperationKind.Multiply:
                     degree = 2;
                     conditionalFlag = false;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.MultiplyExpression;
                     break;
                 case OperationKind.Divide:
                     degree = 2;
                     conditionalFlag = false;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.DivideExpression;
+                    break;
+                case OperationKind.Modulo:
+                    degree = 2;
+                    conditionalFlag = false;
+                    arithmeticFlag = true;
+                    syntaxKind = SyntaxKind.ModuloExpression;
+                    break;
+                case OperationKind.Exponent:
+                    degree = 2;
+                    conditionalFlag = false;
+                    arithmeticFlag = true;
+                    syntaxKind = SyntaxKind.None;
                     break;
                 case OperationKind.LessThan:
                     degree = 2;
                     conditionalFlag = true;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.LessThanExpression;
                     break;
                 case OperationKind.GreaterThan:
                     degree = 2;
                     conditionalFlag = true;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.GreaterThanExpression;
                     break;
                 case OperationKind.LessThanEqual:
                     degree = 2;
                     conditionalFlag = true;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.LessThanOrEqualExpression;
                     break;
                 case OperationKind.GreaterThanEqual:
                     degree = 2;
                     conditionalFlag = true;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.GreaterThanOrEqualExpression;
                     break;
                 case OperationKind.Equal:
                     degree = 2;
                     conditionalFlag = true;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.EqualsExpression;
                     break;
                 case OperationKind.NotEqual:
                     degree = 2;
                     conditionalFlag = true;
+                    arithmeticFlag = true;
                     syntaxKind = SyntaxKind.NotEqualsExpression;
                     break;
                 case OperationKind.Range:
                     degree = 2;
                     conditionalFlag = false;
+                    arithmeticFlag = false;
                     syntaxKind = SyntaxKind.None;
                     break;
                 case OperationKind.Select:
                     degree = 3;
                     conditionalFlag = false;
+                    arithmeticFlag = false;
                     syntaxKind = SyntaxKind.ConditionalExpression;
                     break;
                 default:
                     degree = 0;
                     conditionalFlag = false;
+                    arithmeticFlag = false;
                     syntaxKind = SyntaxKind.None;
                     break;
             }
@@ -123,7 +151,9 @@ namespace CFS.Helium.Syntax.Attributed
                 case 2:
                     if (syntaxKind == SyntaxKind.None)
                     {
-                        expr = SyntaxFactory.ParseExpression("Runtime.Sequence.Range");
+                        expr = arithmeticFlag ?
+                            SyntaxFactory.ParseExpression("Runtime.Math.Pow") :
+                            SyntaxFactory.ParseExpression("Runtime.Sequence.Range");
                     }
                     else if (conditionalFlag)
                     {

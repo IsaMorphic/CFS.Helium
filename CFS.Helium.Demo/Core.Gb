@@ -12,6 +12,10 @@ neg := (*) -1;
 inc := (+) 1;
 dec := (+) -1;
 
+" Common integer powers
+sq x := ^ x 2;
+cb x := ^ x 3;
+
 " Standard min/max
 max a b := | a b (>) a b;
 min a b := | a b (<) a b;
@@ -21,7 +25,7 @@ clamp a b := max a min b;
 abs x := | (neg x) x (<) x 0;
 
 " Range predicate
-inrange a b x := | x () ^ () (>= (<= x b) a);
+inrange a b x := | x () ^= () (>= (<= x b) a);
 
 " Utilities
 _chain a b := b;
@@ -51,6 +55,6 @@ _sort stk lo hi piv := _chain (sort stk lo (dec piv)) (sort stk (inc piv) hi);
 sort stk lo hi := | (_sort stk lo hi part stk lo hi) stk (<) lo hi;
 
 " Filter
-_filteronce stk i k := | k (_swap (inc k) rm stk - i k) ^ () get stk - i k;
+_filteronce stk i k := | k (_swap (inc k) rm stk - i k) ^= () get stk - i k;
 _filter stk i j k := | (_filter stk (inc i) j _filteronce stk i k) stk <= i j;
 filter stk i j := _filter stk i j 0;

@@ -6,7 +6,7 @@ module LoopTest;
 
 _PrintSum S x := | 
     (_PrintSum (print (+) S x) (read ())) 
-    () (^ x ());
+    () (^= x ());
 PrintSum := _PrintSum 0 read;
 
 _ := PrintSum ();
