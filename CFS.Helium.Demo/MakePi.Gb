@@ -3,5 +3,15 @@ import Sequence;
 
 module MakePi;
 
+" Read args
+iargs := create ();
+_ := push iargs (args ());
+_ := filter iargs 0 dec count iargs;
+
+" Filter input
+irange := create ();
+_ := push irange < 0 (.. 0 (| (get iargs 0) (read ()) = 1 count iargs));
+_ := filter irange 0 dec count irange;
+
 " Make Pi!
-_ := print pi dec (.. 1 (read ()));
+_ := print pi dec (iterate irange);
