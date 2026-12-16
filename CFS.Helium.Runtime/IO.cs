@@ -80,5 +80,20 @@ namespace CFS.Helium.Runtime
 
             return value;
         }
+
+        public static IEnumerable<BigInteger?> GetArgs(BigInteger? _ignore)
+        {
+            foreach (string arg in Environment.GetCommandLineArgs())
+            {
+                if (BigInteger.TryParse(arg, out BigInteger result))
+                {
+                    yield return result;
+                }
+                else
+                {
+                    yield return null;
+                }
+            }
+        }
     }
 }
