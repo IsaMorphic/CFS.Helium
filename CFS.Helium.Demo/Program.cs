@@ -4,7 +4,7 @@ namespace CFS.Helium.Demo
 {
     public partial class Program
     {
-        [EntryPoint("MyProgram")]
+        [EntryPoint("MakePi")]
         public static partial int Main(string[] args);
     }
 }
