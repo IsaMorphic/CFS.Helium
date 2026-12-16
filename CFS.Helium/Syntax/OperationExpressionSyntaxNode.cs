@@ -43,6 +43,12 @@ namespace CFS.Helium.Syntax
                     case "/":
                         kind = OperationKind.Divide;
                         break;
+                    case "%":
+                        kind = OperationKind.Modulo;
+                        break;
+                    case "^":
+                        kind = OperationKind.Exponent;
+                        break;
                     case ">":
                         kind = OperationKind.GreaterThan;
                         break;
@@ -58,7 +64,7 @@ namespace CFS.Helium.Syntax
                     case "=":
                         kind = OperationKind.Equal;
                         break;
-                    case "^":
+                    case "^=":
                         kind = OperationKind.NotEqual;
                         break;
                     case "|":

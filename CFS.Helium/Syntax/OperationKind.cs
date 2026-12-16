@@ -6,6 +6,8 @@ namespace CFS.Helium.Syntax
         Subtract,
         Multiply,
         Divide,
+        Modulo,
+        Exponent,
         LessThan,
         LessThanEqual,
         GreaterThan,
