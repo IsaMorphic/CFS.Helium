@@ -22,7 +22,7 @@ min a b := ? (> a b) a;
 clamp a b := max a min b;
 
 " Standard absolute value
-abs x := ? (< 0 x) neg x;
+abs x := ? (<= 0 x) neg x;
 
 " Range predicate
 inrange a b := > b < a;
