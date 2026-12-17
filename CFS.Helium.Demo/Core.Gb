@@ -17,8 +17,8 @@ sq x := ^ x 2;
 cb x := ^ x 3;
 
 " Standard min/max
-max a b := | a b (>) a b;
-min a b := | a b (<) a b;
+max a b := ? (< a b) a;
+min a b := ? (> a b) a;
 clamp a b := max a min b;
 
 " Standard absolute value

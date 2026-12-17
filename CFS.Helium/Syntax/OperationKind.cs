@@ -15,6 +15,7 @@ namespace CFS.Helium.Syntax
         Equal,
         NotEqual,
         Select,
+        Coerce,
         Range,
     }
 }

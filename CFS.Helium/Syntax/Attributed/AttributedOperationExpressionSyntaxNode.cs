@@ -34,6 +34,7 @@ namespace CFS.Helium.Syntax.Attributed
                 case OperationKind.GreaterThanEqual:
                 case OperationKind.Equal:
                 case OperationKind.NotEqual:
+                case OperationKind.Coerce:
                     return (Context.GetFunctionValueType(Context.IntegerValueType, 2), OperationToken);
                 case OperationKind.Range:
                     return (Context.GetFunctionValueType(Context.SequenceValueType, 2), OperationToken);
@@ -123,6 +124,12 @@ namespace CFS.Helium.Syntax.Attributed
                     conditionalFlag = true;
                     arithmeticFlag = true;
                     syntaxKind = SyntaxKind.NotEqualsExpression;
+                    break;
+                case OperationKind.Coerce:
+                    degree = 2;
+                    conditionalFlag = false;
+                    arithmeticFlag = false;
+                    syntaxKind = SyntaxKind.CoalesceExpression;
                     break;
                 case OperationKind.Range:
                     degree = 2;

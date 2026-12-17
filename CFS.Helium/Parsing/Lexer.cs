@@ -7,7 +7,7 @@ namespace CFS.Helium.Parsing
 {
     internal class Lexer : IDisposable
     {
-        private static readonly Regex tokenExpr = new Regex(@"(?<kw>(?:module)|(?:import))|(?<lt>\-?[0-9]+)|(?<id>[_A-Za-z][_A-Za-z0-9]*)|(?<op>(?:[\:\<\>\^]?=)+|\.+|[\|\<\>\+\-\*\/\%\^]+)|(?<ct>"".*)|(?<sc>;)|(?<lp>\()|(?<rp>\))");
+        private static readonly Regex tokenExpr = new Regex(@"(?<kw>(?:module)|(?:import))|(?<lt>\-?[0-9]+)|(?<id>[_A-Za-z][_A-Za-z0-9]*)|(?<op>(?:[\:\<\>\^]?=)+|\.+|[\|\<\>\+\-\*\/\%\^\?]+)|(?<ct>"".*)|(?<sc>;)|(?<lp>\()|(?<rp>\))");
 
         private readonly TextReader sourceReader;
 
