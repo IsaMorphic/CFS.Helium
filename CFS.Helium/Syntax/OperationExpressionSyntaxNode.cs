@@ -70,6 +70,9 @@ namespace CFS.Helium.Syntax
                     case "|":
                         kind = OperationKind.Select;
                         break;
+                    case "?":
+                        kind = OperationKind.Coerce;
+                        break;
                     case "..":
                         kind = OperationKind.Range;
                         break;
