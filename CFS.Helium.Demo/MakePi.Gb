@@ -8,11 +8,5 @@ iargs := create ();
 _ := push iargs (args ());
 _ := filter iargs 0 dec count iargs;
 
-" Filter input
-irange := create ();
-_ := push irange < 0 (.. 0 (| (get iargs 0) (read ()) = 1 count iargs));
-_ := filter irange 0 dec count irange;
-_ := | () (push irange ()) > (count irange) 0;
-
 " Make Pi!
-_ := print pi dec (iterate irange);
+_ := print pi dec (.. 1 (< 0 | (get iargs 0) (read ()) = 1 count iargs));
