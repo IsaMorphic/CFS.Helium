@@ -107,6 +107,19 @@ Function composition in the language is illustrated by the following comparative
 
 Example A uses classical associativity to evaluate the binary expression `+ a b` *first*, then sum that result against `c`. Example B, on the other hand, does the exact same, however with one key semantic difference. Here it can be thought of as the binary operator `+` being passed directly as the second argument of the partial function `+ c`. The G*b* compiler treats this as passing the result of `+ a b` to the last argument of `+ c`, much like in example A. Importantly, though, the moment the compiler encounters the second `+`, it treats the rest of the expression as though the left value is now a function with 2 parameters, allowing one to abstract partial functions and apply them in right to left order automatically upon a single invocation. 
 
+### Conditional operators
+
+Since only integer values are allowed in the G*b* language, conditional operators have a unique implementation that is counter-intuitive when combined with its prefix operator notation. To understand this from a conceptual standpoint, we introduce the unit expression `()`. The unit expression is considered as a unique sentinel value that can be passed anywhere an integer is expected. The unit expression is not treated as an integer itself; any operator that accepts `()` as an input returns `()` as its output. Indeed, this also means that any Boolean expression written as ANDs and ORs can be evaluated in G*b* code, even using shortcut evaluation by natural extension; AND being represented by coercion and OR by composition as described above. 
+
+Using the unit expression, one can define any conditional, binary operator *X* as the following procedure:
+
+1. Evaluate *X* of *Left* and *Right*
+2. If true, yield *Right*, or `()` otherwise
+
+This procedure defines all conditional integer operators in the language, those being `<`, `>`, `<=`, `>=`, `=`, and `^=`. Furthermore, this implies that all values *except* the unit expression are considered "true". This is key to consider when using arbitrary input values as the condition for a branch. 
+
 ### Branching operators
 
 Unlike most languages, branching in G*b* is implemented as a set of unique operators. At the moment, these are the selection (`|`) and coercive (`?`) operators. The selection operator is directly equivalent to the ternary operator in most C-like languages. It accepts three parameters, the true, false, and condition expressions. The selection operator always evaluates exactly two expressions; firstly the condition, then if true, the true expression, or the false expression otherwise. The result of the second expression to be evaluated is the result of the operation as a whole. 
+
+The coercive operator is similar to the selection operator, though it accepts only *two* parameters, rather than three. This operator is similar to the null-coalescing operator in languages like C#, which evaluates the left operand first, then substitutes it with the right operand iif it is `null`. The coercive operator behaves the exact same way, using `()` as the `null` stand-in. 
