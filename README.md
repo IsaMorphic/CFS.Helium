@@ -4,7 +4,109 @@ Welcome to the home of the Helium project, a compiler for the G*b* language (pro
 
 1. Only three data types allowed, integers, sequences, and functions.
 2. Only basic integer arithmetic operations are exposed as operators.
-3. Grammar is LL1 parsable.
+3. Grammar is LL(1).
 
 These limitations are not arbitrary; in fact they are similar in prospect to Ken Thompson's *B* programming language, a procedural language with support for only one type, the machine word. Of course, G*b* is less limited than this, but the core ideal is to make the language as simple as possible while still providing Turing completeness. 
 
+# Grammar
+
+The following section consists of the full BNF grammar for G*b*.
+
+## Terminals
+
+```
+<kw> ::= “module” | “import”
+<op> ::= “+” | “-“ | “*” | “/” | "%" | "^" | “<” | “>” | “=” | "^=" | “<=” | “>=” | “..” | “|” | "?"
+<const> ::= -?[0-9]+
+<id> ::= [A-Za-z_][A-Za-z0-9_]*
+```
+
+## Non-terminals
+
+```
+<list> ::= <id> <list>
+<value> ::= <id> | <const> | <op> | “(” <expr> “)”
+<expr> ::= <value> <expr>
+<statement> ::= <list> “:=” <expr> “;” | <kw> <id> “;”
+```
+
+## LL(1) Parsing Table
+
+Next is the full parsing table for G*b* which indicates how production proceeds for each non-terminal, given the current non-terminal and its initial terminal. 
+
+|               | `<kw>`                               | `<op>`                         | `<const>`                      | `<id>`                                          |
+| ------------- | ------------------------------------ | ------------------------------ | ------------------------------ | ----------------------------------------------- |
+| `<list>`      |                                      |                                |                                | `<list>` -> `<id>` `<list>`                     |
+| `<value>`     |                                      | `<value>` -> `<op>`            | `<value>` -> `<const>`         | `<value>` -> `<id>`                             |
+| `<expr>`      |                                      | `<expr>` -> `<value>` `<expr>` | `<expr>` -> `<value>` `<expr>` | `<expr>` -> `<value>` `<expr>`                  |
+| `<statement>` | `<statement>` -> `<kw>` `<id>` `";"` |                                |                                | `<statement>` -> `<list>` `":="` `<expr>` `";"` |
+
+| *(cont.)*     | `";"`         | `"("`                             | `")"`         | `":="`        |
+| ------------- | ------------- | --------------------------------- | ------------- | ------------- |
+| `<list>`      |               |                                   |               | `<list>` -> ε |
+| `<value>`     |               | `<value>` -> `"("` `<expr>` `")"` |               |               |
+| `<expr>`      | `<expr>` -> ε |                                   | `<expr>` -> ε |               |
+| `<statement>` |               |                                   |               |               |
+
+# Semantics
+
+The G*b* programming language has a very simple set of semantic rules that govern the meaning of expressions, values, and statements. Importantly, these semantics are determined internally by the compiler via an Attributed Abstract Syntax Tree (AAST). Of course, the AAST itself is generated based on the AST, which is the output of the parser. Each node of the AAST stores a context field which tracks state such as names of values, and their types. 
+
+## Types
+
+The G*b* language only defines three kinds of elementary types:
+
+1. Integers
+2. Sequences of integers
+3. Functions
+
+## Functions
+
+A function type can vary in two ways, primarily by its return type, and secondarily by the number of parameters it has. Functions can return values of any type, including other functions. Function parameters, on the other hand, are always integers. However, the final argument to any function value can be passed as a *sequence*, which the compiler interprets as iterating that function over each value in the sequence, and passing the result as a new sequence. Furthermore, function values can be *partially applied*, meaning their parameters can be curried to form new, more specialized versions of existing functions. 
+
+## Expressions
+
+Values in the AAST are annotated with their own elementary type. For example, literal constants are always integers, and operators are always treated as function values. Identifiers, on the other hand, index into the context field to figure out their type, which is immutable and therefore known at compile time. These elementary types are then analyzed from left to right to determine the type of every other expression node. 
+
+Values are always concatenated directly to form expressions, and the compiler cascades their type data from left to right, recursively. The following example illustrates this process in code and tabular form:
+
+```
+" a + b
++ a b
+```
+
+| Value | Type                            |
+| ----- | ------------------------------- |
+| `+`   | Integer function (2 parameters) |
+| `a`   | Integer value                   |
+| `b`   | Integer value                   |
+
+Then, using the cascading behavior described above, we can analyze the types of each subexpression in the tree as follows:
+
+| Expression                         | Type                            |
+| ---------------------------------- | ------------------------------- |
+| `+`                                | Integer function (2 parameters) |
+| `+ a` (partial application of `+`) | Integer function (1 parameter)  |
+| `+ a b` (invocation of `+`)        | Integer value                   |
+
+## Evaluation
+
+Expressions in G*b* are evaluated similarly to how they are attributed during type analysis. Most important to this process is *function composition*, which refers to combining the results of different functions together in a single, concise expression. There are a few key rules to function composition, including restrictions on return types and number of parameters. 
+
+### Function composition
+
+Function composition in the language is illustrated by the following comparative example:
+
+```
+" Example A: sum of three integers (w/o composition)
++ c (+ a b)
+
+" Example B: sum of three integers (w/ composition)
++ c + a b
+```
+
+Example A uses classical associativity to evaluate the binary expression `+ a b` *first*, then sum that result against `c`. Example B, on the other hand, does the exact same, however with one key semantic difference. Here it can be thought of as the binary operator `+` being passed directly as the second argument of the partial function `+ c`. The G*b* compiler treats this as passing the result of `+ a b` to the last argument of `+ c`, much like in example A. Importantly, though, the moment the compiler encounters the second `+`, it treats the rest of the expression as though the left value is now a function with 2 parameters, allowing one to abstract partial functions and apply them in right to left order automatically upon a single invocation. 
+
+### Branching operators
+
+Unlike most languages, branching in G*b* is implemented as a set of unique operators. At the moment, these are the selection (`|`) and coercive (`?`) operators. The selection operator is directly equivalent to the ternary operator in most C-like languages. It accepts three parameters, the true, false, and condition expressions. The selection operator always evaluates exactly two expressions; firstly the condition, then if true, the true expression, or the false expression otherwise. The result of the second expression to be evaluated is the result of the operation as a whole. 
