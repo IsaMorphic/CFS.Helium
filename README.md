@@ -1,6 +1,6 @@
 # Helium
 
-Welcome to the home of the Helium project, a compiler for the G*b* language (pronunced G-flat, like the musical note). G*b* is a toy programming language originally designed by Isabelle Santin in 2024 for a college class project, and has since grown to become a fully functional language that transpiles directly to C# using .NET/Roslyn source generation. Inspired by functional languages such as F# and Haskell, G*b* is designed with a few key limitations in mind:
+Welcome to the home of the Helium project, a compiler for the G*b* language (pronounced G-flat, like the musical note). G*b* is a toy programming language originally designed by Isabelle Santin in 2024 for a college class project, and has since grown to become a fully functional language that transpiles directly to C# using .NET/Roslyn source generation. Inspired by functional languages such as F# and Haskell, G*b* is designed with a few key limitations in mind:
 
 1. Only three data types allowed, integers, sequences, and functions.
 2. Only basic integer arithmetic operations are exposed as operators.
@@ -66,7 +66,7 @@ A function type can vary in two ways, primarily by its return type, and secondar
 
 ## Expressions
 
-Values in the AAST are annotated with their own elementary type. For example, literal constants are always integers, and operators are always treated as function values. Identifiers, on the other hand, index into the context field to figure out their type, which is immutable and therefore known at compile time. These elementary types are then analyzed from left to right to determine the type of every other expression node. 
+Values in the AAST are annotated with their own elementary type. For example, literal constants are always integers, and operators are always treated as function values. Identifiers, on the other hand, index into the context field to figure out their type, which is immutable and therefore known at compile time. These elementary types are then analyzed from left to right to determine the type of every other subexpression 
 
 Values are always concatenated directly to form expressions, and the compiler cascades their type data from left to right, recursively. The following example illustrates this process in code and tabular form:
 
@@ -122,4 +122,42 @@ This procedure defines all conditional integer operators in the language, those 
 
 Unlike most languages, branching in G*b* is implemented as a set of unique operators. At the moment, these are the selection (`|`) and coercive (`?`) operators. The selection operator is directly equivalent to the ternary operator in most C-like languages. It accepts three parameters, the true, false, and condition expressions. The selection operator always evaluates exactly two expressions; firstly the condition, then if true, the true expression, or the false expression otherwise. The result of the second expression to be evaluated is the result of the operation as a whole. 
 
-The coercive operator is similar to the selection operator, though it accepts only *two* parameters, rather than three. This operator is similar to the null-coalescing operator in languages like C#, which evaluates the left operand first, then substitutes it with the right operand iif it is `null`. The coercive operator behaves the exact same way, using `()` as the `null` stand-in. 
+The coercive operator is similar to the selection operator, though it accepts only *two* parameters, rather than three. This operator is similar to the null-coalescing operator in languages like C#, which evaluates the left operand first, then substitutes it with the right operand if it is `null`. The coercive operator behaves the exact same way, using `()` as the `null` stand-in. 
+
+### Arithmetic operators
+
+All basic arithmetic operations for integers are supported by G*b*, including addition (`+`), subtraction (`-`), multiplication (`*`), division (`/`), modulo (`%`), and exponentiation (`^`). They are all implemented as binary expressions with equal precedence using the rules of composition & evaluation order described previously. Whenever an arithmetic operation is evaluated over `()`, the result is also `()`. Furthermore, the language uses .NET's `BigInteger` type for all integer values, allowing for arbitrarily large integers to be calculated and used. This is useful for generating long (or indeed infinite) sequences of integers using iteration and/or recursion. 
+
+### Sequence operators
+
+Finally, this section describes the range operator (`..`), a binary operation that yields a sequence of integers as its result. Because its return type is a sequence, it must be explicitly evaluated before its result is passed to another function or operation. Given the expression `.. a b`, the return value is the sequence of all integers between and including `a` and `b`. If `a` is less than `b`, the returned sequence is given in ascending order. If `a` is greater than `b`, it is given in descending order. Otherwise, if `a` and `b` are equal, a sequence containing only that value is returned. Finally, if either `a` or `b` are `()`, the result is the empty sequence. Sequences in G*b* are equivalent to using a definite loop in a procedural language, allowing for explicit iteration without recursive function calls. An example use case is given next. 
+
+```
+" define a function
+inc := (+) 1;
+
+" run it in a loop (evaluate .. first)
+plus_one := inc (.. 0 9);
+
+" plus_one contains all integers 1 thru 10
+_ := println plus_one;
+```
+
+## Names, Binding & Scope
+
+The G*b* language uses a hierarchical naming scheme to determine how identifiers are bound to functions and values. The hierarchy is described as follows:
+
+- Modules
+  - Function value definitions
+    - Function parameter definitions
+  - Simple value definitions
+
+### Module definitions
+
+Modules are the largest unit of translation within the compiler. They consist of any number of definitions which can be accessed by other modules that import them. To define a module, first create a source file with the `.Gb` extension. Then place any `import` statements at the top of the file, followed by the `module` declaration. Typically, the name of the file is the same as the name given in the `module` statement. However, this is not an explicit requirement of the compiler. `import` also binds to the names given *in source*, not by the file system. `import` binds all definitions in the referenced module to the current translation context. This can sometimes cause conflicts when two modules define the same function or value. However, `import`  statements are not transitive; if A imports B and B imports C, the contents of C are not bound in the context of A, even though they are bound in B. 
+
+### Function definitions
+
+Within the context of a function definition, all other definitions contained within the same module are bound, regardless of their order. Furthermore, the types of value definitions are not always statically known right where they are defined. This occurs when, for example, a function is defined recursively, or uses A/B recursion. In these cases, the compiler will attribute the given subexpressions as having an `UndefinedValueType`, meaning it could be any of the types exposed by the language. One might guess that this leads to ambiguity for certain kinds of definitions; however, this is not the case as such functions always accept only integers as parameters. Therefore, the compiler can assume that those subexpressions are integer valued when used as such. 
+
+Additionally, function parameters are not always explicitly bound. For example, when a name is bound to a function value without explicitly named parameters, those that remain are implicitly bound by the compiler at compile time. Definitions can also be evaluated anonymously by using the discard (`_`) identifier. Values bound to `_` are automatically executed by the compiler with their value discarded. This is useful, for example, when a function is only used to be executed, without regard to the input provided. 
