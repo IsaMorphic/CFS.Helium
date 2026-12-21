@@ -161,3 +161,74 @@ Modules are the largest unit of translation within the compiler. They consist of
 Within the context of a function definition, all other definitions contained within the same module are bound, regardless of their order. Furthermore, the types of value definitions are not always statically known right where they are defined. This occurs when, for example, a function is defined recursively, or uses A/B recursion. In these cases, the compiler will attribute the given subexpressions as having an `UndefinedValueType`, meaning it could be any of the types exposed by the language. One might guess that this leads to ambiguity for certain kinds of definitions; however, this is not the case as such functions always accept only integers as parameters. Therefore, the compiler can assume that those subexpressions are integer valued when used as such. 
 
 Additionally, function parameters are not always explicitly bound. For example, when a name is bound to a function value without explicitly named parameters, those that remain are implicitly bound by the compiler at compile time. Definitions can also be evaluated anonymously by using the discard (`_`) identifier. Values bound to `_` are automatically executed by the compiler with their value discarded. This is useful, for example, when a function is only used to be executed, without regard to the input provided. 
+
+# Runtime Library
+
+To provide implementations for faculties such as standard I/O and mutable state in the G*b* language, the compiler provides a standard runtime library which couples with the compiler to execute arbitrary .NET code within the G*b* context. In other words, the runtime library provides a baseline set of functions that G*b* code can consume to create a Turing complete language. 
+
+## Stacks
+
+Stacks in the G*b* runtime can be thought of as a generalized, mutable collection of integers which can be manipulated by reference using the following set of functions.
+
+```
+" Create new stack instance (returns stack identifier as integer)
+stk := create ();
+
+" Release stack instance to the garbage collector
+_ := delete stk;
+
+" Add element N to end of stack instance
+_ := push stk N;
+
+" Remove element N from start of stack instance
+N := pop stk;
+
+" Insert element N at index i of stack instance
+_ := ins stk i N;
+
+" Remove element N at index i of stack instance
+N := rm stk i;
+
+" Read value N of i-th element of stack instance
+N := get stk i;
+
+" Set value of i-th element to N of stack instance
+_ := set stk i N;
+
+" Read elements of stack instance as sequence value
+_ := iterate stk;
+```
+
+## Standard I/O
+
+At the moment, Helium only provides application-level integration for .NET console applications. This integration includes support for `stdin` / `stdout` and command-line argument parsing. 
+
+```
+" Read single decimal integer from stdin
+_ := read ();
+
+" Read N decimal integers from stdin, or until input is invalid
+_ := readn N;
+
+" Read decimal integers from stdin until input is invalid
+_ := readall ();
+
+" Write decimal integer N to stdout (w/ trailing newline)
+_ := println N;
+
+" Write decimal integer N to stdout (w/o trailing newline)
+_ := print N;
+
+" Parse command-line arguments as a sequence of integers
+_ := getargs ();
+```
+
+# Source Generation
+
+The final section of this document will describe how to invoke Helium as an incremental source generator using C# .NET. The source generator in question is the `EntryPointSourceGenerator` exposed via `EntryPointAttribute`. The compiler executes in three main phases:
+
+1. Parsing
+2. Attribution
+3. Code generation
+
+If the compilation fails at any step, the subsequent steps will not execute and no additional code will be generated. Each module added to the project as an `AdditionalText` item with the `.Gb` extension will be processed into its functional equivalent as a C# source file and automatically added to the full compilation. For an example of how to use `EntryPointSourceGenerator` to write executable G*b* programs, see the demo project contained within this repository. 
