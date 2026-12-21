@@ -183,6 +183,9 @@ _ := push stk N;
 " Remove element N from start of stack instance
 N := pop stk;
 
+" Get value N of first element in stack instance
+N := peek stk;
+
 " Insert element N at index i of stack instance
 _ := ins stk i N;
 
@@ -194,6 +197,9 @@ N := get stk i;
 
 " Set value of i-th element to N of stack instance
 _ := set stk i N;
+
+" Clear all contents of stack instance
+_ := clear stk; 
 
 " Read elements of stack instance as sequence value
 _ := iterate stk;
