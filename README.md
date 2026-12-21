@@ -220,7 +220,7 @@ _ := println N;
 _ := print N;
 
 " Parse command-line arguments as a sequence of integers
-_ := getargs ();
+_ := args ();
 ```
 
 # Source Generation
