@@ -84,9 +84,7 @@ namespace CFS.Helium.Runtime
             }
         }
 
-        private static readonly Dictionary<BigInteger, Instance> _instances;
-
-        private static BigInteger _instanceCount;
+        private static readonly Dictionary<int, Instance> _instances;
 
         static Stack()
         {
@@ -95,13 +93,14 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Create(BigInteger? _ignore)
         {
-            _instances.Add(_instanceCount, new());
-            return _instanceCount++;
+            Instance instance = new();
+            _instances.Add(instance.GetHashCode(), instance);
+            return instance.GetHashCode();
         }
 
         public static BigInteger? Delete(BigInteger? instanceId)
         {
-            if (instanceId is null || !_instances.Remove(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.Remove((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -113,7 +112,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Count(BigInteger? instanceId)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -125,7 +124,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Push(BigInteger? instanceId, BigInteger? value)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -137,7 +136,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Pop(BigInteger? instanceId)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -149,7 +148,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Peek(BigInteger? instanceId)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -161,7 +160,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Get(BigInteger? instanceId, BigInteger? index)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -173,7 +172,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Set(BigInteger? instanceId, BigInteger? index, BigInteger? value)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -185,7 +184,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Insert(BigInteger? instanceId, BigInteger? index, BigInteger? value)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -197,7 +196,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Remove(BigInteger? instanceId, BigInteger? index)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -209,7 +208,7 @@ namespace CFS.Helium.Runtime
 
         public static BigInteger? Clear(BigInteger? instanceId)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
@@ -221,7 +220,7 @@ namespace CFS.Helium.Runtime
 
         public static IEnumerable<BigInteger?> Iterate(BigInteger? instanceId)
         {
-            if (instanceId is null || !_instances.TryGetValue(instanceId.Value, out Instance? instance))
+            if (instanceId is null || !_instances.TryGetValue((int)instanceId.Value, out Instance? instance))
             {
                 throw new ArgumentOutOfRangeException(nameof(instanceId), "Invalid instance ID.");
             }
