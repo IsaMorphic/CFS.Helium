@@ -15,8 +15,8 @@ The following section consists of the full BNF grammar for G*b*.
 ## Terminals
 
 ```
-<kw> ::= “module” | “import”
-<op> ::= “+” | “-“ | “*” | “/” | "%" | "^" | “<” | “>” | “=” | "^=" | “<=” | “>=” | “..” | “|” | "?"
+<kw> ::= "module" | "import"
+<op> ::= "+" | "-" | "*" | "/" | "%" | "^" | "<" | ">" | "=" | "^=" | "<=" | ">=" | ".." | "|" | "?"
 <const> ::= -?[0-9]+
 <id> ::= [A-Za-z_][A-Za-z0-9_]*
 ```
@@ -25,9 +25,9 @@ The following section consists of the full BNF grammar for G*b*.
 
 ```
 <list> ::= <id> <list>
-<value> ::= <id> | <const> | <op> | “(” <expr> “)”
+<value> ::= <id> | <const> | <op> | "(" <expr> ")"
 <expr> ::= <value> <expr>
-<statement> ::= <list> “:=” <expr> “;” | <kw> <id> “;”
+<statement> ::= <list> ":=" <expr> ";" | <kw> <id> ";"
 ```
 
 ## LL(1) Parsing Table
