@@ -195,11 +195,14 @@ N := rm stk i;
 " Read value N of i-th element of stack instance
 N := get stk i;
 
-" Set value of i-th element to N of stack instance
+" Set value of i-th element of stack instance to N
 _ := set stk i N;
 
 " Clear all contents of stack instance
 _ := clear stk; 
+
+" Get number of elements N in stack instance
+N := count stk;
 
 " Read elements of stack instance as sequence value
 _ := iterate stk;
