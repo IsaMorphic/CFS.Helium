@@ -1,9 +1,27 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+    <PropertyGroup>
+      <TargetFramework>net10.0</TargetFramework>
+      <ImplicitUsings>enable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+    </PropertyGroup>
+    
+    <PropertyGroup>
+      <PackageId>ChosenFewSoftware.Helium.Runtime</PackageId>
+      <Authors>Isabelle Santin</Authors>
+      <Company>Chosen Few Software</Company>
+      <PackageTags>compiler;language;custom lang;source generator</PackageTags>
+      <Description>Chosen Few Software's "Helium" runtime for the custom G-flat language.</Description>
+      <PackageReadmeFile>README.md</PackageReadmeFile>
+      <RepositoryUrl>https://github.com/IsaMorphic/CFS.Helium</RepositoryUrl>
+      <PackageLicenseExpression>MIT</PackageLicenseExpression>
+	  </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MinVer" Version="8.0.0">
+			  <PrivateAssets>all</PrivateAssets>
+			  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		  </PackageReference>
+    </ItemGroup>
 
 </Project>
